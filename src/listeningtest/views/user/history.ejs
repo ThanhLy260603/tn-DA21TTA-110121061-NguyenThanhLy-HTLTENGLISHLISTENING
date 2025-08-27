@@ -1,0 +1,721 @@
+<div class="bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen">
+  <!-- Header Section -->
+  <div class="bg-gradient-to-r from-blue-600 to-indigo-700 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="py-12">
+        <div class="text-center">
+          <h1 class="text-4xl font-bold text-white sm:text-5xl">
+            Practice History
+          </h1>
+          <p class="mt-4 text-xl text-blue-100 max-w-3xl mx-auto">
+            Track your progress and review your past practice sessions
+          </p>
+          <div class="mt-6 flex items-center justify-center space-x-6 text-blue-100">
+            <div class="flex items-center">
+              <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+              </svg>
+              <span class="text-sm font-medium">Performance Analytics</span>
+            </div>
+            <div class="flex items-center">
+              <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="text-sm font-medium">Detailed Reviews</span>
+            </div>
+            <div class="flex items-center">
+              <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+              </svg>
+              <span class="text-sm font-medium">Progress Tracking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <% if (attempts && attempts.length > 0) { %>
+      <!-- Stats Overview -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <div class="h-12 w-12 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center">
+                <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Total Attempts</p>
+              <p class="text-2xl font-bold text-gray-900"><%= attempts.length %></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <div class="h-12 w-12 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 flex items-center justify-center">
+                <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Completed</p>
+              <p class="text-2xl font-bold text-gray-900">
+                <%= attempts.filter(a => a.status === 'completed').length %>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <div class="h-12 w-12 rounded-xl bg-gradient-to-r from-purple-500 to-pink-600 flex items-center justify-center">
+                <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Average Score</p>
+              <p class="text-2xl font-bold text-gray-900">
+                <% 
+                  const completedAttempts = attempts.filter(a => a.status === 'completed' && a.score !== undefined);
+                  const avgScore = completedAttempts.length > 0 ? 
+                    Math.round(completedAttempts.reduce((sum, a) => sum + a.score, 0) / completedAttempts.length) : 0;
+                %>
+                <%= avgScore %>%
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- History List -->
+      <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+          <h3 class="text-lg font-semibold text-gray-900">Recent Practice Sessions</h3>
+        </div>
+        <div class="divide-y divide-gray-200">
+          <% attempts.forEach((attempt, index) => { %>
+            <div class="group hover:bg-gray-50 cursor-pointer transition-all duration-200" onclick="showAttemptDetails('<%= attempt._id %>')">
+              <div class="px-6 py-6">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center space-x-4">
+                    <div class="flex-shrink-0">
+                      <div class="h-10 w-10 rounded-lg bg-gradient-to-r <%= index % 3 === 0 ? 'from-blue-500 to-indigo-600' : index % 3 === 1 ? 'from-emerald-500 to-green-600' : 'from-purple-500 to-pink-600' %> flex items-center justify-center">
+                        <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728"></path>
+                        </svg>
+                      </div>
+                    </div>
+                    <div>
+                      <h4 class="text-lg font-semibold text-gray-900 group-hover:text-indigo-600 transition-colors">
+                        <%= attempt.testId ? attempt.testId.title : 'Deleted Practice' %>
+                      </h4>
+                      <p class="text-sm text-gray-500">
+                        <%= new Date(attempt.createdAt).toLocaleDateString('en-US', { 
+                          weekday: 'long', 
+                          year: 'numeric', 
+                          month: 'long', 
+                          day: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit'
+                        }) %>
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-center space-x-4">
+                    <% if (attempt.score !== undefined) { %>
+                      <div class="text-right">
+                        <p class="text-2xl font-bold text-gray-900"><%= attempt.score %></p>
+                        <p class="text-sm text-gray-500">/ <%= attempt.maxScore || 100 %></p>
+                      </div>
+                    <% } %>
+                    
+                    <% if (attempt.ieltsScore !== undefined && attempt.ieltsScore !== null && attempt.ieltsScore >= 3.5) { %>
+                      <div class="text-right">
+                        <p class="text-lg font-bold text-indigo-600">IELTS <%= attempt.ieltsScore %></p>
+                        <p class="text-xs text-gray-500">Band Score</p>
+                      </div>
+                    <% } %>
+                    
+                    <div class="flex flex-col items-end space-y-2">
+                      <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium <%= attempt.status === 'completed' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' %>">
+                        <%= attempt.status === 'completed' ? 'Completed' : 'In Progress' %>
+                      </span>
+                      <svg class="h-5 w-5 text-gray-400 group-hover:text-indigo-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    <% } else { %>
+      <!-- Empty State -->
+      <div class="text-center py-16">
+        <div class="mx-auto h-24 w-24 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center mb-6">
+          <svg class="h-12 w-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">No Practice History Yet</h3>
+        <p class="text-gray-600 mb-8 max-w-md mx-auto">
+          Start practicing to see your progress and track your improvement over time.
+        </p>
+        <a href="/user/practice" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-xl text-white bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+          <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+          </svg>
+          Start Practicing
+        </a>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<!-- Enhanced Modal -->
+<div id="attemptDetailsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50 p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-6xl max-h-[90vh] flex flex-col">
+    <!-- Modal Header -->
+    <div class="flex justify-between items-center p-6 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-indigo-50">
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900" id="modalTitle">Practice Details</h2>
+        <p class="text-sm text-gray-600 mt-1">Review your answers and performance</p>
+      </div>
+      <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 transition-colors p-2 hover:bg-gray-100 rounded-lg">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    
+    <!-- Modal Content -->
+    <div id="modalContent" class="overflow-y-auto flex-grow p-6">
+      <!-- Overview Stats -->
+      <div class="mb-8 p-6 bg-gradient-to-r from-gray-50 to-blue-50 rounded-xl border border-gray-200">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+          <div class="text-center">
+            <p class="text-sm font-medium text-gray-600 mb-1">Practice Test</p>
+            <p class="text-lg font-bold text-gray-900" id="modalTestTitle">-</p>
+          </div>
+          <div class="text-center">
+            <p class="text-sm font-medium text-gray-600 mb-1">Status</p>
+            <p class="text-lg font-bold" id="modalStatus">-</p>
+          </div>
+          <div class="text-center">
+            <p class="text-sm font-medium text-gray-600 mb-1">Questions</p>
+            <p class="text-lg font-bold text-gray-900" id="modalScore">-</p>
+          </div>
+          <div class="text-center">
+            <p class="text-sm font-medium text-gray-600 mb-1">IELTS Band</p>
+            <p class="text-lg font-bold text-indigo-600" id="modalIeltsScore">-</p>
+          </div>
+          <div class="text-center">
+            <p class="text-sm font-medium text-gray-600 mb-1">Completion Time</p>
+            <p class="text-lg font-bold text-gray-900" id="modalTime">-</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Answers List -->
+      <div id="answersList" class="space-y-6">
+        <div class="flex items-center justify-center py-8">
+          <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+          <span class="ml-3 text-gray-600">Loading details...</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Modal Footer -->
+    <div class="p-6 border-t border-gray-200 bg-gray-50 flex justify-end">
+      <button onclick="closeModal()" class="px-6 py-3 bg-gradient-to-r from-gray-600 to-gray-700 text-white rounded-xl hover:from-gray-700 hover:to-gray-800 transition-all duration-200 font-medium">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showAttemptDetails(id) {
+    // Show modal
+    document.getElementById('attemptDetailsModal').classList.remove('hidden');
+    document.getElementById('answersList').innerHTML = `
+      <div class="flex items-center justify-center py-8">
+        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        <span class="ml-3 text-gray-600">Loading details...</span>
+      </div>
+    `;
+    
+    // Fetch details from API
+    fetch(`/user/attempts/${id}/details`)
+      .then(response => response.json())
+      .then(data => {
+        console.log('API Response:', data);
+        
+        // Update basic info
+        document.getElementById('modalTestTitle').textContent = data.attempt.testTitle || 'Deleted Practice';
+        document.getElementById('modalStatus').innerHTML = `
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${data.attempt.status === 'completed' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">
+            ${data.attempt.status === 'completed' ? 'Completed' : 'In Progress'}
+          </span>
+        `;
+        document.getElementById('modalScore').textContent = `${data.attempt.score} / ${data.attempt.maxScore || 100}`;
+        document.getElementById('modalIeltsScore').textContent = (data.attempt.ieltsScore !== undefined && data.attempt.ieltsScore !== null && data.attempt.ieltsScore >= 3.5) ? `Band ${data.attempt.ieltsScore}` : 'N/A';
+        document.getElementById('modalTime').textContent = new Date(data.attempt.createdAt).toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        
+        // Display answer details
+        const answersList = document.getElementById('answersList');
+        answersList.innerHTML = '';
+        
+        if (data.answers && data.answers.length > 0) {
+          data.answers.forEach((answer, index) => {
+            const answerItem = document.createElement('div');
+            answerItem.className = 'bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow';
+            
+            // Status badge
+            const statusBadge = answer.isCorrect ? 
+              '<span class="inline-flex items-center px-3 py-1 text-sm font-medium rounded-full bg-green-100 text-green-800"><svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Correct</span>' : 
+              '<span class="inline-flex items-center px-3 py-1 text-sm font-medium rounded-full bg-red-100 text-red-800"><svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>Incorrect</span>';
+            
+            // Question header
+            let questionHeader = `
+              <div class="flex justify-between items-start mb-4 pb-4 border-b border-gray-100">
+                <div class="flex-1 mr-4">
+                  <div class="flex items-center mb-2">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 mr-3">
+                      Question ${index + 1}
+                    </span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                      answer.questionType === 'multiple_choice' ? 'bg-green-100 text-green-800' :
+                      answer.questionType === 'multiple_answer' ? 'bg-indigo-100 text-indigo-800' :
+                      answer.questionType === 'sentence_completion' ? 'bg-blue-100 text-blue-800' :
+                      answer.questionType === 'matching' ? 'bg-purple-100 text-purple-800' :
+                      answer.questionType === 'form_completion' ? 'bg-yellow-100 text-yellow-800' :
+                      answer.questionType === 'map_plan_labeling' ? 'bg-orange-100 text-orange-800' :
+                      'bg-gray-100 text-gray-800'
+                    }">
+                      ${answer.questionType ? answer.questionType.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : 'Unknown'}
+                    </span>
+                  </div>
+                  ${answer.questionTitle ? `<h3 class="text-lg font-semibold text-gray-900 mb-2">${answer.questionTitle}</h3>` : ''}
+                </div>
+                <div class="flex-shrink-0">
+                  ${statusBadge}
+                </div>
+              </div>
+            `;
+            
+            // Question content
+            let questionContent = '';
+            if (answer.questionText) {
+              questionContent = `
+                <div class="mb-6">
+                  <h4 class="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+                    <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Question
+                  </h4>
+                  <div class="p-4 bg-gradient-to-r from-gray-50 to-blue-50 border border-gray-200 rounded-lg">
+                    <p class="text-gray-800 leading-relaxed whitespace-pre-wrap">${answer.questionText}</p>
+                    ${answer.questionImage ? `
+                      <div class="mt-4">
+                        <img src="${answer.questionImage}" alt="Question image" class="max-w-full h-auto rounded-md shadow-sm border border-gray-300">
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              `;
+            }
+            
+            // User answer content
+            let userAnswerContent = `
+              <div class="mb-6">
+                <h4 class="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+                  <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                  </svg>
+                  Your Answer
+                </h4>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            `;
+            
+            // Handle different question types specially
+            if ((answer.questionType === 'form_completion' || answer.questionType === 'map_plan_labeling') && typeof answer.userAnswer === 'object' && answer.userAnswer !== null) {
+              userAnswerContent += `
+                <div class="overflow-x-auto">
+                  <table class="w-full border-collapse">
+                    <thead>
+                      <tr class="border-b border-blue-300">
+                        <th class="text-left py-2 px-3 font-semibold text-blue-900">${answer.questionType === 'map_plan_labeling' ? 'Label' : 'Field'}</th>
+                        <th class="text-left py-2 px-3 font-semibold text-blue-900">Your Answer</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+              `;
+              
+              const fields = answer.formFields || answer.labelFields || [];
+              for (const [fieldId, value] of Object.entries(answer.userAnswer)) {
+                const field = fields.find(f => f.fieldId === fieldId);
+                const fieldName = field ? field.label || fieldId : fieldId;
+                
+                userAnswerContent += `
+                  <tr class="border-b border-blue-200">
+                    <td class="py-2 px-3 font-medium text-gray-700">${fieldName}</td>
+                    <td class="py-2 px-3 text-gray-800">${value || '<em class="text-gray-400">No answer</em>'}</td>
+                  </tr>
+                `;
+              }
+              
+              userAnswerContent += '</tbody></table></div>';
+            } else if (answer.questionType === 'multiple_choice' && answer.options) {
+              // Handle multiple choice with options display
+              userAnswerContent += `<div class="space-y-2">`;
+              answer.options.forEach((option, optionIndex) => {
+                const isSelected = parseInt(answer.userAnswer) === optionIndex;
+                const isCorrect = parseInt(answer.correctAnswer) === optionIndex;
+                userAnswerContent += `
+                  <div class="flex items-center p-2 rounded ${isSelected ? (isCorrect ? 'bg-green-100 border border-green-300' : 'bg-red-100 border border-red-300') : 'bg-gray-50'}">
+                    <input type="radio" disabled ${isSelected ? 'checked' : ''} class="h-4 w-4 mr-3">
+                    <span class="text-gray-800 ${isSelected ? 'font-medium' : ''}">${option}</span>
+                    ${isSelected && isCorrect ? '<span class="ml-2 text-xs text-green-600 font-medium">(Your correct choice)</span>' : ''}
+                    ${isSelected && !isCorrect ? '<span class="ml-2 text-xs text-red-600 font-medium">(Your incorrect choice)</span>' : ''}
+                    ${!isSelected && isCorrect ? '<span class="ml-2 text-xs text-green-600 font-medium">(Correct answer)</span>' : ''}
+                  </div>
+                `;
+              });
+              userAnswerContent += `</div>`;
+            } else if (answer.questionType === 'multiple_answer' && answer.options) {
+              // Handle multiple answer with options display
+              userAnswerContent += `<div class="space-y-2">`;
+              const userAnswers = Array.isArray(answer.userAnswer) ? answer.userAnswer : [];
+              const correctAnswers = Array.isArray(answer.correctAnswer) ? answer.correctAnswer : [];
+              
+              answer.options.forEach((option, optionIndex) => {
+                const isSelected = userAnswers.includes(optionIndex);
+                const isCorrect = correctAnswers.includes(optionIndex);
+                userAnswerContent += `
+                  <div class="flex items-center p-2 rounded ${isSelected ? (isCorrect ? 'bg-green-100 border border-green-300' : 'bg-red-100 border border-red-300') : (isCorrect ? 'bg-yellow-50 border border-yellow-200' : 'bg-gray-50')}">
+                    <input type="checkbox" disabled ${isSelected ? 'checked' : ''} class="h-4 w-4 mr-3">
+                    <span class="text-gray-800 ${isSelected ? 'font-medium' : ''}">${option}</span>
+                    ${isSelected && isCorrect ? '<span class="ml-2 text-xs text-green-600 font-medium">(Correct selection)</span>' : ''}
+                    ${isSelected && !isCorrect ? '<span class="ml-2 text-xs text-red-600 font-medium">(Incorrect selection)</span>' : ''}
+                    ${!isSelected && isCorrect ? '<span class="ml-2 text-xs text-orange-600 font-medium">(Missed correct answer)</span>' : ''}
+                  </div>
+                `;
+              });
+              userAnswerContent += `</div>`;
+            } else if (answer.questionType === 'matching' && answer.matchingItems) {
+              // Handle matching questions with visual table display
+              userAnswerContent += `
+                <div class="space-y-4">
+                  <div class="overflow-x-auto">
+                    <table class="w-full border-collapse border border-blue-300 rounded-lg">
+                      <thead class="bg-blue-100">
+                        <tr>
+                          <th class="border border-blue-300 px-4 py-2 text-left font-semibold text-blue-900">
+                            ${answer.matchingItems.columnALabel || 'Column A'}
+                          </th>
+                          <th class="border border-blue-300 px-4 py-2 text-left font-semibold text-blue-900">
+                            Your Match
+                          </th>
+                          <th class="border border-blue-300 px-4 py-2 text-left font-semibold text-blue-900">
+                            ${answer.matchingItems.columnBLabel || 'Column B'}
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+              `;
+              
+              const itemsA = answer.matchingItems.itemsA || [];
+              const itemsB = answer.matchingItems.itemsB || [];
+              const userMatches = answer.userAnswer || {};
+              const correctMatches = answer.correctAnswer || {};
+              
+              itemsA.forEach((itemA, indexA) => {
+                if (itemA && itemA.trim() !== '') {
+                  const userMatchIndex = userMatches[indexA];
+                  const correctMatchIndex = correctMatches[indexA];
+                  const userMatchItem = userMatchIndex !== undefined ? itemsB[userMatchIndex] : '';
+                  const isCorrect = userMatchIndex == correctMatchIndex;
+                  
+                  userAnswerContent += `
+                    <tr class="hover:bg-blue-50">
+                      <td class="border border-blue-300 px-4 py-2 font-medium text-gray-800">
+                        ${itemA}
+                      </td>
+                      <td class="border border-blue-300 px-4 py-2 text-center">
+                        ${userMatchItem ? `
+                          <div class="flex items-center justify-center">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${isCorrect ? 'bg-green-100 text-green-800 border border-green-300' : 'bg-red-100 text-red-800 border border-red-300'}">
+                              ${userMatchItem}
+                              ${isCorrect ? 
+                                '<svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>' : 
+                                '<svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>'
+                              }
+                            </span>
+                          </div>
+                        ` : '<em class="text-gray-400">No match</em>'}
+                      </td>
+                      <td class="border border-blue-300 px-4 py-2 text-gray-600">
+                        ${correctMatchIndex !== undefined && itemsB[correctMatchIndex] ? itemsB[correctMatchIndex] : '-'}
+                      </td>
+                    </tr>
+                  `;
+                }
+              });
+              
+              userAnswerContent += `
+                      </tbody>
+                    </table>
+                  </div>
+                  ${answer.shuffleOptions ? `
+                    <div class="text-xs text-gray-500 italic flex items-center">
+                      <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"></path>
+                      </svg>
+                      Options were shuffled for this question
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            } else if (typeof answer.userAnswer === 'object' && answer.userAnswer !== null) {
+              userAnswerContent += `<pre class="bg-gray-100 p-3 rounded text-sm overflow-auto font-mono">${JSON.stringify(answer.userAnswer, null, 2)}</pre>`;
+            } else {
+              userAnswerContent += `<p class="text-gray-800">${answer.userAnswer !== undefined ? answer.userAnswer : '<em class="text-gray-400">No answer provided</em>'}</p>`;
+            }
+            
+            userAnswerContent += '</div></div>';
+            
+            // Correct answer content (only if incorrect)
+            let correctAnswerContent = '';
+            if (!answer.isCorrect) {
+              correctAnswerContent = `
+                <div class="mb-4">
+                  <h4 class="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+                    <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    Correct Answer
+                  </h4>
+                  <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+              `;
+              
+              if ((answer.questionType === 'form_completion' || answer.questionType === 'map_plan_labeling') && typeof answer.correctAnswer === 'object' && answer.correctAnswer !== null) {
+                correctAnswerContent += `
+                  <div class="overflow-x-auto">
+                    <table class="w-full border-collapse">
+                      <thead>
+                        <tr class="border-b border-green-300">
+                          <th class="text-left py-2 px-3 font-semibold text-green-900">${answer.questionType === 'map_plan_labeling' ? 'Label' : 'Field'}</th>
+                          <th class="text-left py-2 px-3 font-semibold text-green-900">Correct Answer</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                `;
+                
+                const fields = answer.formFields || answer.labelFields || [];
+                for (const [fieldId, value] of Object.entries(answer.correctAnswer)) {
+                  const field = fields.find(f => f.fieldId === fieldId);
+                  const fieldName = field ? field.label || fieldId : fieldId;
+                  
+                  correctAnswerContent += `
+                    <tr class="border-b border-green-200">
+                      <td class="py-2 px-3 font-medium text-gray-700">${fieldName}</td>
+                      <td class="py-2 px-3 text-gray-800">${value || '<em class="text-gray-400">No answer</em>'}</td>
+                    </tr>
+                  `;
+                }
+                
+                correctAnswerContent += '</tbody></table></div>';
+              } else if (answer.questionType === 'multiple_choice' && answer.options) {
+                // Handle multiple choice correct answer display
+                correctAnswerContent += `<div class="space-y-2">`;
+                answer.options.forEach((option, optionIndex) => {
+                  const isCorrect = parseInt(answer.correctAnswer) === optionIndex;
+                  if (isCorrect) {
+                    correctAnswerContent += `
+                      <div class="flex items-center p-2 rounded bg-green-100 border border-green-300">
+                        <input type="radio" disabled checked class="h-4 w-4 mr-3">
+                        <span class="text-gray-800 font-medium">${option}</span>
+                        <span class="ml-2 text-xs text-green-600 font-medium">(Correct answer)</span>
+                      </div>
+                    `;
+                  }
+                });
+                correctAnswerContent += `</div>`;
+              } else if (answer.questionType === 'multiple_answer' && answer.options) {
+                // Handle multiple answer correct answer display
+                correctAnswerContent += `<div class="space-y-2">`;
+                const correctAnswers = Array.isArray(answer.correctAnswer) ? answer.correctAnswer : [];
+                
+                answer.options.forEach((option, optionIndex) => {
+                  const isCorrect = correctAnswers.includes(optionIndex);
+                  if (isCorrect) {
+                    correctAnswerContent += `
+                      <div class="flex items-center p-2 rounded bg-green-100 border border-green-300">
+                        <input type="checkbox" disabled checked class="h-4 w-4 mr-3">
+                        <span class="text-gray-800 font-medium">${option}</span>
+                        <span class="ml-2 text-xs text-green-600 font-medium">(Correct answer)</span>
+                      </div>
+                    `;
+                  }
+                });
+                correctAnswerContent += `</div>`;
+              } else if (answer.questionType === 'matching' && answer.matchingItems && !answer.isCorrect) {
+                // Handle matching correct answer display
+                correctAnswerContent += `
+                  <div class="space-y-4">
+                    <div class="overflow-x-auto">
+                      <table class="w-full border-collapse border border-green-300 rounded-lg">
+                        <thead class="bg-green-100">
+                          <tr>
+                            <th class="border border-green-300 px-4 py-2 text-left font-semibold text-green-900">
+                              ${answer.matchingItems.columnALabel || 'Column A'}
+                            </th>
+                            <th class="border border-green-300 px-4 py-2 text-left font-semibold text-green-900">
+                              Correct Match
+                            </th>
+                            <th class="border border-green-300 px-4 py-2 text-left font-semibold text-green-900">
+                              ${answer.matchingItems.columnBLabel || 'Column B'}
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                const itemsA = answer.matchingItems.itemsA || [];
+                const itemsB = answer.matchingItems.itemsB || [];
+                const correctMatches = answer.correctAnswer || {};
+                
+                itemsA.forEach((itemA, indexA) => {
+                  if (itemA && itemA.trim() !== '') {
+                    const correctMatchIndex = correctMatches[indexA];
+                    const correctMatchItem = correctMatchIndex !== undefined ? itemsB[correctMatchIndex] : '';
+                    
+                    correctAnswerContent += `
+                      <tr class="hover:bg-green-50">
+                        <td class="border border-green-300 px-4 py-2 font-medium text-gray-800">
+                          ${itemA}
+                        </td>
+                        <td class="border border-green-300 px-4 py-2 text-center">
+                          ${correctMatchItem ? `
+                            <div class="flex items-center justify-center">
+                              <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800 border border-green-300">
+                                ${correctMatchItem}
+                                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                              </span>
+                            </div>
+                          ` : '<em class="text-gray-400">No match</em>'}
+                        </td>
+                        <td class="border border-green-300 px-4 py-2 text-gray-600">
+                          ${correctMatchItem || '-'}
+                        </td>
+                      </tr>
+                    `;
+                  }
+                });
+                
+                correctAnswerContent += `
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+                      <div class="flex items-center text-sm text-green-800">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="font-medium">Matching Type:</span>
+                        <span class="ml-1">${answer.matchingItems.matchingType || 'One to One'}</span>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              } else if (typeof answer.correctAnswer === 'object' && answer.correctAnswer !== null) {
+                correctAnswerContent += `<pre class="bg-gray-100 p-3 rounded text-sm overflow-auto font-mono">${JSON.stringify(answer.correctAnswer, null, 2)}</pre>`;
+              } else {
+                correctAnswerContent += `<p class="text-gray-800 font-medium">${answer.correctAnswer !== undefined ? answer.correctAnswer : '<em class="text-gray-400">No information available</em>'}</p>`;
+              }
+              
+              correctAnswerContent += '</div></div>';
+            }
+            
+            // Combine all content
+            answerItem.innerHTML = `
+              ${questionHeader}
+              ${questionContent}
+              ${userAnswerContent}
+              ${correctAnswerContent}
+            `;
+            
+            answersList.appendChild(answerItem);
+          });
+        } else {
+          answersList.innerHTML = `
+            <div class="text-center py-8">
+              <svg class="h-12 w-12 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+              <p class="text-gray-500">No answer details available for this practice session.</p>
+            </div>
+          `;
+        }
+      })
+      .catch(error => {
+        console.error('Error fetching attempt details:', error);
+        document.getElementById('answersList').innerHTML = `
+          <div class="text-center py-8">
+            <svg class="h-12 w-12 text-red-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <p class="text-red-600 font-medium">Unable to load practice details</p>
+            <p class="text-gray-500 mt-2">Please try again later or contact support if the problem persists.</p>
+          </div>
+        `;
+      });
+  }
+
+  function closeModal() {
+    document.getElementById('attemptDetailsModal').classList.add('hidden');
+  }
+
+  // Close modal when clicking outside
+  document.getElementById('attemptDetailsModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeModal();
+    }
+  });
+
+  // Animation for history items
+  document.addEventListener('DOMContentLoaded', function() {
+    const historyItems = document.querySelectorAll('.group');
+    historyItems.forEach((item, index) => {
+      item.style.opacity = '0';
+      item.style.transform = 'translateY(20px)';
+      setTimeout(() => {
+        item.style.transition = 'all 0.6s ease-out';
+        item.style.opacity = '1';
+        item.style.transform = 'translateY(0)';
+      }, index * 100);
+    });
+  });
+</script>

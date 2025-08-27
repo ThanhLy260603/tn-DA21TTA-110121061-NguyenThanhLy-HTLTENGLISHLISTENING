@@ -1,0 +1,2112 @@
+<div class="bg-gray-100 min-h-screen">
+  <div class="bg-white shadow">
+    <div class="w-full px-2 sm:px-3 lg:px-4">
+      <div class="py-3 flex items-center justify-between">
+        <div>
+          <h1 class="text-xl font-bold text-gray-900"><%= test.title %></h1>
+          <p class="mt-0.5 text-sm text-gray-500">Practice Mode</p>
+        </div>
+        <div class="flex items-center">
+        
+            <span class="text-xs text-black-500">Time limit:</span>
+      
+          <!-- Time limit customization -->
+          <div class="mr-3">
+            <select id="time-limit-select" class="block w-full pl-2 pr-8 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-primary focus:border-primary rounded">
+              <option value="default" <%= timeLimit === test.timeLimit ? 'selected' : '' %>>DEFAULT (<%= test.timeLimit %> min)</option>
+              <option value="unlimited" <%= timeLimit === 0 ? 'selected' : '' %>>NO LIMIT</option>
+              <option value="custom" <%= timeLimit !== test.timeLimit && timeLimit !== 0 ? 'selected' : '' %>>CUSTOM</option>
+            </select>
+            <div id="custom-time-container" class="mt-1.5 <%= timeLimit !== test.timeLimit && timeLimit !== 0 ? '' : 'hidden' %>">
+              <div class="flex items-center">
+                <input type="number" id="custom-time-input" class="block w-16 border-gray-300 rounded shadow-sm focus:ring-primary focus:border-primary text-xs" min="1" max="180" value="<%= timeLimit !== test.timeLimit && timeLimit !== 0 ? timeLimit : 60 %>">
+                <span class="ml-1 text-xs text-gray-500">min</span>
+                <button id="apply-custom-time" class="ml-1.5 inline-flex items-center px-2 py-1 border border-transparent text-xs font-medium rounded text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                  APPLY
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="bg-gray-100 px-3 py-1.5 rounded flex items-center">
+            <svg class="h-4 w-4 text-gray-500 mr-1.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+            </svg>
+            <span id="timer" class="text-base font-medium text-gray-900"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-full px-2 sm:px-3 lg:px-4 mt-2">
+    <form id="test-form" action="/user/practice/<%= test._id %>/submit" method="POST">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-3">
+        <!-- Left side - Audio player -->
+        <div class="lg:col-span-1">
+          <div class="bg-white shadow rounded p-3 mb-3 lg:sticky lg:top-2">
+            <!-- Passage Navigation -->
+            <% if (typeof passageNavigation !== 'undefined' && passageNavigation.total > 1) { %>
+              <div class="mb-2 p-1.5 bg-blue-50 rounded border border-blue-200">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-medium text-blue-900">
+                    Passage <%= passageNavigation.current + 1 %> of <%= passageNavigation.total %>
+                  </span>
+                  <div class="flex space-x-1">
+                    <% if (passageNavigation.hasPrevious) { %>
+                      <a href="/user/practice/<%= test._id %>?passage=<%= passageNavigation.previousIndex %>" 
+                         class="inline-flex items-center px-1.5 py-0.5 border border-blue-300 rounded text-xs font-medium text-blue-700 bg-white hover:bg-blue-50 transition-colors">
+                        ← Previous
+                      </a>
+                    <% } %>
+                    <% if (passageNavigation.hasNext) { %>
+                      <a href="/user/practice/<%= test._id %>?passage=<%= passageNavigation.nextIndex %>" 
+                         class="inline-flex items-center px-1.5 py-0.5 border border-blue-300 rounded text-xs font-medium text-blue-700 bg-white hover:bg-blue-50 transition-colors">
+                        Next →
+                      </a>
+                    <% } %>
+                  </div>
+                </div>
+                <!-- Passage Progress Bar -->
+                <div class="mt-1">
+                  <div class="w-full bg-blue-200 rounded-full h-2">
+                    <% 
+                    const progressPercent = Math.round((passageNavigation.current + 1) / passageNavigation.total * 100); 
+                    %>
+                    <div class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: <%= progressPercent %>%"></div>
+                  </div>
+                </div>
+              </div>
+            <% } %>
+            
+            <!-- All Passages Overview (if multiple passages) -->
+            <% if (typeof passageNavigation !== 'undefined' && passageNavigation.total > 1) { %>
+              <div class="mb-2">
+                <h3 class="text-sm font-medium text-gray-700 mb-1">All Passages</h3>
+                <div class="space-y-1">
+                  <% test.passages.forEach((passage, index) => { %>
+                    <div class="flex items-center justify-between p-1 rounded <%= index === passageNavigation.current ? 'bg-blue-100 border border-blue-300' : 'bg-gray-50' %>">
+                      <a href="/user/practice/<%= test._id %>?passage=<%= index %>" class="flex-1 text-sm <%= index === passageNavigation.current ? 'text-blue-900 font-medium' : 'text-gray-700 hover:text-blue-600' %>">
+                        <div class="truncate">
+                          <%= index + 1 %>. <%= passage.passageId.title %>
+                        </div>
+                        <div class="text-xs text-gray-500">
+                          <%= passage.questions ? passage.questions.length : 0 %> questions
+                        </div>
+                      </a>
+                      <% if (typeof passageNavigation !== 'undefined' && index === passageNavigation.current) { %>
+                        <span class="flex-shrink-0 inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                          Current
+                        </span>
+                      <% } %>
+                    </div>
+                  <% }); %>
+                </div>
+              </div>
+            <% } %>
+            
+            <h2 class="text-base font-medium text-gray-900 mb-2">Listening Passage</h2>
+            <div class="listening-passage prose prose-blue max-w-none">
+              <h3 class="text-base font-bold mb-2"><%= currentPassage.passageId.title %></h3>
+              
+              <!-- Audio player -->
+              <div class="mb-3">
+                <div class="bg-gray-100 p-2 rounded">
+                  <div class="mb-1.5 text-sm text-gray-700">
+                    <span class="font-medium">Current Audio:</span> 
+                    <span id="current-audio-title"><%= currentPassage.passageId.title %></span>
+                  </div>
+                  <audio id="audio-player" class="w-full" preload="metadata">
+                    <source id="audio-source" src="/uploads/audio/<%= currentPassage.passageId.audioUrl.split('/').pop() %>" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                  </audio>
+                  
+                  <!-- Custom audio controls -->
+                  <div class="mt-2 flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                      <button type="button" id="play-button" class="flex items-center justify-center w-10 h-10 bg-blue-600 hover:bg-blue-700 text-white rounded-full transition-colors duration-200">
+                        <svg id="play-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <svg id="pause-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                      </button>
+                      
+                      <div class="text-xs text-gray-600">
+                        <span id="current-time">0:00</span> / <span id="total-time">0:00</span>
+                      </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-2">
+                      <button type="button" id="playback-speed" class="text-xs text-gray-600 hover:text-blue-600 transition-colors duration-200">
+                        Speed: 1x
+                      </button>
+                      
+                      <div class="text-xs text-gray-500" id="play-count">
+                        Plays remaining: 1
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Progress bar (read-only) -->
+                  <div class="mt-2">
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                      <div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-100" style="width: 0%"></div>
+                    </div>
+                  </div>
+                  
+                  <!-- Audio ended message -->
+                  <div id="audio-ended-message" class="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded text-yellow-800 text-xs hidden">
+                    <div class="flex items-center">
+                      <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                      </svg>
+                      Audio has finished playing. You cannot replay it.
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Transcript (hidden by default) -->
+              <% if (currentPassage.passageId.transcript) { %>
+                <div class="mt-4">
+                  <button type="button" id="toggle-transcript" class="text-sm text-primary hover:text-primary-dark flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+                    </svg>
+                    Show Transcript
+                  </button>
+                  <div id="transcript-content" class="mt-3 p-4 bg-gray-50 rounded-md text-sm text-gray-700 hidden">
+                    <%= currentPassage.passageId.transcript %>
+                  </div>
+                </div>
+              <% } %>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right side - Questions -->
+        <div class="lg:col-span-3">
+          <div class="bg-white shadow rounded p-3">
+            <h2 class="text-base font-medium text-gray-900 mb-3">Questions</h2>
+            
+            <!-- Thêm đoạn code debug để kiểm tra dữ liệu -->
+            <% if (typeof questions === 'undefined') { %>
+              <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                <strong class="font-bold">Error!</strong>
+                <span class="block sm:inline">No question list found.</span>
+              </div>
+              
+              <!-- Sử dụng test.questions thay thế nếu có -->
+              <% if (typeof test !== 'undefined' && test.questions && test.questions.length > 0) { %>
+                <script>
+                  console.log('Using test.questions as fallback');
+                </script>
+                <% questions = test.questions; %>
+              <% } else { %>
+                <script>
+                  console.log('No question data found');
+                </script>
+                <% questions = []; %>
+              <% } %>
+            <% } %>
+            
+           
+            
+            <!-- Hiển thị tất cả câu hỏi được nhóm theo passage -->
+            <div class="space-y-4">
+              <% 
+              // Fallback cho compatibility với code cũ
+              if (typeof questionsWithPassageInfo === 'undefined' && typeof currentQuestions !== 'undefined') {
+                questionsWithPassageInfo = currentQuestions || [];
+              } else if (typeof questionsWithPassageInfo === 'undefined' && typeof questions !== 'undefined') {
+                // Tạo questionsWithPassageInfo từ questions nếu không có
+                questionsWithPassageInfo = questions.map((question, index) => ({
+                  ...question.toObject ? question.toObject() : question,
+                  passageIndex: 0,
+                  passageTitle: currentPassage?.passageId?.title || 'Unknown Passage',
+                  passageAudioUrl: currentPassage?.passageId?.audioUrl || '',
+                  questionIndexInPassage: index,
+                  globalQuestionIndex: index
+                }));
+              }
+              %>
+              <% if (questionsWithPassageInfo && questionsWithPassageInfo.length > 0) { %>
+                <% 
+                let currentPassageIndex = -1;
+                questionsWithPassageInfo.forEach((question, questionIndex) => { 
+                  // Hiển thị header passage khi bắt đầu passage mới
+                  if (question.passageIndex !== currentPassageIndex) {
+                    currentPassageIndex = question.passageIndex;
+                %>
+                  <!-- Passage Header -->
+                  <div class="passage-section mb-3 p-2 bg-blue-50 rounded border border-blue-200" data-passage-index="<%= question.passageIndex %>">
+                    <div class="flex items-center justify-between mb-1">
+                      <h3 class="text-base font-medium text-blue-900">
+                        Passage <%= question.passageIndex + 1 %>: <%= question.passageTitle %>
+                      </h3>
+                      <button type="button" 
+                              class="play-passage-audio inline-flex items-center px-2 py-1 border border-blue-300 rounded text-xs font-medium text-blue-700 bg-white hover:bg-blue-50 transition-colors"
+                              data-audio-url="<%= question.passageAudioUrl %>"
+                              data-passage-index="<%= question.passageIndex %>">
+                        🎵 Play Audio
+                      </button>
+                    </div>
+                  </div>
+                <% } %>
+
+                <!-- Question Item -->
+                                 <div class="question-container pb-3 border-b border-gray-200 last:border-0 last:pb-0 transition-all duration-200"
+                      data-question-index="<%= questionIndex %>"
+                      data-passage-index="<%= question.passageIndex %>"
+                      id="question-<%= question._id %>">
+                  
+                  
+                  <!-- Hiển thị tiêu đề câu hỏi nếu có -->
+                  <% if (question.questionTitle && question.questionTitle.trim() !== '') { %>
+                    <div class="text-gray-800 mb-3 font-medium"><%= question.questionTitle %></div>
+                  <% } %>
+                  
+                  <!-- Hiển thị nội dung câu hỏi với định dạng bảng và ô trống -->
+                  <% if (
+                    question.questionType === 'form_completion' ||
+                    (question.questionText && question.questionText.includes('_')) || 
+                    question.questionType === 'fill_in_blank' || 
+                    question.questionType === 'sentence_completion'
+                  ) { %>
+                    <!-- Tất cả các câu hỏi dạng form/table - hiển thị text nguyên vẹn và danh sách input bên dưới -->
+                    
+                   <!-- Hiển thị nội dung câu hỏi nguyên vẹn (không thay đổi gì) -->
+                      <div class="text-gray-800 mb-1.5 text-sm leading-tight whitespace-pre-wrap border border-gray-300 p-1.5 bg-gray-50 rounded overflow-x-auto w-full">
+                        <div class="font-mono">
+                          <%- question.questionText
+                                .replace(/\|/g, '│')
+                                .replace(/-{2,}/g, match => '─'.repeat(match.length))
+                                .replace(/\((\d+)\)/g, '<span class="font-black text-black px-1 rounded">($1)</span>') %>
+                        </div>
+                      </div>
+                    <!-- Container cho danh sách input bên dưới -->
+                    <div class="mt-2 p-1.5 bg-white border border-gray-200 rounded">
+                      <div id="input-container-<%= question._id %>" 
+                           data-question-id="<%= question._id %>" 
+                           data-original-text="<%= question.questionText ? question.questionText.replace(/"/g, '&quot;') : '' %>"
+                           data-question-index="<%= questionIndex %>">
+                        
+                        <% if (question.questionType === 'form_completion' && question.formFields && Array.isArray(question.formFields)) { %>
+                          <!-- Form completion với các trường được định nghĩa từ database - ưu tiên cao nhất -->
+                          <% question.formFields.forEach((field, index) => { %>
+                            <div class="flex items-center mb-1.5">
+                              <span class="inline-block w-6 text-center font-bold text-gray-700 text-xs">(<%= field.label %>)</span>
+                                                              <input type="text" 
+                                       name="question_<%= question._id %>_field_<%= index %>" 
+                                       id="question_<%= question._id %>_field_<%= field.fieldId %>"
+                                       class="ml-2 flex-1 border border-gray-300 rounded px-2 py-1.5 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary form-completion-field text-sm"
+                                       placeholder="Your answer"
+                                       data-question-id="<%= question._id %>"
+                                       data-field-id="<%= field.fieldId %>"
+                                       data-field-number="<%= field.label %>"
+                                       data-question-type="form_completion"
+                                       data-word-limit="<%= field.wordLimit || 1 %>" />
+                            </div>
+                          <% }); %>
+                          
+                        <% } else if (question.questionText && question.questionText.includes('_')) { %>
+                          <!-- Câu hỏi có dấu gạch dưới - extract số từ text -->
+                          <script>
+                            document.addEventListener('DOMContentLoaded', function() {
+                              const inputContainer = document.getElementById('input-container-<%= question._id %>');
+                              if (inputContainer) {
+                                const originalText = inputContainer.getAttribute('data-original-text');
+                                
+                                // Extract các số từ text (15 _______, 16 _______, etc.)
+                                const numberMatches = originalText.match(/(\d+)\s*_{2,}/g);
+                                
+                                if (numberMatches && numberMatches.length > 0) {
+                                  let inputsHTML = '';
+                                  
+                                  numberMatches.forEach((match, index) => {
+                                    // Extract số từ match (ví dụ: "15 _____" -> "15")
+                                    const number = match.match(/\d+/)[0];
+                                    
+                                    inputsHTML += `
+                                      <div class="flex items-center mb-1.5">
+                                        <span class="inline-block w-6 text-center font-bold text-gray-700 text-xs">(${number})</span>
+                                        <input type="text" 
+                                               name="question_<%= question._id %>_field_${index}" 
+                                               class="ml-2 flex-1 border border-gray-300 rounded px-2 py-1.5 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary form-completion-field text-sm"
+                                               placeholder="Your answer"
+                                               data-question-id="<%= question._id %>"
+                                               data-field-number="${number}"
+                                               data-field-index="${index}"
+                                               data-question-type="form_completion"
+                                               data-word-limit="1" />
+                                      </div>
+                                    `;
+                                  });
+                                  
+                                  inputContainer.innerHTML = inputsHTML;
+                                  
+                                  // Áp dụng word counter cho các input mới tạo
+                                  setTimeout(() => {
+                                    const newInputs = inputContainer.querySelectorAll('.form-completion-field');
+                                    newInputs.forEach(input => {
+                                      addWordCounterToInput(input);
+                                    });
+                                  }, 100);
+                                } else {
+                                  // Fallback: đếm dấu gạch dưới và tạo số tuần tự
+                                  const underscoreMatches = originalText.match(/_{2,}/g);
+                                  const totalBlanks = underscoreMatches ? underscoreMatches.length : 0;
+                                  
+                                  if (totalBlanks > 0) {
+                                    let inputsHTML = '';
+                                    for (let i = 0; i < totalBlanks; i++) {
+                                      inputsHTML += `
+                                        <div class="flex items-center mb-1.5">
+                                          <span class="inline-block w-6 text-center font-bold text-gray-700 text-xs">(${i + 1})</span>
+                                          <input type="text" 
+                                                 name="question_<%= question._id %>_field_${i}" 
+                                                 class="ml-2 flex-1 border border-gray-300 rounded px-2 py-1.5 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary form-completion-field text-sm"
+                                                 placeholder="Your answer"
+                                                 data-question-id="<%= question._id %>"
+                                                 data-field-number="${i + 1}"
+                                                 data-field-index="${i}"
+                                                 data-question-type="form_completion"
+                                                 data-word-limit="1" />
+                                        </div>
+                                      `;
+                                    }
+                                    inputContainer.innerHTML = inputsHTML;
+                                    
+                                    // Áp dụng word counter cho các input mới tạo
+                                    setTimeout(() => {
+                                      const newInputs = inputContainer.querySelectorAll('.form-completion-field');
+                                      newInputs.forEach(input => {
+                                        addWordCounterToInput(input);
+                                      });
+                                    }, 100);
+                                  }
+                                }
+                              }
+                            });
+                          </script>
+                          
+                        <% } else { %>
+                          <!-- Các câu hỏi fill_in_blank và sentence_completion -->
+                          <div class="flex items-center mb-1.5">
+                            <span class="inline-block w-6 text-center font-bold text-gray-700 text-xs">(1)</span>
+                            <input type="text" 
+                                   id="q<%= question._id %>" 
+                                   name="question_<%= question._id %>" 
+                                   class="ml-2 flex-1 border border-gray-300 rounded px-2 py-1.5 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary form-completion-field text-sm"
+                                   placeholder="Your answer"
+                                   data-question-id="<%= question._id %>"
+                                   data-field-number="1"
+                                   data-word-limit="1"
+                                   data-question-type="<%= question.questionType %>">
+                          </div>
+                        <% } %>
+                      </div>
+                    </div>
+                    
+                    <!-- Hidden input để đánh dấu loại câu hỏi -->
+                    <input type="hidden" name="question_<%= question._id %>_type" value="form_table" data-question-id="<%= question._id %>" data-question-type="<%= question.questionType %>" />
+                  <% } else { %>
+                    <!-- Kiểm tra loại câu hỏi và hiển thị phù hợp -->
+                    <div class="mt-4">
+                      <% 
+                        // Kiểm tra xem câu hỏi có hợp lệ không
+                        let isValid = true;
+                        let errorMessage = '';
+                        
+                        // Nếu là dạng form completion hoặc có chứa dấu gạch dưới, coi như hợp lệ
+                        if (question.questionText && question.questionText.includes('_')) {
+                          isValid = true;
+                        } else if (question.questionType === 'multiple_choice' || question.questionType === 'multiple_answer') {
+                          if (!Array.isArray(question.options) || question.options.length === 0) {
+                            isValid = false;
+                            errorMessage = 'This question is missing the options.';
+                          }
+                        } else if (question.questionType === 'matching') {
+                          if (!question.matchingItems || !question.matchingItems.itemsA || !question.matchingItems.itemsB ||
+                              !Array.isArray(question.matchingItems.itemsA) || !Array.isArray(question.matchingItems.itemsB) ||
+                              question.matchingItems.itemsA.length === 0 || question.matchingItems.itemsB.length === 0) {
+                            isValid = false;
+                            errorMessage = 'This question is missing the items to match.';
+                          }
+                        } else if (question.questionType === 'ordering') {
+                          if (!Array.isArray(question.orderingItems) || question.orderingItems.length === 0) {
+                            isValid = false;
+                            errorMessage = 'This question is missing the items to order.';
+                          }
+                        } else if (question.questionType === 'form_completion') {
+                          if (!question.formFields || Object.keys(question.formFields).length === 0) {
+                            isValid = false;
+                            errorMessage = 'This question is missing the fields to fill in.';
+                          }
+                        } else if (question.questionType === 'diagram_labelling') {
+                          if (!question.labelFields || !Array.isArray(question.labelFields) || question.labelFields.length === 0) {
+                            isValid = false;
+                            errorMessage = 'This question is missing the labels to fill in.';
+                          }
+                        } else if (question.questionType === 'map_plan_labeling') {
+                          if (!question.labelFields || !Array.isArray(question.labelFields) || question.labelFields.length === 0) {
+                            isValid = false;
+                            errorMessage = 'This question is missing the labels to fill in.';
+                          }
+                        }
+                      %>
+                      
+                      <% if (!isValid) { %>
+                        <!-- Hiển thị thông báo cho câu hỏi không hợp lệ -->
+                        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+                          <div class="flex">
+                            <div class="flex-shrink-0">
+                              <svg class="h-5 w-5 text-yellow-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 10-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                              </svg>
+                            </div>
+                            <div class="ml-3">
+                              <p class="text-sm text-yellow-700">
+                                <%= errorMessage %> This question will be skipped when grading.
+                              </p>
+                              <input type="hidden" name="question_<%= question._id %>" value="skipped" data-question-id="<%= question._id %>" data-question-type="<%= question.questionType %>" />
+                            </div>
+                          </div>
+                        </div>
+                      <% } else if (question.questionText && question.questionText.includes('_')) { %>
+                        <!-- Câu hỏi dạng điền vào chỗ trống đã được xử lý ở trên -->
+                        <input type="hidden" name="question_<%= question._id %>_type" value="fill_in_table" data-question-id="<%= question._id %>" data-question-type="fill_in_table" />
+                      <% } else { %>
+                        <!-- Hiển thị câu hỏi bình thường -->
+                        <div data-question-id="<%= question._id %>">
+                          <% if (question.questionType === 'multiple_choice') { %>
+                            <!-- Multiple choice question -->
+                            <p class="text-gray-700 mb-2 font-medium"><%= question.questionText %></p>
+                            <div class="space-y-2">
+                              <% if (question.options && Array.isArray(question.options)) { %>
+                                <% question.options.forEach((option, optionIndex) => { %>
+                                  <div class="flex items-center">
+                                    <input type="radio" 
+                                      id="q<%= question._id %>_opt<%= optionIndex %>" 
+                                      name="question_<%= question._id %>" 
+                                      value="<%= option %>"
+                                      class="h-4 w-4 text-primary focus:ring-primary border-gray-300"
+                                      data-question-id="<%= question._id %>"
+                                      data-question-type="multiple_choice">
+                                    <label for="q<%= question._id %>_opt<%= optionIndex %>" class="ml-3 block text-gray-700">
+                                      <%= option %>
+                                    </label>
+                                  </div>
+                                <% }); %>
+                              <% } else { %>
+                                <div class="text-red-500">Error: No options found for this question.</div>
+                              <% } %>
+                            </div>
+                          
+                          <% } else if (question.questionType === 'multiple_answer') { %>
+                            <!-- Multiple answer question (select multiple) -->
+                            <div class="space-y-2">
+                              <p class="text-gray-700 mb-1.5 font-bold"><%= question.questionText %></p>
+                              <% 
+                                // Xác định số đáp án tối đa có thể chọn
+                                let maxSelections = 0;
+                                let correctAnswersSource = '';
+                                
+                                // Kiểm tra correctAnswers trước (array)
+                                if (question.correctAnswers && Array.isArray(question.correctAnswers) && question.correctAnswers.length > 0) {
+                                  maxSelections = question.correctAnswers.length;
+                                  correctAnswersSource = 'correctAnswers array';
+                                }
+                                // Kiểm tra correctAnswer nếu nó là array (trường hợp update question)
+                                else if (question.correctAnswer && Array.isArray(question.correctAnswer) && question.correctAnswer.length > 0) {
+                                  maxSelections = question.correctAnswer.length;
+                                  correctAnswersSource = 'correctAnswer array';
+                                }
+                                // Fallback: nửa số options
+                                else {
+                                  maxSelections = Math.ceil(question.options.length / 2);
+                                  correctAnswersSource = 'fallback (half of options)';
+                                }
+                                
+                                // Đảm bảo không vượt quá tổng số options
+                                if (maxSelections > question.options.length) {
+                                  maxSelections = question.options.length;
+                                }
+                                
+                                // Đảm bảo ít nhất là 1
+                                if (maxSelections < 1) {
+                                  maxSelections = 1;
+                                }
+                              %>
+                              <div class="mb-2 p-2 bg-blue-50 rounded border border-blue-200">
+                                <div class="flex items-center justify-between text-sm">
+                                  <span class="text-blue-700">
+                                    <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Select up to <strong><%= maxSelections %></strong> answer(s)
+                                    <small class="text-blue-500">(Source: <%= correctAnswersSource %>)</small>
+                                  </span>
+                                  <span class="text-blue-600 font-medium" id="selection-counter-<%= question._id %>">
+                                    <span class="selected-count">0</span>/<%= maxSelections %>
+                                  </span>
+                                </div>
+                              </div>
+                              <div class="space-y-1.5" data-question-id="<%= question._id %>" data-max-selections="<%= maxSelections %>">
+                                <% question.options.forEach((option, index) => { %>
+                                  <div class="flex items-start">
+                                    <div class="flex items-center h-5">
+                                      <input id="question_<%= question._id %>_option_<%= index %>" 
+                                             name="question_<%= question._id %>_option_<%= index %>" 
+                                             type="checkbox" 
+                                             class="focus:ring-primary h-4 w-4 text-primary border-gray-300 rounded multiple-answer-checkbox"
+                                             value="<%= index %>"
+                                             data-question-id="<%= question._id %>"
+                                             data-option-index="<%= index %>">
+                                    </div>
+                                    <div class="ml-3 text-sm">
+                                      <label for="question_<%= question._id %>_option_<%= index %>" class="font-medium text-gray-700">
+                                        <%= option %>
+                                      </label>
+                                    </div>
+                                  </div>
+                                <% }); %>
+                              </div>
+                            </div>
+                          
+                          <% } else if (question.questionType === 'fill_in_blank' || question.questionType === 'sentence_completion') { %>
+                            <!-- Fill in the blank question -->
+                            <p class="text-gray-700 mb-2 font-medium"><%= question.questionText %></p>
+                            <div>
+                              <input type="text" 
+                                id="q<%= question._id %>" 
+                                name="question_<%= question._id %>" 
+                                class="block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm form-completion-field"
+                                placeholder="Your answer"
+                                data-question-id="<%= question._id %>"
+                                data-field-number="1"
+                                data-word-limit="1"
+                                data-question-type="<%= question.questionType %>">
+                            </div>
+                          <% } else if (question.questionType === 'form_completion') { %>
+                            <!-- Form completion question - phiên bản thứ hai -->
+                            <div class="space-y-1.5 mt-2">
+                              <% if (question.formFields && Array.isArray(question.formFields)) { %>
+                                <% question.formFields.forEach((field) => { %>
+                                  <div class="flex items-center">
+                                    <label for="question_<%= question._id %>_field_<%= field.fieldId %>" class="inline-block w-8 text-xs font-medium text-gray-700">
+                                      (<%= field.label %>):
+                                    </label>
+                                                                          <input type="text" 
+                                        id="question_<%= question._id %>_field_<%= field.fieldId %>"
+                                        name="question_<%= question._id %>_field_<%= field.fieldId %>"
+                                        class="ml-1.5 flex-1 rounded border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50 transition-all duration-300 form-completion-field text-sm px-2 py-1"
+                                        placeholder="Your answer"
+                                        data-question-id="<%= question._id %>"
+                                        data-field-id="<%= field.fieldId %>"
+                                        data-field-number="<%= field.label %>"
+                                        data-question-type="form_completion"
+                                        data-word-limit="<%= field.wordLimit || 1 %>">
+                                  </div>
+                                <% }); %>
+                              <% } else { %>
+                                <p class="text-red-500">This question is missing the fields to fill in.</p>
+                              <% } %>
+                            </div>
+                          
+                          <% } else if (question.questionType === 'matching') { %>
+                            <!-- Matching question -->
+                            <p class="text-gray-700 mb-2 font-medium"><%= question.questionText %></p>
+                            <% 
+                              let isValid = true;
+                              let errorMessage = '';
+                              
+                              // Kiểm tra cấu trúc dữ liệu
+                              if (!question.matchingItems || !question.matchingItems.itemsA || !question.matchingItems.itemsB ||
+                                  !Array.isArray(question.matchingItems.itemsA) || !Array.isArray(question.matchingItems.itemsB) ||
+                                  question.matchingItems.itemsA.length === 0 || question.matchingItems.itemsB.length === 0) {
+                                isValid = false;
+                                errorMessage = 'This question is missing the items to match.';
+                              }
+                              
+                              // Xác định loại matching
+                              const matchingType = question.matchingItems && question.matchingItems.matchingType 
+                                ? question.matchingItems.matchingType 
+                                : 'oneToOne';
+                              
+                              // Lấy nhãn cho các cột
+                              const columnALabel = question.matchingItems && question.matchingItems.columnALabel 
+                                ? question.matchingItems.columnALabel 
+                                : 'Paragraph';
+                              
+                              const columnBLabel = question.matchingItems && question.matchingItems.columnBLabel 
+                                ? question.matchingItems.columnBLabel 
+                                : 'Heading';
+                            %>
+                            
+                            <% if (!isValid) { %>
+                              <p class="text-red-500"><%= errorMessage %></p>
+                            <% } else { %>
+                              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                  <h4 class="font-medium text-gray-700 mb-2"><%= columnALabel %></h4>
+                                  <div class="space-y-3">
+                                    <% question.matchingItems.itemsA.forEach((item, index) => { %>
+                                      <div class="p-2 bg-gray-50 rounded">
+                                        <div class="flex items-start">
+                                          <div class="flex-1">
+                                            <div class="mb-1.5 font-bold"><%= item %></div>
+                                            
+                                            <% if (matchingType === 'multipleMatches') { %>
+                                              <!-- Multiple Matches: Hiển thị checkbox với giá trị thực -->
+                                              <div class="grid grid-cols-1 gap-1.5">
+                                                <% question.matchingItems.itemsB.forEach((itemB, idxB) => { %>
+                                                  <div class="flex items-center">
+                                                    <input type="checkbox" 
+                                                           id="q<%= question._id %>_match<%= index %>_<%= idxB %>" 
+                                                           name="question_<%= question._id %>_match[<%= index %>][<%= idxB %>]" 
+                                                           class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded"
+                                                           data-question-id="<%= question._id %>"
+                                                           data-match-index="<%= index %>"
+                                                           data-match-option="<%= idxB %>"
+                                                           data-question-type="matching"
+                                                           data-matching-type="multipleMatches">
+                                                    <label for="q<%= question._id %>_match<%= index %>_<%= idxB %>" class="ml-2 block text-sm text-gray-700">
+                                                      <%= itemB %>
+                                                    </label>
+                                                  </div>
+                                                <% }); %>
+                                              </div>
+                                            <% } else { %>
+                                              <!-- One-to-One hoặc Extra Options: Hiển thị dropdown với giá trị thực -->
+                                              <div>
+                                                <select name="question_<%= question._id %>_match[<%= index %>]" 
+                                                        class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm rounded-md"
+                                                        data-question-id="<%= question._id %>"
+                                                        data-match-index="<%= index %>"
+                                                        data-question-type="matching"
+                                                        data-matching-type="<%= matchingType %>">
+                                                  <option value="">-- Select --</option>
+                                                  <% question.matchingItems.itemsB.forEach((itemB, idxB) => { %>
+                                                    <option value="<%= idxB %>"><%= itemB %></option>
+                                                  <% }); %>
+                                                </select>
+                                              </div>
+                                            <% } %>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    <% }); %>
+                                  </div>
+                                </div>
+                                
+                                <div>
+                                  <h4 class="font-medium text-gray-700 mb-2"><%= columnBLabel %></h4>
+                                  <div class="space-y-2">
+                                    <% question.matchingItems.itemsB.forEach((item, index) => { %>
+                                      <div class="p-2 bg-gray-50 rounded">
+                                        <div class="flex items-center">
+                                         
+                                          <span class="font-bold"><%= item %></span>
+                                        </div>
+                                      </div>
+                                    <% }); %>
+                                  </div>
+                                </div>
+                              </div>
+                            <% } %>
+                          <% } else if (question.questionType === 'true_false') { %>
+                            <!-- True/False question -->
+                            <div class="space-y-2">
+                              <div class="flex items-center">
+                                <input type="radio" 
+                                  id="q<%= question._id %>_true" 
+                                  name="question_<%= question._id %>" 
+                                  value="true"
+                                  class="h-4 w-4 text-primary focus:ring-primary border-gray-300"
+                                  data-question-id="<%= question._id %>"
+                                  data-question-type="true_false">
+                                <label for="q<%= question._id %>_true" class="ml-3 block text-gray-700">
+                                  True
+                                </label>
+                              </div>
+                              <div class="flex items-center">
+                                <input type="radio" 
+                                  id="q<%= question._id %>_false" 
+                                  name="question_<%= question._id %>" 
+                                  value="false"
+                                  class="h-4 w-4 text-primary focus:ring-primary border-gray-300"
+                                  data-question-id="<%= question._id %>"
+                                  data-question-type="true_false">
+                                <label for="q<%= question._id %>_false" class="ml-3 block text-gray-700">
+                                  False
+                                </label>
+                              </div>
+                              <div class="flex items-center">
+                                <input type="radio" 
+                                  id="q<%= question._id %>_not_given" 
+                                  name="question_<%= question._id %>" 
+                                  value="not_given"
+                                  class="h-4 w-4 text-primary focus:ring-primary border-gray-300"
+                                  data-question-id="<%= question._id %>"
+                                  data-question-type="true_false">
+                                <label for="q<%= question._id %>_not_given" class="ml-3 block text-gray-700">
+                                  Not Given
+                                </label>
+                              </div>
+                            </div>
+                          
+                          <% } else if (question.questionType === 'ordering') { %>
+                            <!-- Ordering question -->
+                            <div class="space-y-2" data-question-id="<%= question._id %>">
+                              <% if (question.orderingItems && Array.isArray(question.orderingItems)) { %>
+                                <div class="ordering-container" data-question-id="<%= question._id %>">
+                                  <% 
+                                    // Shuffle the items for display
+                                    const shuffledItems = [...question.orderingItems];
+                                    for (let i = shuffledItems.length - 1; i > 0; i--) {
+                                      const j = Math.floor(Math.random() * (i + 1));
+                                      [shuffledItems[i], shuffledItems[j]] = [shuffledItems[j], shuffledItems[i]];
+                                    }
+                                  %>
+                                  <% shuffledItems.forEach((item, idx) => { %>
+                                    <div class="ordering-item bg-gray-50 p-2 mb-1.5 rounded cursor-move flex items-center" draggable="true">
+                                      <span class="mr-1.5 text-gray-400">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                                        </svg>
+                                      </span>
+                                      <span><%= item %></span>
+                                      <input type="hidden" name="question_<%= question._id %>_order[<%= idx %>]" value="<%= item %>">
+                                    </div>
+                                  <% }); %>
+                                </div>
+                              <% } else { %>
+                                <div class="text-red-500">Error: No ordering items available for this question.</div>
+                              <% } %>
+                            </div>
+                          
+                          <% } else if (question.questionType === 'diagram_labelling') { %>
+                            <!-- Diagram labelling question -->
+                            <div class="mt-3">
+                              <% if (question.diagramUrl) { %>
+                                <div class="mb-3">
+                                  <img src="<%= question.diagramUrl %>" alt="Diagram" class="max-w-full h-auto rounded">
+                                </div>
+                              <% } %>
+                              
+                              <div class="space-y-2">
+                                <% if (question.labelFields && Array.isArray(question.labelFields)) { %>
+                                  <% question.labelFields.forEach((field) => { %>
+                                    <div class="flex items-center">
+                                      <label for="<%= field.fieldId %>" class="block text-xs font-medium text-gray-700 w-12">
+                                        <%= field.label %>
+                                      </label>
+                                      <input type="text" 
+                                        id="<%= field.fieldId %>" 
+                                        name="question_<%= question._id %>_<%= field.fieldId %>" 
+                                        class="block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm form-completion-field"
+                                        placeholder="Your answer"
+                                        data-question-id="<%= question._id %>"
+                                        data-field-id="<%= field.fieldId %>"
+                                        data-field-number="<%= field.label %>"
+                                        data-question-type="diagram_labelling"
+                                        data-word-limit="<%= field.wordLimit || 1 %>">
+                                    </div>
+                                  <% }); %>
+                                <% } else { %>
+                                  <div class="text-red-500">Error: No label fields available for this question.</div>
+                                <% } %>
+                              </div>
+                            </div>
+                          
+                          <% } else if (question.questionType === 'map_plan_labeling') { %>
+                            <!-- Map & Plan Labeling question -->
+                            <div class="mt-3">
+                              <% if (question.questionText && question.questionText.trim()) { %>
+                                <div class="text-gray-800 mb-1.5 text-sm leading-tight whitespace-pre-wrap border border-gray-300 p-1.5 bg-gray-50 rounded overflow-x-auto w-full"><%= question.questionText %></div>
+                              <% } %>
+                              <% if (question.questionImage) { %>
+                                <div class="mb-3">
+                                  <img src="<%= question.questionImage %>" alt="Map or Plan" class="max-w-full h-auto rounded border border-gray-300">
+                                </div>
+                              <% } %>
+                              
+                              <div class="space-y-2">
+                                <% if (question.labelFields && Array.isArray(question.labelFields)) { %>
+                                  <% question.labelFields.forEach((field) => { %>
+                                    <div class="flex items-center">
+                                      <label for="<%= field.fieldId %>" class="block text-xs font-medium text-gray-700 w-12">
+                                        <%= field.label %>
+                                      </label>
+                                      <input type="text" 
+                                        id="<%= field.fieldId %>" 
+                                        name="question_<%= question._id %>_<%= field.fieldId %>" 
+                                        class="block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm form-completion-field"
+                                        placeholder="Your answer"
+                                        data-question-id="<%= question._id %>"
+                                        data-field-id="<%= field.fieldId %>"
+                                        data-field-number="<%= field.label %>"
+                                        data-question-type="map_plan_labeling"
+                                        data-word-limit="<%= field.wordLimit || 1 %>">
+                                    </div>
+                                  <% }); %>
+                                <% } else { %>
+                                  <div class="text-red-500">Error: No label fields available for this question.</div>
+                                <% } %>
+                              </div>
+                            </div>
+                          
+                          <% } else { %>
+                            <!-- Unknown question type -->
+                            <div class="text-red-500">
+                              Error: Unknown question type "<%= question.questionType %>".
+                            </div>
+                          <% } %>
+                        </div>
+                      <% } %>
+                    </div>
+                  <% } %>
+                </div>
+                <% }); %>
+              <% } else { %>
+                <div class="text-center py-8">
+                  <div class="text-gray-500">
+                    <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                      <path d="M34 40h10v-4a6 6 0 00-10.712-3.714M34 40H14m20 0v-4a9.971 9.971 0 00-.712-3.714M14 40H4v-4a6 6 0 0110.713-3.714M14 40v-4c0-1.313.253-2.566.713-3.714m0 0A9.971 9.971 0 0124 30a9.971 9.971 0 018.287 6.286" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <h3 class="mt-2 text-sm font-medium text-gray-900">No questions available</h3>
+                    <p class="mt-1 text-sm text-gray-500">This passage doesn't have any questions yet.</p>
+                  </div>
+                </div>
+              <% } %>
+            </div>
+            <div class="mt-4 flex justify-end">
+              <button type="submit" class="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded shadow-sm text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                SUBMIT
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Định nghĩa biến test
+    const testId = '<%= currentPassage.testId || "" %>';
+    
+    // Kiểm tra trạng thái đăng nhập
+    const isAuthenticated = '<%= typeof user !== "undefined" && user ? true : false %>' === 'true';
+    
+    // Timer functionality
+    const defaultTimeLimit = parseInt('<%= test.timeLimit %>', 10) * 60; // Convert to seconds
+    let selectedTimeLimit = parseInt('<%= timeLimit %>', 10);
+    let timeRemaining = selectedTimeLimit > 0 ? selectedTimeLimit * 60 : Infinity; // If timeLimit is 0, set to Infinity for unlimited time
+    const timerElement = document.getElementById('timer');
+    
+    // Time limit customization
+    const timeLimitSelect = document.getElementById('time-limit-select');
+    const customTimeContainer = document.getElementById('custom-time-container');
+    const customTimeInput = document.getElementById('custom-time-input');
+    const applyCustomTimeBtn = document.getElementById('apply-custom-time');
+    
+    // Handle time limit selection change
+    timeLimitSelect.addEventListener('change', function() {
+      const selectedValue = this.value;
+      
+      if (selectedValue === 'default') {
+        // Use default time limit from test
+        selectedTimeLimit = parseInt('<%= test.timeLimit %>', 10);
+        timeRemaining = selectedTimeLimit * 60;
+        customTimeContainer.classList.add('hidden');
+      } else if (selectedValue === 'unlimited') {
+        // Set unlimited time
+        selectedTimeLimit = 0;
+        timeRemaining = Infinity;
+        customTimeContainer.classList.add('hidden');
+      } else if (selectedValue === 'custom') {
+        // Show custom time input
+        customTimeContainer.classList.remove('hidden');
+        // Don't update time yet, wait for apply button
+      }
+      
+      // If not custom, update timer display immediately (but don't start counting)
+      if (selectedValue !== 'custom') {
+        // Save time preference to localStorage
+        saveTimePreference();
+        // Update timer display only
+        updateTimer();
+        // Reset timer started state if user changes time limit
+        if (timerStarted) {
+          timerStarted = false;
+          if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+        }
+      }
+    });
+    
+    // Handle apply custom time button
+    applyCustomTimeBtn.addEventListener('click', function() {
+      const customTime = parseInt(customTimeInput.value, 10);
+      if (customTime >= 1) {
+        selectedTimeLimit = customTime;
+        timeRemaining = selectedTimeLimit * 60;
+        saveTimePreference();
+        // Update timer display only
+        updateTimer();
+        // Reset timer started state if user changes time limit
+        if (timerStarted) {
+          timerStarted = false;
+          if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+        }
+      }
+    });
+    
+    // Lưu timer state để giữ thời gian khi chuyển passage
+    function saveTimerState() {
+      if (timeRemaining !== Infinity) {
+        localStorage.setItem(`test_timer_state_${testId}`, JSON.stringify({
+          timeRemaining: timeRemaining,
+          selectedTimeLimit: selectedTimeLimit,
+          timerStarted: timerStarted,
+          timestamp: new Date().getTime()
+        }));
+      }
+    }
+    
+    // Load timer state - chỉ khôi phục khi chuyển passage, reset khi reload
+    function loadTimerState() {
+      // Kiểm tra xem đây có phải là navigation trong session không
+      const isNavigation = sessionStorage.getItem('isNavigating');
+      const savedState = localStorage.getItem(`test_timer_state_${testId}`);
+      
+      if (isNavigation && savedState) {
+        try {
+          const state = JSON.parse(savedState);
+          // Khôi phục timer state khi chuyển passage
+          timeRemaining = state.timeRemaining;
+          selectedTimeLimit = state.selectedTimeLimit;
+          timerStarted = state.timerStarted || false;
+          console.log('Timer state restored from navigation:', state);
+          
+          // Nếu timer đã được bắt đầu trước đó, tiếp tục chạy
+          if (timerStarted && timeRemaining !== Infinity && timeRemaining > 0) {
+            timerInterval = setInterval(updateTimer, 1000);
+          }
+          
+          // Xóa flag navigation
+          sessionStorage.removeItem('isNavigating');
+        } catch (e) {
+          console.error('Error loading timer state:', e);
+        }
+      } else {
+        // Đây là reload trang - reset timer về ban đầu
+        localStorage.removeItem(`test_timer_state_${testId}`);
+        sessionStorage.removeItem('isNavigating');
+        console.log('Timer reset to initial state (page reload)');
+      }
+    }
+    
+    // Save time preference to localStorage and server if authenticated
+    function saveTimePreference() {
+      // Save to localStorage
+      localStorage.setItem(`test_time_preference_${testId}`, JSON.stringify({
+        timeLimit: selectedTimeLimit,
+        timestamp: new Date().getTime()
+      }));
+      
+      // For authenticated users, also save to server
+      if (isAuthenticated) {
+        fetch('/user/practice/<%= test._id %>/save-time-preference', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            timeLimit: selectedTimeLimit
+          })
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (!data.success) {
+            console.error('Failed to save time preference to server:', data.message);
+          }
+        })
+        .catch(error => {
+          console.error('Error saving time preference to server:', error);
+        });
+      }
+    }
+    
+    // Load time preference if exists
+    function loadTimePreference() {
+      // Try to load from localStorage
+      const savedPreference = localStorage.getItem(`test_time_preference_${testId}`);
+      if (savedPreference) {
+        try {
+          const preference = JSON.parse(savedPreference);
+          const timestamp = preference.timestamp;
+          const now = new Date().getTime();
+          // Only use preference if less than 7 days old
+          if (now - timestamp < 7 * 24 * 60 * 60 * 1000) {
+            selectedTimeLimit = preference.timeLimit;
+            timeRemaining = selectedTimeLimit > 0 ? selectedTimeLimit * 60 : Infinity;
+            
+            // Update UI
+            if (selectedTimeLimit === parseInt('<%= test.timeLimit %>', 10)) {
+              timeLimitSelect.value = 'default';
+              customTimeContainer.classList.add('hidden');
+            } else if (selectedTimeLimit === 0) {
+              timeLimitSelect.value = 'unlimited';
+              customTimeContainer.classList.add('hidden');
+            } else {
+              timeLimitSelect.value = 'custom';
+              customTimeInput.value = selectedTimeLimit;
+              customTimeContainer.classList.remove('hidden');
+            }
+          }
+        } catch (e) {
+          console.error('Error parsing saved time preference:', e);
+        }
+      }
+    }
+    
+    // Khai báo timerInterval và trạng thái timer ngay từ đầu
+    let timerInterval;
+    let timerStarted = false;
+    
+    // Load saved time preference và timer state (để không reset khi chuyển passage)
+    loadTimePreference();
+    loadTimerState(); // Khôi phục timer state để giữ thời gian khi chuyển passage
+    
+    // Function to check multiple answer limits
+    function checkMultipleAnswerLimits() {
+      const errors = [];
+      const multipleAnswerContainers = document.querySelectorAll('[data-max-selections]');
+      
+      multipleAnswerContainers.forEach(container => {
+        const questionId = container.dataset.questionId;
+        const maxSelections = parseInt(container.dataset.maxSelections);
+        const checkedBoxes = container.querySelectorAll('.multiple-answer-checkbox:checked');
+        const selectedCount = checkedBoxes.length;
+        
+        if (selectedCount > maxSelections) {
+          errors.push(`Question with multiple answers: You selected ${selectedCount} answers but only ${maxSelections} are allowed.`);
+        }
+      });
+      
+      return errors;
+    }
+    
+    // Function to check answer completion
+    function checkAnswerCompletion() {
+      const questions = document.querySelectorAll('.question-container');
+      let totalQuestions = 0;
+      let answeredQuestions = 0;
+      const unansweredQuestions = [];
+      
+      questions.forEach((questionContainer, index) => {
+        const questionNumber = index + 1;
+        totalQuestions++;
+        
+        // Check different question types
+        const questionElement = questionContainer.querySelector('[data-question-id]');
+        if (!questionElement) return;
+        
+        const questionId = questionElement.getAttribute('data-question-id') || questionElement.dataset.questionId;
+        let isAnswered = false;
+        
+        // Check for multiple choice questions
+        const radioInputs = questionContainer.querySelectorAll('input[type="radio"]:checked');
+        if (radioInputs.length > 0) {
+          isAnswered = true;
+        }
+        
+        // Check for multiple answer questions (checkboxes)
+        const checkboxInputs = questionContainer.querySelectorAll('input[type="checkbox"]:checked');
+        if (checkboxInputs.length > 0) {
+          isAnswered = true;
+        }
+        
+        // Check for text inputs (fill in blank, form completion, etc.)
+        const textInputs = questionContainer.querySelectorAll('input[type="text"]');
+        textInputs.forEach(input => {
+          if (input.value.trim() !== '') {
+            isAnswered = true;
+          }
+        });
+        
+        // Check for select dropdowns (matching questions)
+        const selectInputs = questionContainer.querySelectorAll('select');
+        selectInputs.forEach(select => {
+          if (select.value !== '') {
+            isAnswered = true;
+          }
+        });
+        
+        // Check for ordering questions (if items are reordered)
+        const orderingContainer = questionContainer.querySelector('.ordering-container');
+        if (orderingContainer) {
+          // For ordering questions, we consider them answered by default
+          // since the items are already in some order
+          isAnswered = true;
+        }
+        
+        if (isAnswered) {
+          answeredQuestions++;
+        } else {
+          unansweredQuestions.push(`Question ${questionNumber}`);
+        }
+      });
+      
+      return {
+        totalQuestions: totalQuestions,
+        answeredQuestions: answeredQuestions,
+        unansweredCount: totalQuestions - answeredQuestions,
+        allAnswered: answeredQuestions === totalQuestions,
+        unansweredQuestions: unansweredQuestions
+      };
+    }
+    
+    function updateTimer() {
+      if (timeRemaining === Infinity) {
+        timerElement.textContent = 'No limit';
+        return;
+      }
+      
+      const minutes = Math.floor(timeRemaining / 60);
+      const seconds = timeRemaining % 60;
+      
+      timerElement.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+      
+      if (timeRemaining <= 0 && timerStarted) {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+        }
+        
+        // Show time up notification and auto-submit
+        alert('Time is up! Your test will be submitted automatically.');
+        submitTest();
+      } else if (timerStarted) {
+        timeRemaining--;
+      }
+    }
+    
+    // Function to start timer when user first interacts
+    function startTimer() {
+      if (!timerStarted && timeRemaining !== Infinity) {
+        timerStarted = true;
+        console.log('🚀 Timer started! Time remaining:', Math.floor(timeRemaining/60) + ':' + (timeRemaining%60).toString().padStart(2,'0'));
+        
+        // Hiển thị thông báo ngắn cho user
+        const timerElement = document.getElementById('timer');
+        if (timerElement) {
+          timerElement.style.color = '#059669'; // Green color
+          timerElement.style.fontWeight = 'bold';
+          setTimeout(() => {
+            timerElement.style.color = '';
+            timerElement.style.fontWeight = '';
+          }, 2000);
+        }
+        
+        if (timerInterval) {
+          clearInterval(timerInterval);
+        }
+        timerInterval = setInterval(updateTimer, 1000);
+      }
+    }
+    
+    // Chỉ hiển thị timer ban đầu, không bắt đầu đếm ngược
+    updateTimer();
+    
+    // Event listeners để bắt đầu timer khi play audio HOẶC bắt đầu làm bài
+    function addStartTimerListeners() {
+      // 1. Bắt đầu timer khi click vào nút play audio
+      const playButton = document.getElementById('play-button');
+      if (playButton) {
+        playButton.addEventListener('click', function() {
+          console.log('Play button clicked - starting timer');
+          startTimer();
+        });
+      }
+      
+      // Tìm các play button khác nếu có (cho multiple audio)
+      document.querySelectorAll('[id^="play-button"], .play-btn, button[data-action="play"]').forEach(button => {
+        button.addEventListener('click', function() {
+          console.log('Audio play button clicked - starting timer');
+          startTimer();
+        });
+      });
+      
+      // 2. Bắt đầu timer khi người dùng bắt đầu làm bài
+      document.addEventListener('click', function(e) {
+        // Kiểm tra nếu click vào các phần tử của bài test
+        if (e.target.matches('input[type="text"], input[type="radio"], input[type="checkbox"]') || 
+            e.target.matches('textarea') ||
+            e.target.matches('.multiple-answer-checkbox') ||
+            e.target.matches('.form-completion-field') ||
+            e.target.matches('input[name^="question_"]') ||
+            e.target.closest('.question-container') ||
+            e.target.closest('label[for^="question_"]')) {
+          console.log('User started answering - starting timer');
+          startTimer();
+        }
+      });
+      
+      // 3. Bắt đầu timer khi focus vào input (khi người dùng bắt đầu nhập)
+      document.addEventListener('focus', function(e) {
+        if (e.target.matches('input, textarea')) {
+          console.log('User focused on input - starting timer');
+          startTimer();
+        }
+      }, true);
+      
+      // 4. Bắt đầu timer khi keydown (khi người dùng bắt đầu gõ)
+      document.addEventListener('keydown', function(e) {
+        if (e.target.matches('input, textarea')) {
+          console.log('User started typing - starting timer');
+          startTimer();
+        }
+      });
+      
+      // 5. Bắt đầu timer khi change input (radio, checkbox)
+      document.addEventListener('change', function(e) {
+        if (e.target.matches('input[type="radio"], input[type="checkbox"]') &&
+            e.target.matches('input[name^="question_"]')) {
+          console.log('User selected answer - starting timer');
+          startTimer();
+        }
+      });
+    }
+    
+    // Khởi tạo event listeners
+    addStartTimerListeners();
+    
+    // Form submission
+    const testForm = document.getElementById('test-form');
+    testForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Check if all questions are answered and multiple answer limits are respected
+      const result = checkAnswerCompletion();
+      const multipleAnswerErrors = checkMultipleAnswerLimits();
+      
+      if (multipleAnswerErrors.length > 0) {
+        alert(`Please fix the following issues:\n${multipleAnswerErrors.join('\n')}`);
+        return;
+      }
+      
+      if (!result.allAnswered) {
+        // Show warning for unanswered questions
+        const confirmSubmit = confirm(
+          `You have ${result.unansweredCount} unanswered question(s) out of ${result.totalQuestions}.\n\n` +
+          `Unanswered questions: ${result.unansweredQuestions.join(', ')}\n\n` +
+          `Are you sure you want to submit your test with incomplete answers?`
+        );
+        
+        if (!confirmSubmit) {
+          return; // Don't submit if user cancels
+        }
+      } else {
+        // All questions answered - confirm submission
+        const confirmSubmit = confirm(
+          `You have completed all questions.\n\n` +
+          `Are you sure you want to submit your test? You cannot change your answers after submission.`
+        );
+        
+        if (!confirmSubmit) {
+          return; // Don't submit if user cancels
+        }
+      }
+      
+      // Set navigation flag khi submit
+      sessionStorage.setItem('isNavigating', 'true');
+      
+      if (timerInterval) {
+        clearInterval(timerInterval);
+      }
+      submitTest();
+    });
+    
+    // Hàm gửi bài thi
+    function submitTest() {
+      // Clear timer state when submitting test
+      localStorage.removeItem(`test_timer_state_${testId}`);
+      
+      const testForm = document.getElementById('test-form');
+      const formData = new FormData(testForm);
+      const answers = {};
+      
+      // Sửa đoạn xử lý multiple_answer
+      const multipleAnswerCheckboxes = document.querySelectorAll('input[type="checkbox"][name^="question_"][name*="_option"]');
+      const multipleAnswerQuestions = {};
+      
+      multipleAnswerCheckboxes.forEach(checkbox => {
+        if (checkbox.checked) {
+          const name = checkbox.getAttribute('name');
+          // Sửa regex để phù hợp với cả hai định dạng name có thể có
+          const matches = name.match(/question_([^_]+)_option(?:\[(\d+)\]|_(\d+))/);
+          
+          if (matches) {
+            const questionId = matches[1];
+            const optionIndex = matches[2] || matches[3]; // Lấy index từ một trong hai group
+            
+            if (!multipleAnswerQuestions[questionId]) {
+              multipleAnswerQuestions[questionId] = [];
+            }
+            
+            multipleAnswerQuestions[questionId].push(parseInt(optionIndex));
+          }
+        }
+      });
+      
+      // Thêm các câu trả lời multiple_answer vào object answers
+      Object.entries(multipleAnswerQuestions).forEach(([questionId, selectedOptions]) => {
+        answers[questionId] = selectedOptions;
+      });
+      
+      // Xử lý các câu hỏi matching
+      const matchingQuestions = document.querySelectorAll('[data-question-type="matching"]');
+      matchingQuestions.forEach(element => {
+        const questionId = element.dataset.questionId;
+        const matchingType = element.dataset.matchingType;
+        
+        if (!answers[questionId]) {
+          answers[questionId] = {};
+        }
+        
+        if (matchingType === 'multipleMatches') {
+          // Xử lý Multiple Matches
+          const matchIndex = element.dataset.matchIndex;
+          const matchOption = element.dataset.matchOption;
+          
+          if (element.checked) {
+            if (!answers[questionId][matchIndex]) {
+              answers[questionId][matchIndex] = [];
+            }
+            answers[questionId][matchIndex].push(parseInt(matchOption));
+          }
+        } else {
+          // Xử lý One-to-One và Extra Options
+          if (element.tagName === 'SELECT' && element.value) {
+            const matchIndex = element.dataset.matchIndex;
+            answers[questionId][matchIndex] = parseInt(element.value);
+          }
+        }
+      });
+      
+      // Xử lý form completion questions
+      const formCompletionKeys = Array.from(formData.keys()).filter(key => key.includes('_field_'));
+      const formCompletionGroups = {};
+      
+      formCompletionKeys.forEach(key => {
+        const matches = key.match(/^question_([^_]+)_field_(\d+)$/);
+        if (matches) {
+          const questionId = matches[1];
+          const fieldIndex = matches[2];
+          const fieldId = `field_${fieldIndex}`;
+          
+          if (!formCompletionGroups[questionId]) {
+            formCompletionGroups[questionId] = {};
+          }
+          
+          formCompletionGroups[questionId][fieldId] = formData.get(key);
+        }
+      });
+      
+      // Thêm form completion answers vào object answers
+      Object.entries(formCompletionGroups).forEach(([questionId, fieldAnswers]) => {
+        answers[questionId] = fieldAnswers;
+      });
+      
+      // Xử lý các loại câu hỏi khác (không bao gồm form completion)
+      for (const [key, value] of formData.entries()) {
+        if (key.startsWith('question_') && !key.includes('_match[') && !key.includes('_option[') && !key.includes('_field_')) {
+          const questionId = key.replace('question_', '');
+          answers[questionId] = value;
+        }
+      }
+      
+      // Thêm log để kiểm tra
+      console.log('Answers object:', JSON.stringify(answers, null, 2));
+      
+      // Kiểm tra xem có câu trả lời nào không
+      if (Object.keys(answers).length === 0) {
+        alert('You have not answered any questions. Please check again.');
+        return;
+      }
+      
+      // Calculate time spent based on selected time limit
+      let timeSpent;
+      if (selectedTimeLimit === 0) { // Unlimited time
+        // Use elapsed time since page load as timeSpent
+        timeSpent = Math.floor((new Date() - pageLoadTime) / 1000);
+      } else {
+        timeSpent = selectedTimeLimit * 60 - timeRemaining;
+      }
+      
+      // Gửi dữ liệu lên server
+      fetch('/user/practice/<%= test._id %>/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          testId: '<%= test._id %>',
+          answers: answers,
+          timeSpent: timeSpent,
+          timeLimit: selectedTimeLimit
+        })
+      })
+      .then(response => {
+        if (response.ok) {
+          return response.json();
+        } else {
+          throw new Error('Error submitting test');
+        }
+      })
+      .then(data => {
+        if (data.success) {
+          // Chuyển hướng đến trang kết quả
+          window.location.href = data.redirectUrl;
+        } else {
+          alert('Error submitting test: ' + data.message);
+        }
+      })
+      .catch(error => {
+        console.error('Error submitting test:', error);
+        alert('An error occurred while submitting the test. Please try again.');
+      });
+    }
+    
+    // Track page load time for unlimited time mode
+    const pageLoadTime = new Date();
+    
+    // Save progress functionality
+    const saveProgressButton = document.getElementById('save-progress');
+    if (saveProgressButton) {
+      saveProgressButton.addEventListener('click', function() {
+      const formData = new FormData(testForm);
+      const answers = {};
+      
+      for (const [key, value] of formData.entries()) {
+        if (key.startsWith('question_')) {
+          answers[key] = value;
+        }
+      }
+      
+      // Save to localStorage for non-authenticated users
+      localStorage.setItem(`test_progress_${testId}`, JSON.stringify(answers));
+      
+      // For authenticated users, also save to server
+      if (isAuthenticated) {
+        fetch('/user/practice/<%= test._id %>/save-progress', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            testId: '<%= test._id %>',
+            answers: answers,
+            timeRemaining: timeRemaining,
+            timeLimit: selectedTimeLimit
+          })
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (!data.success) {
+            console.error('Failed to save progress to server:', data.message);
+          }
+        })
+        .catch(error => {
+          console.error('Error saving progress to server:', error);
+        });
+      }
+      
+      // Show saved notification
+      const notification = document.createElement('div');
+      notification.className = 'fixed bottom-4 right-4 bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded shadow-md';
+      notification.innerHTML = `
+        <div class="flex">
+          <div class="flex-shrink-0">
+            <svg class="h-5 w-5 text-green-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <div class="ml-3">
+            <p class="text-sm">Progress saved successfully!</p>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.remove();
+      }, 3000);
+      });
+    }
+
+    // Audio player functionality
+    const audioPlayer = document.getElementById('audio-player');
+    const playButton = document.getElementById('play-button');
+    const playIcon = document.getElementById('play-icon');
+    const pauseIcon = document.getElementById('pause-icon');
+    const currentTimeSpan = document.getElementById('current-time');
+    const totalTimeSpan = document.getElementById('total-time');
+    const progressBar = document.getElementById('progress-bar');
+    const playCountSpan = document.getElementById('play-count');
+    const audioEndedMessage = document.getElementById('audio-ended-message');
+    const speedButton = document.getElementById('playback-speed');
+    
+    let hasPlayed = false;
+    let playsRemaining = 1;
+    let currentSpeed = 1;
+    const speeds = [0.5, 0.75, 1, 1.25, 1.5];
+    let speedIndex = 2; // Start at 1x speed
+    
+    // Disable default audio controls
+    audioPlayer.removeAttribute('controls');
+    
+    // Prevent seeking by disabling mouse events on audio element
+    audioPlayer.style.pointerEvents = 'none';
+    
+    // Format time helper function
+    function formatTime(seconds) {
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = Math.floor(seconds % 60);
+      return `${minutes}:${remainingSeconds < 10 ? '0' : ''}${remainingSeconds}`;
+    }
+    
+    // Update total time when metadata is loaded
+    audioPlayer.addEventListener('loadedmetadata', function() {
+      totalTimeSpan.textContent = formatTime(audioPlayer.duration);
+    });
+    
+    // Update progress and current time
+    audioPlayer.addEventListener('timeupdate', function() {
+      if (audioPlayer.duration) {
+        const progress = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+        progressBar.style.width = progress + '%';
+        currentTimeSpan.textContent = formatTime(audioPlayer.currentTime);
+      }
+    });
+    
+    // Handle audio end
+    audioPlayer.addEventListener('ended', function() {
+      playsRemaining = 0;
+      hasPlayed = true;
+      
+      // Update UI
+      playIcon.classList.remove('hidden');
+      pauseIcon.classList.add('hidden');
+      playButton.disabled = true;
+      playButton.classList.add('opacity-50', 'cursor-not-allowed');
+      playButton.classList.remove('hover:bg-blue-700');
+      
+      playCountSpan.textContent = 'Plays remaining: 0';
+      audioEndedMessage.classList.remove('hidden');
+      
+      // Reset progress bar
+      progressBar.style.width = '100%';
+    });
+    
+    // Play button click handler
+    playButton.addEventListener('click', function() {
+      if (playsRemaining <= 0) {
+        return;
+      }
+      
+      if (audioPlayer.paused) {
+        // Bắt đầu timer khi play audio
+        console.log('Audio started playing - starting timer');
+        startTimer();
+        
+        audioPlayer.play();
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        
+        if (!hasPlayed) {
+          playsRemaining--;
+          playCountSpan.textContent = `Plays remaining: ${playsRemaining}`;
+          hasPlayed = true;
+        }
+      } else {
+        // Don't allow pausing - audio must play to completion
+        return;
+      }
+    });
+    
+    // Speed control
+    speedButton.addEventListener('click', function() {
+      speedIndex = (speedIndex + 1) % speeds.length;
+      currentSpeed = speeds[speedIndex];
+      audioPlayer.playbackRate = currentSpeed;
+      speedButton.textContent = `Speed: ${currentSpeed}x`;
+    });
+    
+    // Prevent seeking attempts
+    audioPlayer.addEventListener('seeking', function() {
+      if (hasPlayed && playsRemaining <= 0) {
+        audioPlayer.currentTime = audioPlayer.duration;
+      }
+    });
+    
+    // Prevent right-click context menu on audio
+    audioPlayer.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+    });
+    
+    // Prevent keyboard shortcuts that might control audio
+    audioPlayer.addEventListener('keydown', function(e) {
+      e.preventDefault();
+    });
+    
+    // Remove the old audio control buttons since we have custom controls now
+    const replayButtons = document.querySelectorAll('#replay-10, #replay-30');
+    replayButtons.forEach(button => {
+      button.style.display = 'none';
+    });
+
+    // Hàm tạo word counter và warning cho một input
+    function addWordCounterToInput(input) {
+      // Kiểm tra nếu đã có word counter thì bỏ qua
+      if (input.parentElement.querySelector('.word-counter') || input.nextElementSibling?.querySelector('.word-counter')) {
+        return;
+      }
+
+      const questionId = input.dataset.questionId;
+      const fieldNumber = input.dataset.fieldNumber;
+      const questionType = input.dataset.questionType;
+      let wordLimit = parseInt(input.dataset.wordLimit) || 1;
+
+      // Nếu không có wordLimit trong data attribute, sử dụng giá trị mặc định
+      if (!input.dataset.wordLimit) {
+        wordLimit = 1; // Giá trị mặc định
+      }
+
+      // Tạo container cho word counter và warning
+      const counterContainer = document.createElement('div');
+      counterContainer.className = 'mt-1.5 word-counter-container';
+      
+      // Word counter với thiết kế đẹp hơn
+      const wordCounter = document.createElement('div');
+      wordCounter.className = 'word-counter flex items-center justify-between text-xs';
+      wordCounter.innerHTML = `
+        <div class="flex items-center space-x-2">
+          <svg class="w-3 h-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          <span class="text-gray-500">
+            ${questionType === 'map_plan_labeling' ? 'Word to fill' : questionType === 'diagram_labelling' ? 'Label' : 'Word'}: 
+            <span class="current-words font-medium">0</span>/<span class="max-words">${wordLimit}</span>
+          </span>
+        </div>
+        <div class="status-indicator">
+          <span class="text-gray-400 hidden status-empty">Not filled</span>
+          <span class="text-green-600 hidden status-correct">✓ Correct number of words</span>
+          <span class="text-yellow-600 hidden status-warning">⚠ Too many words</span>
+        </div>
+      `;
+      
+      // Warning message với thiết kế đẹp hơn
+      const warningDiv = document.createElement('div');
+      warningDiv.className = 'word-warning mt-1.5 p-2 bg-gradient-to-r from-yellow-50 to-orange-50 border-l-3 border-yellow-400 rounded text-yellow-800 text-xs hidden';
+      warningDiv.innerHTML = `
+        <div class="flex items-start">
+          <svg class="w-4 h-4 mr-1.5 flex-shrink-0 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16c-.77.833.192 2.5 1.732 2.5z"></path>
+          </svg>
+          <div>
+            <div class="font-medium text-xs">Exceeded word limit!</div>
+            <div class="warning-text mt-0.5 text-xs">
+              ${questionType === 'map_plan_labeling' ? 'This position' : questionType === 'diagram_labelling' ? 'This label' : 'This empty space'} 
+              only needs to be filled with <strong>${wordLimit} ${wordLimit === 1 ? 'word' : 'words'}</strong>. 
+              Please shorten your answer.
+            </div>
+          </div>
+        </div>
+      `;
+
+      counterContainer.appendChild(wordCounter);
+      counterContainer.appendChild(warningDiv);
+
+      // Tìm vị trí phù hợp để chèn counter
+      let insertPosition = input.nextSibling;
+      let parentContainer = input.parentElement;
+      
+      // Nếu input nằm trong container flex items-center (như map_plan_labeling, diagram_labelling)
+      if (parentContainer.classList.contains('flex') && parentContainer.classList.contains('items-center')) {
+        // Chèn sau container của input
+        parentContainer.parentNode.insertBefore(counterContainer, parentContainer.nextSibling);
+      } else {
+        // Chèn ngay sau input
+        input.parentNode.insertBefore(counterContainer, insertPosition);
+      }
+
+      // Lấy references cho các elements
+      const currentWordsSpan = wordCounter.querySelector('.current-words');
+      const statusEmpty = wordCounter.querySelector('.status-empty');
+      const statusCorrect = wordCounter.querySelector('.status-correct');
+      const statusWarning = wordCounter.querySelector('.status-warning');
+      
+      // Function để cập nhật trạng thái
+      function updateStatus(wordCount) {
+        // Ẩn tất cả status
+        statusEmpty.classList.add('hidden');
+        statusCorrect.classList.add('hidden');
+        statusWarning.classList.add('hidden');
+        
+        if (wordCount === 0) {
+          statusEmpty.classList.remove('hidden');
+        } else if (wordCount > wordLimit) {
+          statusWarning.classList.remove('hidden');
+        } else if (wordCount === wordLimit) {
+          statusCorrect.classList.remove('hidden');
+        }
+      }
+      
+      // Thêm event listener
+      input.addEventListener('input', function() {
+        const words = this.value.trim().split(/\s+/).filter(word => word.length > 0);
+        const wordCount = this.value.trim() === '' ? 0 : words.length;
+        
+        // Update word counter
+        currentWordsSpan.textContent = wordCount;
+        updateStatus(wordCount);
+        
+        // Show/hide warning and apply styling
+        if (wordCount > wordLimit) {
+          warningDiv.classList.remove('hidden');
+          this.classList.add('border-yellow-400', 'bg-yellow-50');
+          this.classList.remove('border-gray-300', 'border-green-400', 'border-blue-400');
+        } else {
+          warningDiv.classList.add('hidden');
+          this.classList.remove('border-yellow-400', 'bg-yellow-50');
+          
+          // Change border color based on word count
+          if (wordCount === wordLimit && wordLimit >= 1) {
+            this.classList.add('border-green-400');
+            this.classList.remove('border-gray-300', 'border-blue-400');
+          } else if (wordCount > 0 && wordCount < wordLimit) {
+            this.classList.add('border-blue-400');
+            this.classList.remove('border-gray-300', 'border-green-400');
+          } else {
+            this.classList.add('border-gray-300');
+            this.classList.remove('border-green-400', 'border-blue-400');
+          }
+        }
+      });
+      
+      // Khởi tạo trạng thái ban đầu
+      updateStatus(0);
+    }
+
+    // Áp dụng cho tất cả các input form completion hiện có
+    function initializeAllFormCompletionInputs() {
+      const allFormInputs = document.querySelectorAll('.form-completion-field');
+      allFormInputs.forEach(input => {
+        addWordCounterToInput(input);
+      });
+    }
+
+    // Khởi tạo ngay lập tức
+    initializeAllFormCompletionInputs();
+
+    // Theo dõi các input được thêm động
+    const observer = new MutationObserver(function(mutations) {
+      mutations.forEach(function(mutation) {
+        mutation.addedNodes.forEach(function(node) {
+          if (node.nodeType === 1) { // Element node
+            const newInputs = node.querySelectorAll ? node.querySelectorAll('.form-completion-field') : [];
+            newInputs.forEach(input => {
+              addWordCounterToInput(input);
+            });
+            
+            // Kiểm tra nếu chính node đó là input
+            if (node.classList && node.classList.contains('form-completion-field')) {
+              addWordCounterToInput(node);
+            }
+          }
+        });
+      });
+    });
+
+    // Bắt đầu theo dõi
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+    
+    // Multiple Answer Selection Limit Logic
+    function initializeMultipleAnswerLimits() {
+      const multipleAnswerContainers = document.querySelectorAll('[data-max-selections]');
+      
+      multipleAnswerContainers.forEach(container => {
+        const questionId = container.dataset.questionId;
+        const maxSelections = parseInt(container.dataset.maxSelections);
+        const checkboxes = container.querySelectorAll('.multiple-answer-checkbox');
+        const counter = document.getElementById(`selection-counter-${questionId}`);
+        const selectedCountSpan = counter.querySelector('.selected-count');
+        
+        // Function để cập nhật trạng thái
+        function updateSelectionState() {
+          const checkedBoxes = container.querySelectorAll('.multiple-answer-checkbox:checked');
+          const selectedCount = checkedBoxes.length;
+          
+          // Cập nhật counter
+          selectedCountSpan.textContent = selectedCount;
+          
+          // Cập nhật màu counter
+          if (selectedCount === maxSelections) {
+            counter.classList.add('text-green-600');
+            counter.classList.remove('text-blue-600', 'text-red-600');
+          } else if (selectedCount > maxSelections) {
+            counter.classList.add('text-red-600');
+            counter.classList.remove('text-blue-600', 'text-green-600');
+          } else {
+            counter.classList.add('text-blue-600');
+            counter.classList.remove('text-green-600', 'text-red-600');
+          }
+          
+          // Disable/enable các checkbox chưa được chọn
+          checkboxes.forEach(checkbox => {
+            if (!checkbox.checked) {
+              if (selectedCount >= maxSelections) {
+                checkbox.disabled = true;
+                checkbox.parentElement.parentElement.classList.add('opacity-50');
+              } else {
+                checkbox.disabled = false;
+                checkbox.parentElement.parentElement.classList.remove('opacity-50');
+              }
+            }
+          });
+          
+          // Hiển thị warning nếu vượt quá
+          let warningDiv = container.parentElement.querySelector('.selection-warning');
+          if (selectedCount > maxSelections) {
+            if (!warningDiv) {
+              warningDiv = document.createElement('div');
+              warningDiv.className = 'selection-warning mt-2 p-2 bg-red-50 border border-red-200 rounded text-red-800 text-sm';
+              warningDiv.innerHTML = `
+                <div class="flex items-center">
+                  <svg class="w-4 h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16c-.77.833.192 2.5 1.732 2.5z"></path>
+                  </svg>
+                  <span>You have selected too many answers. Please uncheck ${selectedCount - maxSelections} option(s).</span>
+                </div>
+              `;
+              container.parentElement.appendChild(warningDiv);
+            } else {
+              warningDiv.querySelector('span').textContent = `You have selected too many answers. Please uncheck ${selectedCount - maxSelections} option(s).`;
+            }
+          } else if (warningDiv) {
+            warningDiv.remove();
+          }
+        }
+        
+        // Thêm event listeners cho tất cả checkboxes
+        checkboxes.forEach(checkbox => {
+          checkbox.addEventListener('change', updateSelectionState);
+        });
+        
+        // Khởi tạo trạng thái ban đầu
+        updateSelectionState();
+      });
+    }
+    
+    // Khởi tạo multiple answer limits
+    initializeMultipleAnswerLimits();
+    
+    // Debug: Log thông tin về multiple answer questions
+    document.querySelectorAll('[data-max-selections]').forEach(container => {
+      const questionId = container.dataset.questionId;
+      const maxSelections = container.dataset.maxSelections;
+      console.log(`🎯 Multiple Answer Question ${questionId}:`);
+      console.log(`   - Max selections: ${maxSelections}`);
+      console.log(`   - Total options: ${container.querySelectorAll('.multiple-answer-checkbox').length}`);
+      
+      // Thêm debug về data source
+      const sourceElement = container.parentElement.querySelector('.text-blue-500');
+      if (sourceElement) {
+        console.log(`   - Data source: ${sourceElement.textContent}`);
+      }
+    });
+    
+    // Passage Navigation Logic
+    <% if (typeof passageNavigation !== 'undefined' && passageNavigation.total > 1) { %>
+      // Auto-save answers before navigating to another passage
+      const passageNavigationLinks = document.querySelectorAll('a[href*="?passage="]');
+      passageNavigationLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          // Auto-save current answers before navigation
+          const answers = {};
+          const formData = new FormData(document.getElementById('test-form'));
+          for (let [key, value] of formData.entries()) {
+            if (key.startsWith('question_')) {
+              answers[key] = value;
+            }
+          }
+          
+          // Save to sessionStorage for quick restore
+          sessionStorage.setItem('practiceAnswers_<%= test._id %>', JSON.stringify(answers));
+          
+          // Add current passage index to URL to preserve time and other state
+          const href = this.getAttribute('href');
+          const url = new URL(href, window.location.origin);
+          
+          // Preserve time limit if it's custom
+          if (selectedTimeLimit !== defaultTimeLimit / 60) {
+            url.searchParams.set('timeLimit', selectedTimeLimit);
+          }
+          
+          this.setAttribute('href', url.pathname + url.search);
+        });
+      });
+      
+      // Restore answers on page load
+      const savedAnswers = sessionStorage.getItem('practiceAnswers_<%= test._id %>');
+      if (savedAnswers) {
+        try {
+          const answers = JSON.parse(savedAnswers);
+          Object.keys(answers).forEach(key => {
+            const element = document.querySelector(`[name="${key}"]`);
+            if (element) {
+              if (element.type === 'radio' || element.type === 'checkbox') {
+                if (element.value === answers[key]) {
+                  element.checked = true;
+                }
+              } else {
+                element.value = answers[key];
+              }
+            }
+          });
+        } catch (e) {
+          console.error('Error restoring saved answers:', e);
+        }
+      }
+    <% } %>
+    
+    // Lưu timer state khi navigation để giữ thời gian qua các passage
+    document.querySelectorAll('a[href*="?passage="]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        console.log('Saving timer state before navigation...');
+        // Set flag để biết đây là navigation, không phải reload
+        sessionStorage.setItem('isNavigating', 'true');
+        saveTimerState();
+      });
+    });
+    
+    // Lưu timer state định kỳ (chỉ khi timer đã bắt đầu)
+    setInterval(function() {
+      if (timerStarted) {
+        saveTimerState();
+      }
+    }, 5000); // Lưu mỗi 5 giây
+    
+    // Lưu timer state trước khi thoát trang (chỉ khi không phải reload)
+    window.addEventListener('beforeunload', function() {
+      // Chỉ lưu nếu không phải là reload trang
+      const isNavigation = sessionStorage.getItem('isNavigating');
+      if (isNavigation) {
+        saveTimerState();
+      } else {
+        // Nếu là reload, xóa timer state
+        localStorage.removeItem(`test_timer_state_${testId}`);
+        console.log('Timer state cleared (page reload)');
+      }
+    });
+    
+    // Auto Audio Switching Logic - reuse existing audioPlayer reference
+    // const audioPlayer = document.getElementById('audio-player'); // Already declared above
+    const audioSource = document.getElementById('audio-source');
+    const currentAudioTitle = document.getElementById('current-audio-title');
+    let currentPassageAudio = <%= typeof passageNavigation !== 'undefined' ? passageNavigation.current : 0 %>;
+    
+    // Function to switch audio based on passage
+    function switchAudio(passageIndex, passageTitle, audioUrl) {
+      if (currentPassageAudio !== passageIndex) {
+        currentPassageAudio = passageIndex;
+        
+        // Update audio source
+        const audioSrc = audioUrl.startsWith('/uploads/audio/') ? audioUrl : `/uploads/audio/${audioUrl.split('/').pop()}`;
+        console.log(`Switching audio to: ${audioSrc}`);
+        
+        audioSource.src = audioSrc;
+        audioPlayer.load();
+        
+        // Update title
+        currentAudioTitle.textContent = passageTitle;
+        
+        // Add error handling
+        audioPlayer.onerror = function(e) {
+          console.error('Audio load error:', e);
+          console.error('Audio source:', audioSrc);
+        };
+        
+        audioPlayer.onloadeddata = function() {
+          console.log('Audio loaded successfully:', passageTitle);
+        };
+        
+        // Visual feedback
+        console.log(`Switched to audio: ${passageTitle}`);
+      }
+    }
+    
+    // Handle manual audio switch buttons
+    document.querySelectorAll('.play-passage-audio').forEach(button => {
+      button.addEventListener('click', function() {
+        const passageIndex = parseInt(this.dataset.passageIndex);
+        const audioUrl = this.dataset.audioUrl;
+        const passageTitle = this.closest('.passage-section').querySelector('h3').textContent;
+        
+        switchAudio(passageIndex, passageTitle, audioUrl);
+        
+        // Auto play
+        audioPlayer.play().catch(e => console.log('Auto-play prevented:', e));
+      });
+    });
+    
+    // Auto-switch audio when scrolling to questions from different passages
+    const observerOptions = {
+      root: null,
+      rootMargin: '-50% 0px -50% 0px',
+      threshold: 0
+    };
+    
+    const questionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const questionElement = entry.target;
+          const passageIndex = parseInt(questionElement.dataset.passageIndex);
+          
+          if (passageIndex !== currentPassageAudio) {
+            // Find passage info
+            const passageSection = document.querySelector(`[data-passage-index="${passageIndex}"]`);
+            if (passageSection) {
+              const passageTitle = passageSection.querySelector('h3').textContent;
+              const audioButton = passageSection.querySelector('.play-passage-audio');
+              const audioUrl = audioButton ? audioButton.dataset.audioUrl : '';
+              
+              switchAudio(passageIndex, passageTitle, audioUrl);
+            }
+          }
+        }
+      });
+    }, observerOptions);
+    
+    // Observe all question containers
+    document.querySelectorAll('.question-container[data-passage-index]').forEach(question => {
+      questionObserver.observe(question);
+    });
+    
+  });
+</script>

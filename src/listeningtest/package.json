@@ -1,0 +1,30 @@
+{
+  "name": "listening-practice-system",
+  "version": "1.0.0",
+  "description": "A web application for listening practice exercises",
+  "main": "app.js",
+  "scripts": {
+    "start": "node ./bin/www",
+    "dev": "nodemon ./bin/www",
+    "build:css": "tailwindcss -i ./public/css/tailwind.css -o ./public/css/styles.css --watch"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-mongo": "^4.6.0",
+    "cookie-parser": "^1.4.7",
+    "csurf": "^1.11.0",
+    "dotenv": "^16.0.3",
+    "ejs": "^3.1.8",
+    "express": "^4.18.2",
+    "express-ejs-layouts": "^2.5.1",
+    "express-session": "^1.17.3",
+    "express-validator": "^6.14.3",
+    "method-override": "^3.0.0",
+    "mongoose": "^6.9.1",
+    "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22",
+    "tailwindcss": "^3.2.6"
+  }
+}

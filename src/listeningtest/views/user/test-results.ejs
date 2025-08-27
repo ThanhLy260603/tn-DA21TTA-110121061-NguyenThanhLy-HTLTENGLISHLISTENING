@@ -1,0 +1,221 @@
+<div class="bg-gray-100 min-h-screen pb-12">
+  <div class="bg-white shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="py-6">
+        <h1 class="text-2xl font-bold text-gray-900">Test Results</h1>
+        <p class="mt-1 text-sm text-gray-500">
+          <%= test.title %> • Official Test
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+    <!-- Results summary -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+      <div class="px-4 py-5 sm:p-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div class="px-6 py-5 border-b md:border-b-0 md:border-r border-gray-200">
+            <div class="text-center">
+              <h3 class="text-lg leading-6 font-medium text-gray-900">Score</h3>
+              <div class="mt-2 flex flex-col">
+                <div class="text-3xl font-semibold text-primary">
+                  <%= stats.percentageScore %>%
+                </div>
+                <div class="text-sm text-gray-500">
+                  <%= userAttempt.score %> / <%= userAttempt.maxScore %> points
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="px-6 py-5 border-b md:border-b-0 md:border-r border-gray-200">
+            <div class="text-center">
+              <h3 class="text-lg leading-6 font-medium text-gray-900">IELTS Band</h3>
+              <div class="mt-2 flex flex-col">
+                <div class="text-3xl font-semibold text-primary">
+                  <%= stats.ieltsScore || 'N/A' %>
+                </div>
+                <div class="text-sm text-gray-500">
+                  Band Score
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="px-6 py-5 border-b md:border-b-0 md:border-r border-gray-200">
+            <div class="text-center">
+              <h3 class="text-lg leading-6 font-medium text-gray-900">Time Spent</h3>
+              <div class="mt-2 flex flex-col">
+                <div class="text-3xl font-semibold text-primary">
+                  <% 
+                    const totalTime = stats.totalTime || 0;
+                    const hours = Math.floor(totalTime / 3600);
+                    const minutes = Math.floor((totalTime % 3600) / 60);
+                    const seconds = totalTime % 60;
+                    
+                    let timeDisplay = '';
+                    if (hours > 0) {
+                      timeDisplay += hours + 'h ';
+                    }
+                    if (minutes > 0 || hours > 0) {
+                      timeDisplay += minutes + 'm ';
+                    }
+                    timeDisplay += seconds + 's';
+                  %>
+                  <%= timeDisplay %>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="px-6 py-5">
+            <div class="text-center">
+              <h3 class="text-lg leading-6 font-medium text-gray-900">Evaluation</h3>
+              <div class="mt-2">
+                <div class="text-3xl font-semibold <%= stats.ieltsDescription.color %>">
+                  <%= stats.ieltsDescription.description %>
+                </div>
+                <div class="text-sm text-gray-500">
+                  IELTS Level
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- IELTS Band Scale Info -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+      <div class="px-4 py-5 sm:p-6">
+        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">IELTS Listening Band Scale</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-3 rounded-lg bg-green-50 border border-green-200">
+            <div class="text-sm font-medium text-green-800">Band 9.0</div>
+            <div class="text-xs text-green-600">39-40 correct</div>
+          </div>
+          <div class="p-3 rounded-lg bg-blue-50 border border-blue-200">
+            <div class="text-sm font-medium text-blue-800">Band 8.5</div>
+            <div class="text-xs text-blue-600">37-38 correct</div>
+          </div>
+          <div class="p-3 rounded-lg bg-indigo-50 border border-indigo-200">
+            <div class="text-sm font-medium text-indigo-800">Band 8.0</div>
+            <div class="text-xs text-indigo-600">35-36 correct</div>
+          </div>
+          <div class="p-3 rounded-lg bg-purple-50 border border-purple-200">
+            <div class="text-sm font-medium text-purple-800">Band 7.5</div>
+            <div class="text-xs text-purple-600">32-34 correct</div>
+          </div>
+          <div class="p-3 rounded-lg bg-yellow-50 border border-yellow-200">
+            <div class="text-sm font-medium text-yellow-800">Band 7.0</div>
+            <div class="text-xs text-yellow-600">30-31 correct</div>
+          </div>
+          <div class="p-3 rounded-lg bg-orange-50 border border-orange-200">
+            <div class="text-sm font-medium text-orange-800">Band 6.5</div>
+            <div class="text-xs text-orange-600">26-29 correct</div>
+          </div>
+          <div class="p-3 rounded-lg bg-red-50 border border-red-200">
+            <div class="text-sm font-medium text-red-800">Band 6.0</div>
+            <div class="text-xs text-red-600">23-25 correct</div>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-50 border border-gray-200">
+            <div class="text-sm font-medium text-gray-800">Band 5.5</div>
+            <div class="text-xs text-gray-600">18-22 correct</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Performance by question type -->
+    <% if (Object.keys(stats.scoresByType).length > 0) { %>
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+      <div class="px-4 py-5 sm:p-6">
+        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Performance by Question Type</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <% Object.keys(stats.scoresByType).forEach(type => { %>
+          <div class="p-4 border rounded-lg">
+            <h4 class="font-medium text-gray-900 capitalize"><%= type.replace(/([A-Z])/g, ' $1').trim() %></h4>
+            <div class="mt-2">
+              <div class="flex items-center">
+                <div class="flex-1 bg-gray-200 rounded-full h-2">
+                  <div class="bg-primary h-2 rounded-full" style="width: <%= stats.scoresByType[type] %>%"></div>
+                </div>
+                <span class="ml-2 text-sm font-medium text-gray-900"><%= stats.scoresByType[type] %>%</span>
+              </div>
+            </div>
+          </div>
+          <% }); %>
+        </div>
+      </div>
+    </div>
+    <% } %>
+
+    <!-- Detailed Results -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+      <div class="px-4 py-5 sm:p-6">
+        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Detailed Results</h3>
+        
+        <% test.passages.forEach((passage, passageIndex) => { %>
+        <div class="mb-8">
+          <h4 class="text-md font-medium text-gray-900 mb-4">
+            Passage <%= passageIndex + 1 %>: <%= passage.passageId.title %>
+          </h4>
+          
+          <div class="space-y-4">
+            <% passage.questions.forEach((question, questionIndex) => { %>
+            <% const userAnswer = userAnswers[question._id.toString()]; %>
+            <div class="border rounded-lg p-4 <%= userAnswer && userAnswer.isCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200' %>">
+              <div class="flex items-start justify-between">
+                <div class="flex-1">
+                  <p class="text-sm font-medium text-gray-900">
+                    Question <%= question.order || (questionIndex + 1) %>
+                    <span class="ml-2 px-2 py-1 text-xs rounded-full <%= userAnswer && userAnswer.isCorrect ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' %>">
+                      <%= userAnswer && userAnswer.isCorrect ? 'Correct' : 'Incorrect' %>
+                    </span>
+                  </p>
+                  <p class="mt-1 text-sm text-gray-600"><%= question.questionText %></p>
+                  
+                  <div class="mt-2 text-sm">
+                    <p class="text-gray-600">
+                      <span class="font-medium">Your answer:</span> 
+                      <span class="<%= userAnswer && userAnswer.isCorrect ? 'text-green-600' : 'text-red-600' %>">
+                        <%= userAnswer ? (userAnswer.userAnswer || 'No answer') : 'No answer' %>
+                      </span>
+                    </p>
+                    <% if (userAnswer && !userAnswer.isCorrect) { %>
+                    <p class="text-gray-600">
+                      <span class="font-medium">Correct answer:</span> 
+                      <span class="text-green-600">
+                        <%= questionMap[question._id.toString()].correctAnswer %>
+                      </span>
+                    </p>
+                    <% } %>
+                  </div>
+                </div>
+                
+                <div class="ml-4 text-right">
+                  <span class="text-sm font-medium text-gray-900">
+                    <%= userAnswer ? userAnswer.score : 0 %> / <%= question.score || 1 %> pts
+                  </span>
+                </div>
+              </div>
+            </div>
+            <% }); %>
+          </div>
+        </div>
+        <% }); %>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="mt-8 flex justify-center space-x-4">
+      <a href="/user/dashboard" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+        Back to Dashboard
+      </a>
+      <a href="/user/tests" class="bg-gray-200 text-gray-800 px-6 py-2 rounded-lg hover:bg-gray-300 transition-colors">
+        Take Another Test
+      </a>
+    </div>
+  </div>
+</div> 

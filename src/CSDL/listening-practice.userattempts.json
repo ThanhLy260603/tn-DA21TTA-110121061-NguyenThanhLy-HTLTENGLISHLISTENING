@@ -1,0 +1,1969 @@
+[{
+  "_id": {
+    "$oid": "6832be5bca989ef47f25b4b7"
+  },
+  "userId": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "testId": {
+    "$oid": "6832acb9545ae647d590e14b"
+  },
+  "startTime": {
+    "$date": "2025-05-25T06:53:06.855Z"
+  },
+  "totalTime": 0,
+  "score": 28,
+  "maxScore": 29,
+  "answers": [
+    {
+      "questionId": {
+        "$oid": "683281c021b14964c00b5ef0"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six",
+        "field_6": "seven",
+        "field_7": "eight",
+        "field_8": "nice e",
+        "field_9": "ten"
+      },
+      "isCorrect": true,
+      "score": 10,
+      "_id": {
+        "$oid": "6832be5bca989ef47f25b4b8"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "683283f621b14964c00b5f75"
+      },
+      "userAnswer": "A has been in business for longer than most of its competitors. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "6832be5bca989ef47f25b4b9"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832843821b14964c00b5f87"
+      },
+      "userAnswer": "B Heysham ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "6832be5bca989ef47f25b4ba"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832851d21b14964c00b5fbd"
+      },
+      "userAnswer": "C five ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "6832be5bca989ef47f25b4bb"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832871ec26810cb832594d6"
+      },
+      "userAnswer": "A guaranteeing themselves a larger room. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "6832be5bca989ef47f25b4bc"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832899cc26810cb832594e8"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six"
+      },
+      "isCorrect": true,
+      "score": 5,
+      "_id": {
+        "$oid": "6832be5bca989ef47f25b4bd"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832a282aa53d145f2b0984b"
+      },
+      "userAnswer": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5
+      },
+      "isCorrect": true,
+      "score": 6,
+      "_id": {
+        "$oid": "6832be5bca989ef47f25b4be"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aa03bfd21cc9842b565f"
+      },
+      "userAnswer": "A There is conflicting evidence about whether oldest children perform best in intelligence tests",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "6832be5bca989ef47f25b4bf"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aa1ebfd21cc9842b566f"
+      },
+      "userAnswer": "B The advantages they have only lead to a slightly higher level of achievement. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "6832be5bca989ef47f25b4c0"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aade545ae647d590e0c9"
+      },
+      "userAnswer": [
+        0,
+        1
+      ],
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "6832be5bca989ef47f25b4c1"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832ac7a545ae647d590e0ec"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six",
+        "field_6": "seven",
+        "field_7": "eight",
+        "field_8": " ten"
+      },
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "6832be5bca989ef47f25b4c2"
+      }
+    }
+  ],
+  "status": "completed",
+  "completedAt": {
+    "$date": "2025-05-25T06:53:15.855Z"
+  },
+  "createdAt": {
+    "$date": "2025-05-25T06:53:15.874Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-11T07:59:43.822Z"
+  },
+  "__v": 0,
+  "ieltsDescription": {
+    "description": "Xuất sắc",
+    "color": "text-green-600",
+    "bgColor": "bg-green-100"
+  },
+  "ieltsScore": 9
+},
+{
+  "_id": {
+    "$oid": "683b064fdd215a7b931ea85e"
+  },
+  "userId": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "testId": {
+    "$oid": "6836e9020abdb654ac4cdac0"
+  },
+  "startTime": {
+    "$date": "2025-05-31T13:37:49.159Z"
+  },
+  "totalTime": 0,
+  "score": 10,
+  "maxScore": 10,
+  "answers": [
+    {
+      "questionId": {
+        "$oid": "6836e1220abdb654ac4cd983"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four"
+      },
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "683b064fdd215a7b931ea85f"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e3270abdb654ac4cd9b6"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "four",
+        "field_3": "five",
+        "field_4": "six",
+        "field_5": "seven"
+      },
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "683b064fdd215a7b931ea860"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e45a0abdb654ac4cd9d3"
+      },
+      "userAnswer": "A  as an amenity provided by the city council. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "683b064fdd215a7b931ea861"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e4890abdb654ac4cd9dd"
+      },
+      "userAnswer": "B She was a council member responsible for giving the public access. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "683b064fdd215a7b931ea862"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e4c50abdb654ac4cd9e7"
+      },
+      "userAnswer": "C public meetings. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "683b064fdd215a7b931ea863"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e4f80abdb654ac4cd9f1"
+      },
+      "userAnswer": "A 2013 ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "683b064fdd215a7b931ea864"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e68a0abdb654ac4cda2e"
+      },
+      "userAnswer": [
+        0,
+        1
+      ],
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "683b064fdd215a7b931ea865"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e6c00abdb654ac4cda38"
+      },
+      "userAnswer": [
+        0,
+        1
+      ],
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "683b064fdd215a7b931ea866"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e7bf0abdb654ac4cda51"
+      },
+      "userAnswer": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5
+      },
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "683b064fdd215a7b931ea867"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e8de0abdb654ac4cda69"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six",
+        "field_6": "seven",
+        "field_7": "eight",
+        "field_8": "nice",
+        "field_9": "ten"
+      },
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "683b064fdd215a7b931ea868"
+      }
+    }
+  ],
+  "status": "completed",
+  "completedAt": {
+    "$date": "2025-05-31T13:38:23.159Z"
+  },
+  "createdAt": {
+    "$date": "2025-05-31T13:38:23.168Z"
+  },
+  "updatedAt": {
+    "$date": "2025-07-19T04:43:01.740Z"
+  },
+  "__v": 0,
+  "ieltsDescription": {
+    "description": "Xuất sắc",
+    "color": "text-green-600",
+    "bgColor": "bg-green-100"
+  },
+  "ieltsScore": 9
+},
+{
+  "_id": {
+    "$oid": "6842624c47309be00d23d8ac"
+  },
+  "userId": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "testId": {
+    "$oid": "6836e9020abdb654ac4cdac0"
+  },
+  "startTime": {
+    "$date": "2025-06-06T03:36:23.821Z"
+  },
+  "totalTime": 0,
+  "score": 1,
+  "maxScore": 10,
+  "answers": [
+    {
+      "questionId": {
+        "$oid": "6836e1220abdb654ac4cd983"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four"
+      },
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "6842624c47309be00d23d8ad"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e3270abdb654ac4cd9b6"
+      },
+      "userAnswer": {
+        "field_0": "",
+        "field_1": "",
+        "field_2": "",
+        "field_3": "",
+        "field_4": "",
+        "field_5": ""
+      },
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "6842624c47309be00d23d8ae"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e45a0abdb654ac4cd9d3"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "6842624c47309be00d23d8af"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e4890abdb654ac4cd9dd"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "6842624c47309be00d23d8b0"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e4c50abdb654ac4cd9e7"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "6842624c47309be00d23d8b1"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e4f80abdb654ac4cd9f1"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "6842624c47309be00d23d8b2"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e68a0abdb654ac4cda2e"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "6842624c47309be00d23d8b3"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e6c00abdb654ac4cda38"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "6842624c47309be00d23d8b4"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e7bf0abdb654ac4cda51"
+      },
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "6842624c47309be00d23d8b5"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e8de0abdb654ac4cda69"
+      },
+      "userAnswer": {
+        "field_0": "",
+        "field_1": "",
+        "field_2": "",
+        "field_3": "",
+        "field_4": "",
+        "field_5": "",
+        "field_6": "",
+        "field_7": "",
+        "field_8": "",
+        "field_9": ""
+      },
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "6842624c47309be00d23d8b6"
+      }
+    }
+  ],
+  "status": "completed",
+  "completedAt": {
+    "$date": "2025-06-06T03:36:44.821Z"
+  },
+  "createdAt": {
+    "$date": "2025-06-06T03:36:44.847Z"
+  },
+  "updatedAt": {
+    "$date": "2025-07-19T04:42:59.422Z"
+  },
+  "__v": 0,
+  "ieltsDescription": {
+    "description": "Cần cải thiện",
+    "color": "text-red-600",
+    "bgColor": "bg-red-100"
+  },
+  "ieltsScore": 3.5
+},
+{
+  "_id": {
+    "$oid": "684a505510d76966aa525faf"
+  },
+  "userId": {
+    "$oid": "6828214e22a303e3317115d4"
+  },
+  "testId": {
+    "$oid": "684a4f2b10d76966aa525f91"
+  },
+  "startTime": {
+    "$date": "2025-06-12T03:58:10.319Z"
+  },
+  "totalTime": 0,
+  "score": 1,
+  "maxScore": 1,
+  "answers": [
+    {
+      "questionId": {
+        "$oid": "684a4b69b474faaf6a0752a9"
+      },
+      "userAnswer": "A",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "684a505510d76966aa525fb0"
+      }
+    }
+  ],
+  "status": "completed",
+  "completedAt": {
+    "$date": "2025-06-12T03:58:13.319Z"
+  },
+  "createdAt": {
+    "$date": "2025-06-12T03:58:13.322Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-10T05:52:43.038Z"
+  },
+  "__v": 0,
+  "ieltsDescription": {
+    "description": "Xuất sắc",
+    "color": "text-green-600",
+    "bgColor": "bg-green-100"
+  },
+  "ieltsScore": 9
+},
+{
+  "_id": {
+    "$oid": "684a944710d76966aa5260c3"
+  },
+  "userId": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "testId": {
+    "$oid": "684a4f2b10d76966aa525f91"
+  },
+  "startTime": {
+    "$date": "2025-06-12T08:48:03.755Z"
+  },
+  "totalTime": 0,
+  "score": 1,
+  "maxScore": 1,
+  "answers": [
+    {
+      "questionId": {
+        "$oid": "684a4b69b474faaf6a0752a9"
+      },
+      "userAnswer": "A",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "684a944710d76966aa5260c4"
+      }
+    }
+  ],
+  "status": "completed",
+  "completedAt": {
+    "$date": "2025-06-12T08:48:07.755Z"
+  },
+  "createdAt": {
+    "$date": "2025-06-12T08:48:07.759Z"
+  },
+  "updatedAt": {
+    "$date": "2025-07-19T04:42:58.010Z"
+  },
+  "__v": 0,
+  "ieltsDescription": {
+    "description": "Xuất sắc",
+    "color": "text-green-600",
+    "bgColor": "bg-green-100"
+  },
+  "ieltsScore": 9
+},
+{
+  "_id": {
+    "$oid": "6865f5eac258448eed126606"
+  },
+  "userId": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "testId": {
+    "$oid": "6842606447309be00d23d7a5"
+  },
+  "startTime": {
+    "$date": "2025-07-03T03:14:59.423Z"
+  },
+  "totalTime": 0,
+  "score": 30,
+  "maxScore": 34,
+  "answers": [
+    {
+      "questionId": {
+        "$oid": "6836e1220abdb654ac4cd983"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four"
+      },
+      "isCorrect": true,
+      "score": 4,
+      "_id": {
+        "$oid": "6865f5eac258448eed126607"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e3270abdb654ac4cd9b6"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six"
+      },
+      "isCorrect": false,
+      "score": 2,
+      "_id": {
+        "$oid": "6865f5eac258448eed126608"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e45a0abdb654ac4cd9d3"
+      },
+      "userAnswer": "A  as an amenity provided by the city council. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "6865f5eac258448eed126609"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e4890abdb654ac4cd9dd"
+      },
+      "userAnswer": "B She was a council member responsible for giving the public access. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "6865f5eac258448eed12660a"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e4c50abdb654ac4cd9e7"
+      },
+      "userAnswer": "C public meetings. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "6865f5eac258448eed12660b"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e4f80abdb654ac4cd9f1"
+      },
+      "userAnswer": "A 2013 ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "6865f5eac258448eed12660c"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e68a0abdb654ac4cda2e"
+      },
+      "userAnswer": [
+        0,
+        1
+      ],
+      "isCorrect": true,
+      "score": 2,
+      "_id": {
+        "$oid": "6865f5eac258448eed12660d"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e6c00abdb654ac4cda38"
+      },
+      "userAnswer": [
+        0,
+        1
+      ],
+      "isCorrect": true,
+      "score": 2,
+      "_id": {
+        "$oid": "6865f5eac258448eed12660e"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e7bf0abdb654ac4cda51"
+      },
+      "userAnswer": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5
+      },
+      "isCorrect": true,
+      "score": 6,
+      "_id": {
+        "$oid": "6865f5eac258448eed12660f"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6836e8de0abdb654ac4cda69"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six",
+        "field_6": "seven",
+        "field_7": "eight",
+        "field_8": "nice",
+        "field_9": "ten"
+      },
+      "isCorrect": true,
+      "score": 10,
+      "_id": {
+        "$oid": "6865f5eac258448eed126610"
+      }
+    }
+  ],
+  "status": "completed",
+  "completedAt": {
+    "$date": "2025-07-03T03:15:54.423Z"
+  },
+  "createdAt": {
+    "$date": "2025-07-03T03:15:54.436Z"
+  },
+  "updatedAt": {
+    "$date": "2025-07-19T04:42:55.684Z"
+  },
+  "__v": 0,
+  "ieltsDescription": {
+    "description": "Rất tốt",
+    "color": "text-blue-600",
+    "bgColor": "bg-blue-100"
+  },
+  "ieltsScore": 8
+},
+{
+  "_id": {
+    "$oid": "68773bbbf83a5a2d87d64f83"
+  },
+  "userId": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "testId": {
+    "$oid": "6842607a47309be00d23d7e5"
+  },
+  "startTime": {
+    "$date": "2025-07-16T05:39:57.143Z"
+  },
+  "totalTime": 0,
+  "score": 35,
+  "maxScore": 40,
+  "answers": [
+    {
+      "questionId": {
+        "$oid": "683281c021b14964c00b5ef0"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six",
+        "field_6": "seven",
+        "field_7": "eight",
+        "field_8": "nice",
+        "field_9": "ten"
+      },
+      "isCorrect": false,
+      "score": 9,
+      "_id": {
+        "$oid": "68773bbbf83a5a2d87d64f84"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "683283f621b14964c00b5f75"
+      },
+      "userAnswer": "A has been in business for longer than most of its competitors. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "68773bbbf83a5a2d87d64f85"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832843821b14964c00b5f87"
+      },
+      "userAnswer": "B Heysham ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "68773bbbf83a5a2d87d64f86"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832851d21b14964c00b5fbd"
+      },
+      "userAnswer": "C five ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "68773bbbf83a5a2d87d64f87"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832871ec26810cb832594d6"
+      },
+      "userAnswer": "A guaranteeing themselves a larger room. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "68773bbbf83a5a2d87d64f88"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832899cc26810cb832594e8"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "four",
+        "field_3": "five",
+        "field_4": "six",
+        "field_5": "seven"
+      },
+      "isCorrect": false,
+      "score": 2,
+      "_id": {
+        "$oid": "68773bbbf83a5a2d87d64f89"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832a282aa53d145f2b0984b"
+      },
+      "userAnswer": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5
+      },
+      "isCorrect": true,
+      "score": 6,
+      "_id": {
+        "$oid": "68773bbbf83a5a2d87d64f8a"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aa03bfd21cc9842b565f"
+      },
+      "userAnswer": "A There is conflicting evidence about whether oldest children perform best in intelligence tests",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "68773bbbf83a5a2d87d64f8b"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aa1ebfd21cc9842b566f"
+      },
+      "userAnswer": "B The advantages they have only lead to a slightly higher level of achievement. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "68773bbbf83a5a2d87d64f8c"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aade545ae647d590e0c9"
+      },
+      "userAnswer": [
+        0,
+        1
+      ],
+      "isCorrect": true,
+      "score": 2,
+      "_id": {
+        "$oid": "68773bbbf83a5a2d87d64f8d"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832ac7a545ae647d590e0ec"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six",
+        "field_6": "seven",
+        "field_7": "eight",
+        "field_8": "nice",
+        "field_9": "ten"
+      },
+      "isCorrect": true,
+      "score": 10,
+      "_id": {
+        "$oid": "68773bbbf83a5a2d87d64f8e"
+      }
+    }
+  ],
+  "status": "completed",
+  "completedAt": {
+    "$date": "2025-07-16T05:42:19.143Z"
+  },
+  "createdAt": {
+    "$date": "2025-07-16T05:42:19.147Z"
+  },
+  "updatedAt": {
+    "$date": "2025-07-16T05:42:19.147Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68773cf9f83a5a2d87d65066"
+  },
+  "userId": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "testId": {
+    "$oid": "6842607a47309be00d23d7e5"
+  },
+  "startTime": {
+    "$date": "2025-07-16T05:46:16.172Z"
+  },
+  "totalTime": 0,
+  "score": 40,
+  "maxScore": 40,
+  "answers": [
+    {
+      "questionId": {
+        "$oid": "683281c021b14964c00b5ef0"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six",
+        "field_6": "seven",
+        "field_7": "eight",
+        "field_8": "nice e",
+        "field_9": "ten"
+      },
+      "isCorrect": true,
+      "score": 10,
+      "_id": {
+        "$oid": "68773cf9f83a5a2d87d65067"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "683283f621b14964c00b5f75"
+      },
+      "userAnswer": "A has been in business for longer than most of its competitors. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "68773cf9f83a5a2d87d65068"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832843821b14964c00b5f87"
+      },
+      "userAnswer": "B Heysham ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "68773cf9f83a5a2d87d65069"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832851d21b14964c00b5fbd"
+      },
+      "userAnswer": "C five ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "68773cf9f83a5a2d87d6506a"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832871ec26810cb832594d6"
+      },
+      "userAnswer": "A guaranteeing themselves a larger room. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "68773cf9f83a5a2d87d6506b"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832899cc26810cb832594e8"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six"
+      },
+      "isCorrect": true,
+      "score": 6,
+      "_id": {
+        "$oid": "68773cf9f83a5a2d87d6506c"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832a282aa53d145f2b0984b"
+      },
+      "userAnswer": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5
+      },
+      "isCorrect": true,
+      "score": 6,
+      "_id": {
+        "$oid": "68773cf9f83a5a2d87d6506d"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aa03bfd21cc9842b565f"
+      },
+      "userAnswer": "A There is conflicting evidence about whether oldest children perform best in intelligence tests",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "68773cf9f83a5a2d87d6506e"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aa1ebfd21cc9842b566f"
+      },
+      "userAnswer": "B The advantages they have only lead to a slightly higher level of achievement. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "68773cf9f83a5a2d87d6506f"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aade545ae647d590e0c9"
+      },
+      "userAnswer": [
+        0,
+        1
+      ],
+      "isCorrect": true,
+      "score": 2,
+      "_id": {
+        "$oid": "68773cf9f83a5a2d87d65070"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832ac7a545ae647d590e0ec"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six",
+        "field_6": "seven",
+        "field_7": "eight",
+        "field_8": "nice",
+        "field_9": "ten"
+      },
+      "isCorrect": true,
+      "score": 10,
+      "_id": {
+        "$oid": "68773cf9f83a5a2d87d65071"
+      }
+    }
+  ],
+  "status": "completed",
+  "completedAt": {
+    "$date": "2025-07-16T05:47:37.172Z"
+  },
+  "createdAt": {
+    "$date": "2025-07-16T05:47:37.179Z"
+  },
+  "updatedAt": {
+    "$date": "2025-07-19T04:42:53.779Z"
+  },
+  "__v": 0,
+  "ieltsDescription": {
+    "description": "Xuất sắc",
+    "color": "text-green-600",
+    "bgColor": "bg-green-100"
+  },
+  "ieltsScore": 9
+},
+{
+  "_id": {
+    "$oid": "687b20410468ed881d8fd7a4"
+  },
+  "userId": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "testId": {
+    "$oid": "6842607a47309be00d23d7e5"
+  },
+  "startTime": {
+    "$date": "2025-07-19T04:33:09.197Z"
+  },
+  "totalTime": 0,
+  "score": 40,
+  "maxScore": 40,
+  "answers": [
+    {
+      "questionId": {
+        "$oid": "683281c021b14964c00b5ef0"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six",
+        "field_6": "seven",
+        "field_7": "eight",
+        "field_8": "nice e",
+        "field_9": "ten"
+      },
+      "isCorrect": true,
+      "score": 10,
+      "_id": {
+        "$oid": "687b20410468ed881d8fd7a5"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "683283f621b14964c00b5f75"
+      },
+      "userAnswer": "A has been in business for longer than most of its competitors. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "687b20410468ed881d8fd7a6"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832843821b14964c00b5f87"
+      },
+      "userAnswer": "B Heysham ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "687b20410468ed881d8fd7a7"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832851d21b14964c00b5fbd"
+      },
+      "userAnswer": "C five ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "687b20410468ed881d8fd7a8"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832871ec26810cb832594d6"
+      },
+      "userAnswer": "A guaranteeing themselves a larger room. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "687b20410468ed881d8fd7a9"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832899cc26810cb832594e8"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six"
+      },
+      "isCorrect": true,
+      "score": 6,
+      "_id": {
+        "$oid": "687b20410468ed881d8fd7aa"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832a282aa53d145f2b0984b"
+      },
+      "userAnswer": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5
+      },
+      "isCorrect": true,
+      "score": 6,
+      "_id": {
+        "$oid": "687b20410468ed881d8fd7ab"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aa03bfd21cc9842b565f"
+      },
+      "userAnswer": "A There is conflicting evidence about whether oldest children perform best in intelligence tests",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "687b20410468ed881d8fd7ac"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aa1ebfd21cc9842b566f"
+      },
+      "userAnswer": "B The advantages they have only lead to a slightly higher level of achievement. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "687b20410468ed881d8fd7ad"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aade545ae647d590e0c9"
+      },
+      "userAnswer": [
+        0,
+        1
+      ],
+      "isCorrect": true,
+      "score": 2,
+      "_id": {
+        "$oid": "687b20410468ed881d8fd7ae"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832ac7a545ae647d590e0ec"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six",
+        "field_6": "seven",
+        "field_7": "eight",
+        "field_8": "nice",
+        "field_9": "ten"
+      },
+      "isCorrect": true,
+      "score": 10,
+      "_id": {
+        "$oid": "687b20410468ed881d8fd7af"
+      }
+    }
+  ],
+  "status": "completed",
+  "ieltsScore": 9,
+  "completedAt": {
+    "$date": "2025-07-19T04:34:09.197Z"
+  },
+  "createdAt": {
+    "$date": "2025-07-19T04:34:09.226Z"
+  },
+  "updatedAt": {
+    "$date": "2025-07-19T04:42:49.010Z"
+  },
+  "__v": 0,
+  "ieltsDescription": {
+    "description": "Xuất sắc",
+    "color": "text-green-600",
+    "bgColor": "bg-green-100"
+  }
+},
+{
+  "_id": {
+    "$oid": "687b3c9c8d0e339a7013db27"
+  },
+  "userId": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "testId": {
+    "$oid": "6842607a47309be00d23d7e5"
+  },
+  "startTime": {
+    "$date": "2025-07-19T06:33:23.314Z"
+  },
+  "totalTime": 0,
+  "score": 40,
+  "maxScore": 40,
+  "answers": [
+    {
+      "questionId": {
+        "$oid": "683281c021b14964c00b5ef0"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six",
+        "field_6": "seven",
+        "field_7": "eight",
+        "field_8": "nice e",
+        "field_9": "10"
+      },
+      "isCorrect": true,
+      "score": 10,
+      "_id": {
+        "$oid": "687b3c9c8d0e339a7013db28"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "683283f621b14964c00b5f75"
+      },
+      "userAnswer": "A has been in business for longer than most of its competitors. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "687b3c9c8d0e339a7013db29"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832843821b14964c00b5f87"
+      },
+      "userAnswer": "B Heysham ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "687b3c9c8d0e339a7013db2a"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832851d21b14964c00b5fbd"
+      },
+      "userAnswer": "C five ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "687b3c9c8d0e339a7013db2b"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832871ec26810cb832594d6"
+      },
+      "userAnswer": "A guaranteeing themselves a larger room. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "687b3c9c8d0e339a7013db2c"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832899cc26810cb832594e8"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six"
+      },
+      "isCorrect": true,
+      "score": 6,
+      "_id": {
+        "$oid": "687b3c9c8d0e339a7013db2d"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832a282aa53d145f2b0984b"
+      },
+      "userAnswer": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5
+      },
+      "isCorrect": true,
+      "score": 6,
+      "_id": {
+        "$oid": "687b3c9c8d0e339a7013db2e"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aa03bfd21cc9842b565f"
+      },
+      "userAnswer": "A There is conflicting evidence about whether oldest children perform best in intelligence tests",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "687b3c9c8d0e339a7013db2f"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aa1ebfd21cc9842b566f"
+      },
+      "userAnswer": "B The advantages they have only lead to a slightly higher level of achievement. ",
+      "isCorrect": true,
+      "score": 1,
+      "_id": {
+        "$oid": "687b3c9c8d0e339a7013db30"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aade545ae647d590e0c9"
+      },
+      "userAnswer": [
+        0,
+        1
+      ],
+      "isCorrect": true,
+      "score": 2,
+      "_id": {
+        "$oid": "687b3c9c8d0e339a7013db31"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832ac7a545ae647d590e0ec"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "two",
+        "field_2": "three",
+        "field_3": "four",
+        "field_4": "five",
+        "field_5": "six",
+        "field_6": "seven",
+        "field_7": "eight",
+        "field_8": "nice",
+        "field_9": "ten"
+      },
+      "isCorrect": true,
+      "score": 10,
+      "_id": {
+        "$oid": "687b3c9c8d0e339a7013db32"
+      }
+    }
+  ],
+  "status": "completed",
+  "ieltsScore": 9,
+  "completedAt": {
+    "$date": "2025-07-19T06:35:08.314Z"
+  },
+  "createdAt": {
+    "$date": "2025-07-19T06:35:08.339Z"
+  },
+  "updatedAt": {
+    "$date": "2025-07-21T02:49:09.452Z"
+  },
+  "__v": 0,
+  "ieltsDescription": {
+    "description": "Xuất sắc",
+    "color": "text-green-600",
+    "bgColor": "bg-green-100"
+  }
+},
+{
+  "_id": {
+    "$oid": "689714b76a6a07e1cbb16f83"
+  },
+  "userId": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "testId": {
+    "$oid": "6832acb9545ae647d590e14b"
+  },
+  "startTime": {
+    "$date": "2025-08-09T09:28:05.801Z"
+  },
+  "totalTime": 0,
+  "score": 1,
+  "maxScore": 40,
+  "answers": [
+    {
+      "questionId": {
+        "$oid": "683281c021b14964c00b5ef0"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "",
+        "field_2": "",
+        "field_3": "",
+        "field_4": "",
+        "field_5": "",
+        "field_6": "",
+        "field_7": "",
+        "field_8": "",
+        "field_9": ""
+      },
+      "isCorrect": false,
+      "score": 1,
+      "_id": {
+        "$oid": "689714b76a6a07e1cbb16f84"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "683283f621b14964c00b5f75"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689714b76a6a07e1cbb16f85"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832843821b14964c00b5f87"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689714b76a6a07e1cbb16f86"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832851d21b14964c00b5fbd"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689714b76a6a07e1cbb16f87"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832871ec26810cb832594d6"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689714b76a6a07e1cbb16f88"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832899cc26810cb832594e8"
+      },
+      "userAnswer": {
+        "field_0": "",
+        "field_1": "",
+        "field_2": "",
+        "field_3": "",
+        "field_4": "",
+        "field_5": ""
+      },
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689714b76a6a07e1cbb16f89"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832a282aa53d145f2b0984b"
+      },
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689714b76a6a07e1cbb16f8a"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aa03bfd21cc9842b565f"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689714b76a6a07e1cbb16f8b"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aa1ebfd21cc9842b566f"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689714b76a6a07e1cbb16f8c"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aade545ae647d590e0c9"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689714b76a6a07e1cbb16f8d"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832ac7a545ae647d590e0ec"
+      },
+      "userAnswer": {
+        "field_0": "",
+        "field_1": "",
+        "field_2": "",
+        "field_3": "",
+        "field_4": "",
+        "field_5": "",
+        "field_6": "",
+        "field_7": "",
+        "field_8": "",
+        "field_9": ""
+      },
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689714b76a6a07e1cbb16f8e"
+      }
+    }
+  ],
+  "status": "completed",
+  "ieltsScore": 3.5,
+  "completedAt": {
+    "$date": "2025-08-09T09:28:23.801Z"
+  },
+  "createdAt": {
+    "$date": "2025-08-09T09:28:23.826Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-09T13:57:23.047Z"
+  },
+  "__v": 0,
+  "ieltsDescription": {
+    "description": "Cần cải thiện",
+    "color": "text-red-600",
+    "bgColor": "bg-red-100"
+  }
+},
+{
+  "_id": {
+    "$oid": "689833cdcef4f1cd5dad2f40"
+  },
+  "userId": {
+    "$oid": "6828214e22a303e3317115d4"
+  },
+  "testId": {
+    "$oid": "6832acb9545ae647d590e14b"
+  },
+  "startTime": {
+    "$date": "2025-08-10T05:53:10.888Z"
+  },
+  "totalTime": 0,
+  "score": 1,
+  "maxScore": 40,
+  "answers": [
+    {
+      "questionId": {
+        "$oid": "683281c021b14964c00b5ef0"
+      },
+      "userAnswer": {
+        "field_0": "one",
+        "field_1": "",
+        "field_2": "",
+        "field_3": "",
+        "field_4": "",
+        "field_5": "",
+        "field_6": "",
+        "field_7": "",
+        "field_8": "",
+        "field_9": ""
+      },
+      "isCorrect": false,
+      "score": 1,
+      "_id": {
+        "$oid": "689833cdcef4f1cd5dad2f41"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "683283f621b14964c00b5f75"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689833cdcef4f1cd5dad2f42"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832843821b14964c00b5f87"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689833cdcef4f1cd5dad2f43"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832851d21b14964c00b5fbd"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689833cdcef4f1cd5dad2f44"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832871ec26810cb832594d6"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689833cdcef4f1cd5dad2f45"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832899cc26810cb832594e8"
+      },
+      "userAnswer": {
+        "field_0": "",
+        "field_1": "",
+        "field_2": "",
+        "field_3": "",
+        "field_4": "",
+        "field_5": ""
+      },
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689833cdcef4f1cd5dad2f46"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832a282aa53d145f2b0984b"
+      },
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689833cdcef4f1cd5dad2f47"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aa03bfd21cc9842b565f"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689833cdcef4f1cd5dad2f48"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aa1ebfd21cc9842b566f"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689833cdcef4f1cd5dad2f49"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832aade545ae647d590e0c9"
+      },
+      "userAnswer": null,
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689833cdcef4f1cd5dad2f4a"
+      }
+    },
+    {
+      "questionId": {
+        "$oid": "6832ac7a545ae647d590e0ec"
+      },
+      "userAnswer": {
+        "field_0": "",
+        "field_1": "",
+        "field_2": "",
+        "field_3": "",
+        "field_4": "",
+        "field_5": "",
+        "field_6": "",
+        "field_7": "",
+        "field_8": "",
+        "field_9": ""
+      },
+      "isCorrect": false,
+      "score": 0,
+      "_id": {
+        "$oid": "689833cdcef4f1cd5dad2f4b"
+      }
+    }
+  ],
+  "status": "completed",
+  "ieltsScore": 3.5,
+  "completedAt": {
+    "$date": "2025-08-10T05:53:17.888Z"
+  },
+  "createdAt": {
+    "$date": "2025-08-10T05:53:17.911Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-10T07:50:43.596Z"
+  },
+  "__v": 0,
+  "ieltsDescription": {
+    "description": "Cần cải thiện",
+    "color": "text-red-600",
+    "bgColor": "bg-red-100"
+  }
+}]

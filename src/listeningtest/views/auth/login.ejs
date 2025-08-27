@@ -1,0 +1,142 @@
+<div class="flex min-h-full flex-col justify-center py-12 sm:px-6 lg:px-8 bg-gradient-to-br from-indigo-50 to-blue-100 mb-20">
+  <div class="sm:mx-auto sm:w-full sm:max-w-md">
+    <div class="animate-float">
+      <h2 class="mt-6 text-center text-3xl font-bold tracking-tight text-gray-900">Sign in to your account</h2>
+      <p class="mt-2 text-center text-sm text-gray-600">
+        Or
+        <a href="/auth/register" class="font-medium text-indigo-600 hover:text-indigo-500 transition-colors duration-300">create a new account</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+    <div class="bg-white py-8 px-4 shadow-xl sm:rounded-xl sm:px-10 transition-all duration-300 hover:shadow-2xl">
+      <form class="space-y-6" action="/auth/login" method="POST">
+        <% if (locals.error && locals.error.trim() !== '') { %>
+          <div class="mb-4 bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-r-lg animate-slideIn" role="alert">
+            <p><%= error %></p>
+          </div>
+        <% } %>
+        <div class="form-group">
+          <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>
+          <div class="mt-1 relative">
+            <span class="input-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+            </span>
+            <input id="email" name="email" type="email" autocomplete="email" required 
+                   value="<%= typeof email !== 'undefined' ? email : '' %>"
+                   class="block w-full appearance-none rounded-md border border-gray-300 pl-10 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm transition-all duration-300">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+          <div class="mt-1 relative">
+            <span class="input-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+              </svg>
+            </span>
+            <input id="password" name="password" type="password" autocomplete="current-password" required
+                   class="block w-full appearance-none rounded-md border border-gray-300 pl-10 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm transition-all duration-300">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div class="flex items-center">
+            <input id="remember-me" name="remember-me" type="checkbox" 
+                   class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+            <label for="remember-me" class="ml-2 block text-sm text-gray-900">Remember me</label>
+          </div>
+
+          <div class="text-sm">
+            <a href="/auth/forgot-password" class="font-medium text-indigo-600 hover:text-indigo-500 transition-colors duration-300">Forgot your password?</a>
+          </div>
+        </div>
+
+        <div>
+          <button type="submit" 
+                  class="flex w-full justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-lg hover:bg-indigo-700 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-all duration-300 transform hover:scale-105">
+            Sign in
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<style>
+  /* Animation keyframes - Đơn giản hóa */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  
+  @keyframes slideIn {
+    0% { transform: translateX(-20px); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+  }
+  
+  /* Base animations */
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+  
+  .animate-slideIn {
+    animation: slideIn 0.5s ease-out forwards;
+  }
+  
+  /* Form styling - Loại bỏ các transform 3D phức tạp */
+  .form-group {
+    margin-bottom: 1rem;
+    transition: transform 0.2s ease;
+  }
+  
+  .form-group:hover {
+    transform: translateY(-1px);
+  }
+  
+  /* Input icon positioning */
+  .input-icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 10px;
+    color: #6b7280;
+    transition: color 0.3s ease;
+    z-index: 10;
+    pointer-events: none;
+  }
+  
+  /* Input focus states */
+  input:focus ~ .input-icon {
+    color: #4f46e5;
+  }
+  
+  /* Social button hover */
+  .social-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 640px) {
+    .animate-float {
+      animation: none; /* Disable animation on mobile for better performance */
+    }
+  }
+  
+  /* Focus states for accessibility */
+  button:focus,
+  input:focus,
+  a:focus {
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+  }
+  
+  /* Smooth transitions for all interactive elements */
+  a, button, input {
+    transition: all 0.3s ease;
+  }
+</style>

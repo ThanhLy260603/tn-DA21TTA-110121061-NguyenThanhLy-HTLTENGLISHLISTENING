@@ -1,0 +1,227 @@
+<!-- views/admin/pools/create.ejs -->
+<div class="container mx-auto px-4 py-8">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-800">Create Test Pool</h1>
+    <a href="/admin/pools" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-md transition duration-200 flex items-center">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+      </svg>
+      Back to Pools
+    </a>
+  </div>
+  
+  <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+    <% if (locals.error) { %>
+      <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4" role="alert">
+        <p class="font-medium">Error:</p>
+        <p><%= error %></p>
+      </div>
+    <% } %>
+    
+    <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mb-6">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-blue-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div class="ml-3">
+          <p class="text-sm text-blue-700">
+            <strong class="font-medium">Important Information:</strong> A test pool allows you to group tests or set criteria for the system to randomly select tests.
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <form action="/admin/pools/create" method="POST" class="space-y-6">
+      <!-- Pool Name -->
+      <div>
+        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Pool Name <span class="text-red-500">*</span></label>
+        <input 
+          type="text" 
+          id="name" 
+          name="name" 
+          required
+          placeholder="Enter a descriptive name for this test pool"
+          class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        >
+      </div>
+      
+      <!-- Description -->
+      <div>
+        <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Description (Optional)</label>
+        <textarea 
+          id="description" 
+          name="description" 
+          rows="2"
+          placeholder="Enter a brief description of this test pool"
+          class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        ></textarea>
+      </div>
+      
+      <!-- Pool Type Selection -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-3">Pool Type</label>
+        <div class="bg-gray-50 p-4 rounded-md">
+          <div class="flex flex-col gap-4">
+            <div>
+              <label class="inline-flex items-center">
+                <input type="radio" name="poolType" value="specific" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" checked>
+                <span class="ml-2 text-gray-700">Specific Tests - Select specific tests to include in the pool</span>
+              </label>
+            </div>
+            <div>
+              <label class="inline-flex items-center">
+                <input type="radio" name="poolType" value="criteria" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                <span class="ml-2 text-gray-700">Selection Criteria - Define criteria for random test selection</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Specific Tests Section -->
+      <div id="specific-tests-section" class="p-5 border border-gray-200 rounded-md">
+        <h3 class="text-lg font-medium text-gray-800 mb-4">Select Tests</h3>
+        
+        <% if (tests && tests.length > 0) { %>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-96 overflow-y-auto p-2">
+            <% tests.forEach(test => { %>
+              <div class="flex items-center space-x-3 p-3 border border-gray-200 rounded-md hover:bg-gray-50">
+                <input 
+                  type="checkbox" 
+                  id="test-<%= test._id %>" 
+                  name="testIds" 
+                  value="<%= test._id %>"
+                  class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                >
+                <label for="test-<%= test._id %>" class="flex-1 text-sm text-gray-700">
+                  <div class="flex flex-col">
+                    <strong><%= test.title %></strong>
+                    <div class="flex items-center mt-1">
+                      <span class="text-xs px-2 py-1 rounded-full bg-gray-200 text-gray-700">
+                        <%= test.timeLimit %> minutes
+                      </span>
+                      <span class="text-xs px-2 py-1 ml-2 rounded-full bg-blue-100 text-blue-800">
+                        <%= test.questionCount || 0 %> questions
+                      </span>
+                    </div>
+                  </div>
+                </label>
+              </div>
+            <% }); %>
+          </div>
+        <% } else { %>
+          <div class="text-center py-8 text-gray-500">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <p>No tests available. Please create tests first.</p>
+            <a href="/admin/tests/create" class="text-blue-600 hover:text-blue-500 mt-4 inline-block font-medium">
+              Create New Test
+            </a>
+          </div>
+        <% } %>
+      </div>
+      
+      <!-- Criteria Selection Section -->
+      <div id="criteria-section" class="p-5 border border-gray-200 rounded-md hidden">
+        <h3 class="text-lg font-medium text-gray-800 mb-4">Define Selection Criteria</h3>
+        
+        <!-- Question Types -->
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 mb-2">Question Types (select at least one)</label>
+          <p class="text-xs text-gray-500 mb-3">If none are selected, the system will use all question types</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <% if (typeof questionTypes !== 'undefined' && questionTypes.length > 0) { %>
+              <% questionTypes.forEach(type => { %>
+                <div>
+                  <label class="inline-flex items-center">
+                    <input type="checkbox" name="criteria[questionTypes]" value="<%= type %>" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                    <span class="ml-2 text-gray-700">
+                      <% if (type === 'multiple_choice') { %>
+                        Multiple Choice
+                      <% } else if (type === 'sentence_completion') { %>
+                        Sentence Completion
+                      <% } else if (type === 'matching') { %>
+                        Matching
+                      <% } else if (type === 'form_completion') { %>
+                        Form/Table Completion
+                      <% } else { %>
+                        <%= type %>
+                      <% } %>
+                    </span>
+                  </label>
+                </div>
+              <% }); %>
+            <% } %>
+          </div>
+        </div>
+        
+        <!-- Score Range -->
+        <div class="mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="minScore" class="block text-sm font-medium text-gray-700 mb-1">Minimum Score (Optional)</label>
+            <input 
+              type="number" 
+              id="minScore" 
+              name="criteria[minScore]" 
+              min="0" 
+              placeholder="Minimum score"
+              class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            >
+          </div>
+          <div>
+            <label for="maxScore" class="block text-sm font-medium text-gray-700 mb-1">Maximum Score (Optional)</label>
+            <input 
+              type="number" 
+              id="maxScore" 
+              name="criteria[maxScore]" 
+              min="1" 
+              placeholder="Maximum score"
+              class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            >
+          </div>
+        </div>
+      </div>
+      
+      <!-- Submit Button -->
+      <div class="flex justify-end">
+        <button 
+          type="submit" 
+          class="bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-6 rounded-md transition duration-200"
+        >
+          Create Test Pool
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const specificTestsSection = document.getElementById('specific-tests-section');
+  const criteriaSection = document.getElementById('criteria-section');
+  const poolTypeRadios = document.querySelectorAll('input[name="poolType"]');
+  
+  // Initial state
+  updateSections();
+  
+  // Add event listeners to radio buttons
+  poolTypeRadios.forEach(radio => {
+    radio.addEventListener('change', updateSections);
+  });
+  
+  function updateSections() {
+    const selectedValue = document.querySelector('input[name="poolType"]:checked').value;
+    
+    if (selectedValue === 'specific') {
+      specificTestsSection.classList.remove('hidden');
+      criteriaSection.classList.add('hidden');
+    } else {
+      specificTestsSection.classList.add('hidden');
+      criteriaSection.classList.remove('hidden');
+    }
+  }
+});
+</script>

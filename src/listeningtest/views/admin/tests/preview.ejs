@@ -1,0 +1,448 @@
+
+<div class="bg-white shadow">
+  <div class="px-4 sm:px-6 lg:mx-auto lg:max-w-6xl lg:px-8">
+    <div class="py-6 md:flex md:items-center md:justify-between">
+      <div class="min-w-0 flex-1">
+        <h1 class="text-2xl font-bold leading-7 text-gray-900 sm:truncate sm:text-3xl"><%= test.title %></h1>
+        <p class="mt-1 text-sm text-gray-500"><%= test.description %></p>
+        
+        <div class="mt-3 flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10">
+            <svg class="-ml-0.5 mr-1.5 h-3 w-3 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+            </svg>
+            <%= test.timeLimit %> phút
+          </span>
+          
+          <span class="inline-flex items-center rounded-md bg-yellow-50 px-2 py-1 text-xs font-medium text-yellow-700 ring-1 ring-inset ring-yellow-700/10">
+            <svg class="-ml-0.5 mr-1.5 h-3 w-3 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2h.01a1 1 0 000-2H9z" clip-rule="evenodd"/>
+            </svg>
+            <%= test.totalScore %> điểm
+          </span>
+          
+          <span class="inline-flex items-center rounded-md 
+            <%= test.difficulty === 'easy' ? 'bg-green-50 text-green-700 ring-green-700/10' : 
+               test.difficulty === 'medium' ? 'bg-yellow-50 text-yellow-700 ring-yellow-700/10' : 
+               'bg-red-50 text-red-700 ring-red-700/10' %> 
+            px-2 py-1 text-xs font-medium ring-1 ring-inset">
+            Độ khó: <%= test.difficulty === 'easy' ? 'Dễ' : test.difficulty === 'medium' ? 'Trung bình' : 'Khó' %>
+          </span>
+        </div>
+      </div>
+      
+      <div class="mt-4 flex md:mt-0 md:ml-4">
+        <a href="/admin/tests" class="inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+          <svg class="-ml-1 mr-2 h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+          </svg>
+          Quay lại
+        </a>
+        
+        <a href="/admin/tests/<%= test._id %>/edit" class="ml-3 inline-flex items-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+          <svg class="-ml-1 mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+          </svg>
+          Chỉnh sửa
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8">
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+    <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+      <h2 class="text-lg leading-6 font-medium text-gray-900">Nội dung bài kiểm tra</h2>
+      <p class="mt-1 max-w-2xl text-sm text-gray-500">Xem trước tất cả các đoạn văn và câu hỏi</p>
+    </div>
+    
+    <div class="divide-y divide-gray-200">
+      <% test.passages.forEach((passageData, passageIndex) => { 
+        const passage = passageData.passageId; 
+      %>
+        <div class="px-4 py-5 sm:px-6">
+          <div class="mb-6">
+            <h3 class="text-lg font-medium text-gray-900">Đoạn <%= passageIndex + 1 %>: <%= passage.title %></h3>
+            <p class="mt-1 text-sm text-gray-500"><%= passage.description %></p>
+            
+            <% if (passage.audioUrl) { %>
+              <div class="mt-4 bg-gray-50 p-4 rounded-lg">
+                <h4 class="text-sm font-medium text-gray-700 mb-2">Audio:</h4>
+                <% const audioSrc = passage.audioUrl.replace('/public', ''); %>
+                <audio controls class="w-full">
+                  <source src="<%= audioSrc %>" type="audio/mpeg">
+                  <source src="<%= audioSrc %>" type="audio/mp3">
+                  <source src="<%= audioSrc %>" type="audio/m4a">
+                  Your browser does not support the audio element.
+                </audio>
+                
+                <div class="mt-4 whitespace-pre-line text-sm text-gray-500">
+                  <div class="font-medium text-sm text-gray-700 mb-2">Transcript:</div>
+                  <%= passage.transcript %>
+                </div>
+              </div>
+            <% } %>
+          </div>
+          
+          <div class="space-y-6">
+            <h4 class="text-md font-medium text-gray-900">Câu hỏi:</h4>
+            
+            <% passageData.questions.forEach((question, questionIndex) => { %>
+              <div class="border border-gray-200 rounded-md overflow-hidden">
+                <div class="bg-gray-50 px-4 py-3">
+                  <div class="flex items-center">
+                    <span class="text-gray-900 font-medium mr-2"><%= questionIndex + 1 %>.</span>
+                    <div>
+                      <% if (question.questionTitle) { %>
+                        <div class="text-sm font-medium text-gray-900"><%= question.questionTitle %></div>
+                        <div class="mt-1 text-xs text-gray-500"><%= question.questionText %></div>
+                      <% } else { %>
+                        <div class="text-sm font-medium text-gray-900"><%= question.questionText %></div>
+                      <% } %>
+                      <div class="mt-1 flex items-center">
+                        <span class="inline-flex rounded-full px-2 text-xs font-semibold leading-5 
+                          <%= question.questionType === 'multiple_choice' ? 'bg-green-100 text-green-800' : 
+                            question.questionType === 'multiple_answer' ? 'bg-indigo-100 text-indigo-800' :
+                            question.questionType === 'sentence_completion' ? 'bg-blue-100 text-blue-800' : 
+                            question.questionType === 'matching' ? 'bg-purple-100 text-purple-800' : 
+                            'bg-yellow-100 text-yellow-800' %>">
+                          <%= question.questionType.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase()) %>
+                        </span>
+                        <span class="ml-2 text-xs text-gray-500"><%= question.score %> <%= question.score > 1 ? 'điểm' : 'điểm' %></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="px-4 py-3 border-t border-gray-200 bg-white">
+                  <div class="space-y-4">
+                    <!-- Hiển thị nội dung câu hỏi dựa vào loại -->
+                    <% if (question.questionType === 'multiple_choice') { %>
+                      <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Các lựa chọn:</h4>
+                        <ul class="space-y-2">
+                          <% question.options.forEach((option, optionIndex) => { %>
+                            <li class="flex items-start">
+                              <div class="flex items-center h-5">
+                                <input type="radio" disabled <%= parseInt(question.correctAnswer) === optionIndex ? 'checked' : '' %> class="h-4 w-4 text-indigo-600 border-gray-300 rounded-full">
+                              </div>
+                              <div class="ml-3 text-sm">
+                                <label class="font-medium text-gray-700 <%= parseInt(question.correctAnswer) === optionIndex ? 'text-green-600' : '' %>">
+                                  <%= option %>
+                                  <% if (parseInt(question.correctAnswer) === optionIndex) { %>
+                                    <span class="ml-2 text-xs text-green-600">(Đáp án đúng)</span>
+                                  <% } %>
+                                </label>
+                              </div>
+                            </li>
+                          <% }); %>
+                        </ul>
+                      </div>
+                    <% } else if (question.questionType === 'multiple_answer') { %>
+                      <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Các lựa chọn (chọn nhiều):</h4>
+                        <ul class="space-y-2">
+                          <% 
+                            // Lấy mảng đáp án đúng
+                            let correctAnswersArray = [];
+                            
+                            if (question.correctAnswer) {
+                              if (Array.isArray(question.correctAnswer)) {
+                                correctAnswersArray = question.correctAnswer;
+                              } else if (typeof question.correctAnswer === 'string') {
+                                try {
+                                  correctAnswersArray = JSON.parse(question.correctAnswer);
+                                } catch (e) {
+                                  correctAnswersArray = question.correctAnswer.split(',').map(num => parseInt(num.trim()));
+                                }
+                              } else if (typeof question.correctAnswer === 'number') {
+                                correctAnswersArray = [question.correctAnswer];
+                              }
+                            }
+                            
+                            // Chuyển đổi tất cả các phần tử thành số
+                            correctAnswersArray = correctAnswersArray.map(val => Number(val));
+                          %>
+                          
+                          <% question.options.forEach((option, optionIndex) => { 
+                            // Chuyển đổi optionIndex thành số để so sánh chính xác
+                            const numOptionIndex = Number(optionIndex);
+                            // Kiểm tra xem optionIndex có trong mảng đáp án đúng không
+                            const isCorrect = correctAnswersArray.some(val => val === numOptionIndex);
+                          %>
+                            <li class="flex items-start">
+                              <div class="flex items-center h-5">
+                                <input type="checkbox" disabled <%= isCorrect ? 'checked' : '' %> class="h-4 w-4 text-indigo-600 border-gray-300 rounded">
+                              </div>
+                              <div class="ml-3 text-sm">
+                                <label class="font-medium text-gray-700 <%= isCorrect ? 'text-green-600' : '' %>">
+                                  <%= option %>
+                                  <% if (isCorrect) { %>
+                                    <span class="ml-2 text-xs text-green-600">(Đáp án đúng)</span>
+                                  <% } %>
+                                </label>
+                              </div>
+                            </li>
+                          <% }); %>
+                        </ul>
+                        
+                        <!-- Debug info -->
+                        <div class="mt-2 text-xs text-gray-500">
+                          <details>
+                            <summary>Debug info</summary>
+                            <pre class="mt-1 p-2 bg-gray-100 rounded">
+correctAnswer: <%= JSON.stringify(question.correctAnswer) %>
+Processed array: <%= JSON.stringify(correctAnswersArray) %>
+Options count: <%= question.options.length %>
+                            </pre>
+                          </details>
+                        </div>
+                      </div>
+                    <% } else if (question.questionType === 'sentence_completion' || question.questionType === 'form_completion') { %>
+                      <div>
+                        <% if (question.questionContext) { %>
+                          <div class="mb-3 text-sm text-gray-700 whitespace-pre-line">
+                            <h4 class="text-sm font-medium text-gray-700 mb-2">Ngữ cảnh:</h4>
+                            <div class="bg-gray-50 border border-gray-200 rounded-md px-3 py-2">
+                              <%= question.questionContext %>
+                            </div>
+                          </div>
+                        <% } %>
+                        
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Câu cần điền:</h4>
+                        <div class="mb-3 text-sm text-gray-700">
+                          <% 
+                            // Hiển thị câu với khoảng trống được đánh dấu
+                            let displayText = question.questionText;
+                            if (displayText) {
+                              // Đánh dấu khoảng trống bằng gạch chân và màu xanh
+                              displayText = displayText.replace(/\[blank\]/g, '<span class="border-b-2 border-blue-500 text-blue-600 px-1">___________</span>');
+                            }
+                          %>
+                          <div class="bg-gray-50 border border-gray-200 rounded-md px-3 py-2"><%- displayText %></div>
+                        </div>
+                        
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Đáp án:</h4>
+                        <div class="mb-3">
+                          <% 
+                            // Xử lý correctAnswer là object với các trường field_0, field_1, v.v.
+                            let correctAnswerObj = null;
+                            
+                            if (question.correctAnswer) {
+                              if (typeof question.correctAnswer === 'object' && !Array.isArray(question.correctAnswer)) {
+                                // Đã là object
+                                correctAnswerObj = question.correctAnswer;
+                              } else if (typeof question.correctAnswer === 'string') {
+                                try {
+                                  // Thử parse từ JSON string
+                                  correctAnswerObj = JSON.parse(question.correctAnswer);
+                                } catch (e) {
+                                  // Không phải JSON, xử lý như chuỗi thông thường
+                                }
+                              }
+                            }
+                            
+                            if (correctAnswerObj && typeof correctAnswerObj === 'object') {
+                          %>
+                              <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                  <thead class="bg-gray-50">
+                                    <tr>
+                                      <th scope="col" class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Khoảng trống
+                                      </th>
+                                      <th scope="col" class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Đáp án
+                                      </th>
+                                    </tr>
+                                  </thead>
+                                  <tbody class="bg-white divide-y divide-gray-200">
+                                    <% 
+                                      // Sắp xếp các trường theo thứ tự
+                                      const sortedFields = Object.keys(correctAnswerObj).sort((a, b) => {
+                                        const numA = parseInt(a.replace('field_', ''));
+                                        const numB = parseInt(b.replace('field_', ''));
+                                        return numA - numB;
+                                      });
+                                      
+                                      sortedFields.forEach((field, index) => {
+                                        const blankNumber = parseInt(field.replace('field_', '')) + 1;
+                                        const answer = correctAnswerObj[field];
+                                    %>
+                                      <tr>
+                                        <td class="px-3 py-2 text-sm text-gray-900">
+                                          Khoảng trống <%= blankNumber %>
+                                        </td>
+                                        <td class="px-3 py-2 text-sm text-green-600 font-medium">
+                                          <%= answer %>
+                                        </td>
+                                      </tr>
+                                    <% }); %>
+                                  </tbody>
+                                </table>
+                              </div>
+                          <% 
+                            } else if (question.acceptableAnswers && Array.isArray(question.acceptableAnswers) && question.acceptableAnswers.length > 0) {
+                          %>
+                              <ul class="space-y-1 mb-3">
+                                <% question.acceptableAnswers.forEach((answer, answerIndex) => { %>
+                                  <li class="text-sm <%= answerIndex === 0 ? 'text-green-600 font-medium' : 'text-gray-600' %>">
+                                    <%= answer %> <%= answerIndex === 0 ? '(Đáp án chính)' : '' %>
+                                  </li>
+                                <% }); %>
+                              </ul>
+                          <% 
+                            } else if (question.correctAnswer && typeof question.correctAnswer === 'string' && question.correctAnswer.trim() !== '') {
+                          %>
+                              <div class="text-sm text-green-600 font-medium mb-3">
+                                <%= question.correctAnswer %>
+                              </div>
+                          <% 
+                            } else if (question.correctAnswer && Array.isArray(question.correctAnswer) && question.correctAnswer.length > 0) {
+                          %>
+                              <ul class="space-y-1 mb-3">
+                                <% question.correctAnswer.forEach((answer, answerIndex) => { %>
+                                  <li class="text-sm <%= answerIndex === 0 ? 'text-green-600 font-medium' : 'text-gray-600' %>">
+                                    <%= answer %> <%= answerIndex === 0 ? '(Đáp án chính)' : '' %>
+                                  </li>
+                                <% }); %>
+                              </ul>
+                          <% 
+                            } else {
+                          %>
+                              <div class="text-sm text-gray-500 italic mb-3">
+                                Không có đáp án được cung cấp
+                              </div>
+                          <% } %>
+                        </div>
+                        
+                        <div class="mt-2 text-xs text-gray-500">
+                          <% if (question.caseSensitive) { %>
+                            <span class="inline-flex items-center rounded-md bg-yellow-50 px-2 py-1 text-xs font-medium text-yellow-700 ring-1 ring-inset ring-yellow-700/10">
+                              Phân biệt chữ hoa/thường
+                            </span>
+                          <% } else { %>
+                            <span class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-700/10">
+                              Không phân biệt chữ hoa/thường
+                            </span>
+                          <% } %>
+                          
+                          <% if (question.wordLimit) { %>
+                            <span class="ml-2 inline-flex items-center rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10">
+                              Giới hạn: <%= question.wordLimit %> từ
+                            </span>
+                          <% } %>
+                        </div>
+                        
+                        <!-- Debug info chi tiết hơn -->
+                        <div class="mt-2 text-xs text-gray-500">
+                          <details>
+                            <summary>Debug info</summary>
+                            <pre class="mt-1 p-2 bg-gray-100 rounded">
+questionType: <%= question.questionType %>
+questionText: <%= question.questionText %>
+correctAnswer: <%= typeof question.correctAnswer === 'object' ? JSON.stringify(question.correctAnswer) : question.correctAnswer %>
+acceptableAnswers: <%= typeof question.acceptableAnswers === 'object' ? JSON.stringify(question.acceptableAnswers) : question.acceptableAnswers %>
+caseSensitive: <%= question.caseSensitive %>
+wordLimit: <%= question.wordLimit %>
+                            </pre>
+                          </details>
+                        </div>
+                      </div>
+                    <% } else if (question.questionType === 'matching') { %>
+                      <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Bảng ghép đôi:</h4>
+                        <div class="overflow-x-auto">
+                          <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                              <tr>
+                                <th scope="col" class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                  <%= question.matchingItems.columnALabel || 'Cột A' %>
+                                </th>
+                                <th scope="col" class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                  <%= question.matchingItems.columnBLabel || 'Cột B' %>
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                              <% if (question.matchingItems && question.matchingItems.itemsA) { %>
+                                <% 
+                                  // Chuyển đổi correctAnswer sang định dạng dễ sử dụng
+                                  let correctAnswerMap = {};
+                                  
+                                  if (typeof question.correctAnswer === 'object' && !Array.isArray(question.correctAnswer)) {
+                                    // Nếu là object
+                                    correctAnswerMap = question.correctAnswer;
+                                  } else if (Array.isArray(question.correctAnswer)) {
+                                    // Nếu là mảng các cặp
+                                    question.correctAnswer.forEach(pair => {
+                                      if (Array.isArray(pair) && pair.length === 2) {
+                                        correctAnswerMap[pair[0]] = pair[1];
+                                      }
+                                    });
+                                  }
+                                %>
+                                
+                                <% question.matchingItems.itemsA.forEach((itemA, indexA) => { %>
+                                  <tr>
+                                    <td class="px-3 py-2 text-sm text-gray-900">
+                                      <%= indexA + 1 %>. <%= itemA %>
+                                    </td>
+                                    <td class="px-3 py-2 text-sm">
+                                      <% 
+                                        let matchIndex = correctAnswerMap[indexA];
+                                        if (matchIndex !== undefined) {
+                                          // Đảm bảo matchIndex là số
+                                          if (Array.isArray(matchIndex)) {
+                                            // Trường hợp multipleMatches
+                                      %>
+                                            <div class="text-green-600">
+                                              <% matchIndex.forEach((idx, i) => { %>
+                                                <div><%= idx + 1 %>. <%= question.matchingItems.itemsB[idx] %></div>
+                                              <% }); %>
+                                            </div>
+                                      <%  } else {
+                                            // Trường hợp oneToOne hoặc manyOptions
+                                            matchIndex = parseInt(matchIndex);
+                                      %>
+                                            <% if (question.matchingItems.itemsB && question.matchingItems.itemsB[matchIndex] !== undefined) { %>
+                                              <div class="text-green-600">
+                                                <%= matchIndex + 1 %>. <%= question.matchingItems.itemsB[matchIndex] %>
+                                              </div>
+                                            <% } else { %>
+                                              <span class="text-gray-500">(Chỉ số không hợp lệ: <%= matchIndex %>)</span>
+                                            <% } %>
+                                      <%  }
+                                        } else { %>
+                                          <span class="text-gray-500">(Không có ghép đôi)</span>
+                                      <% } %>
+                                    </td>
+                                  </tr>
+                                <% }); %>
+                              <% } %>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    <% } %>
+                    
+                    <!-- Giải thích nếu có -->
+                    <% if (question.explanation) { %>
+                      <div class="mt-4">
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Giải thích:</h4>
+                        <div class="bg-gray-50 border border-gray-200 rounded-md px-3 py-2 text-sm text-gray-700">
+                          <%= question.explanation %>
+                        </div>
+                      </div>
+                    <% } %>
+                  </div>
+                </div>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</div>

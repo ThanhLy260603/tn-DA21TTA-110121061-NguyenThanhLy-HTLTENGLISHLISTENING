@@ -1,0 +1,121 @@
+<div class="bg-white shadow">
+  <div class="px-4 sm:px-6 lg:mx-auto lg:max-w-6xl lg:px-8">
+    <div class="py-6 md:flex md:items-center md:justify-between">
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center">
+          <div class="h-12 w-12 rounded-full bg-primary flex items-center justify-center text-white">
+            <%= user.fullName.charAt(0).toUpperCase() %>
+          </div>
+          <div>
+            <div class="ml-4">
+              <h1 class="text-2xl font-bold leading-7 text-gray-900 sm:truncate sm:leading-9">Welcome back, <%= user.fullName %></h1>
+              <p class="text-sm font-medium text-gray-500">Continue your listening practice journey</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 flex space-x-3 md:ml-4 md:mt-0">
+        <a href="/user/tests" class="inline-flex items-center rounded-md bg-primary px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+          Start New Practice
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-8">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <h2 class="text-lg font-medium leading-6 text-gray-900">Your Progress Overview</h2>
+    
+    <!-- Stats Cards -->
+    <div class="mt-2 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-2">
+      <!-- Total Completed Tests -->
+      <div class="overflow-hidden rounded-lg bg-white shadow">
+        <div class="p-5">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <svg class="h-6 w-6 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+            </div>
+            <div class="ml-5 w-0 flex-1">
+              <dl>
+                <dt class="truncate text-sm font-medium text-gray-500">Completed Tests</dt>
+                <dd>
+                  <div class="text-lg font-medium text-gray-900"><%= stats.totalCompleted || 0 %></div>
+                </dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Average Score -->
+      <div class="overflow-hidden rounded-lg bg-white shadow">
+        <div class="p-5">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <svg class="h-6 w-6 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </div>
+            <div class="ml-5 w-0 flex-1">
+              <dl>
+                <dt class="truncate text-sm font-medium text-gray-500">Average Score</dt>
+                <dd>
+                  <div class="text-lg font-medium text-gray-900"><%= stats.averageScore || 0 %>%</div>
+                </dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 mt-8">
+    <h2 class="text-lg font-medium leading-6 text-gray-900">Recent Activity</h2>
+    
+    <div class="mt-2 overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:rounded-lg">
+      <table class="min-w-full divide-y divide-gray-300">
+        <thead class="bg-gray-50">
+          <tr>
+            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Test</th>
+            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Date</th>
+            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Score</th>
+            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 bg-white">
+          <% if (recentAttempts && recentAttempts.length > 0) { %>
+            <% recentAttempts.forEach(attempt => { %>
+              <tr>
+                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                  <%= attempt.testId ? attempt.testId.title : 'Deleted Test' %>
+                </td>
+                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500"><%= new Date(attempt.completedAt).toLocaleDateString() %></td>
+                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                  <span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">
+                    <%= Math.round((attempt.score / attempt.maxScore) * 100) %>%
+                  </span>
+                </td>
+                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                  <a href="/user/test-results/<%= attempt._id %>" class="text-primary hover:text-blue-700">View Results</a>
+                </td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr>
+              <td colspan="4" class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">No recent activity</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="mt-4 text-center">
+      <a href="/user/history" class="text-sm font-medium text-primary hover:text-blue-700">View all activity <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div>

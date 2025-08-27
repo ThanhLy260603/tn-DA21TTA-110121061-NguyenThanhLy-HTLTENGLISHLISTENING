@@ -1,0 +1,30 @@
+[{
+  "_id": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "username": "admin01",
+  "email": "admin@gmail.com",
+  "password": "$2a$10$/qL6Ryoiwz4zvGIq534T3OZ5FYU5VuvBmy7iUKp4P5N992dh6cYBG",
+  "fullName": "Nguyễn Thanh Lý",
+  "role": "admin",
+  "isVerified": true,
+  "createdAt": {
+    "$date": "2025-04-30T02:37:27.366Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6828214e22a303e3317115d4"
+  },
+  "username": "username",
+  "email": "user@gmail.com",
+  "password": "$2a$10$MsAnepOfyGAQdg0VyfHXquVXm9J4rJrhgB1drrcnv13UKXfY66slK",
+  "fullName": "Trầm Ngọc Mai",
+  "role": "user",
+  "isVerified": true,
+  "createdAt": {
+    "$date": "2025-05-17T05:40:30.998Z"
+  },
+  "__v": 0
+}]

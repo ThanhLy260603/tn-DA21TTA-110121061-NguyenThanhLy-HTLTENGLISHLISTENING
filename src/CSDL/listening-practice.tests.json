@@ -1,0 +1,491 @@
+[{
+  "_id": {
+    "$oid": "6832acb9545ae647d590e14b"
+  },
+  "title": "Test 1  audio 1 Nguồn Cambright 15",
+  "description": "Listening",
+  "passages": [
+    {
+      "passageId": {
+        "$oid": "68327a769eadd805aa0e4378"
+      },
+      "questions": [
+        {
+          "$oid": "683281c021b14964c00b5ef0"
+        }
+      ],
+      "_id": {
+        "$oid": "68aac73ba98ca4ca417d81a7"
+      }
+    },
+    {
+      "passageId": {
+        "$oid": "68aac144a98ca4ca417d7ea4"
+      },
+      "questions": [
+        {
+          "$oid": "683283f621b14964c00b5f75"
+        },
+        {
+          "$oid": "6832843821b14964c00b5f87"
+        },
+        {
+          "$oid": "6832851d21b14964c00b5fbd"
+        },
+        {
+          "$oid": "6832871ec26810cb832594d6"
+        },
+        {
+          "$oid": "6832899cc26810cb832594e8"
+        }
+      ],
+      "_id": {
+        "$oid": "68aac73ba98ca4ca417d81a8"
+      }
+    },
+    {
+      "passageId": {
+        "$oid": "68aac2ada98ca4ca417d7f36"
+      },
+      "questions": [
+        {
+          "$oid": "6832a282aa53d145f2b0984b"
+        },
+        {
+          "$oid": "6832aa03bfd21cc9842b565f"
+        },
+        {
+          "$oid": "6832aa1ebfd21cc9842b566f"
+        },
+        {
+          "$oid": "6832aade545ae647d590e0c9"
+        }
+      ],
+      "_id": {
+        "$oid": "68aac73ba98ca4ca417d81a9"
+      }
+    },
+    {
+      "passageId": {
+        "$oid": "68aac33ea98ca4ca417d7f44"
+      },
+      "questions": [
+        {
+          "$oid": "6832ac7a545ae647d590e0ec"
+        }
+      ],
+      "_id": {
+        "$oid": "68aac73ba98ca4ca417d81aa"
+      }
+    }
+  ],
+  "timeLimit": 60,
+  "totalScore": 40,
+  "difficulty": "medium",
+  "tags": [],
+  "isPublished": true,
+  "createdBy": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "createdAt": {
+    "$date": "2025-05-25T05:38:01.666Z"
+  },
+  "updatedAt": {
+    "$date": "2025-05-25T05:38:01.670Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "687c54ad1843ff323434be62"
+  },
+  "title": "TEST 2 Audio 2 Nguồn cambright 15",
+  "description": "",
+  "passages": [
+    {
+      "passageId": {
+        "$oid": "6836df250abdb654ac4cd934"
+      },
+      "questions": [
+        {
+          "$oid": "6836e1220abdb654ac4cd983"
+        },
+        {
+          "$oid": "6836e3270abdb654ac4cd9b6"
+        }
+      ],
+      "_id": {
+        "$oid": "68aacacea98ca4ca417d83ae"
+      }
+    },
+    {
+      "passageId": {
+        "$oid": "68aac501a98ca4ca417d8085"
+      },
+      "questions": [
+        {
+          "$oid": "6836e45a0abdb654ac4cd9d3"
+        },
+        {
+          "$oid": "6836e4890abdb654ac4cd9dd"
+        },
+        {
+          "$oid": "6836e4c50abdb654ac4cd9e7"
+        },
+        {
+          "$oid": "6836e4f80abdb654ac4cd9f1"
+        },
+        {
+          "$oid": "68aac90ba98ca4ca417d81c8"
+        }
+      ],
+      "_id": {
+        "$oid": "68aacacea98ca4ca417d83af"
+      }
+    },
+    {
+      "passageId": {
+        "$oid": "68aaca1aa98ca4ca417d82e3"
+      },
+      "questions": [
+        {
+          "$oid": "6836e68a0abdb654ac4cda2e"
+        },
+        {
+          "$oid": "6836e6c00abdb654ac4cda38"
+        },
+        {
+          "$oid": "6836e7bf0abdb654ac4cda51"
+        }
+      ],
+      "_id": {
+        "$oid": "68aacacea98ca4ca417d83b0"
+      }
+    },
+    {
+      "passageId": {
+        "$oid": "68aaca8fa98ca4ca417d8310"
+      },
+      "questions": [
+        {
+          "$oid": "6836e8de0abdb654ac4cda69"
+        }
+      ],
+      "_id": {
+        "$oid": "68aacacea98ca4ca417d83b1"
+      }
+    }
+  ],
+  "timeLimit": 60,
+  "totalScore": 35,
+  "tags": [],
+  "isPublished": true,
+  "createdBy": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "createdAt": {
+    "$date": "2025-07-20T02:30:05.895Z"
+  },
+  "updatedAt": {
+    "$date": "2025-07-20T02:30:05.899Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68abbb71c7d1b309bc3777a6"
+  },
+  "title": "MULTIPLE CHOICE",
+  "description": "",
+  "passages": [
+    {
+      "passageId": {
+        "$oid": "68aac144a98ca4ca417d7ea4"
+      },
+      "questions": [
+        {
+          "$oid": "683283f621b14964c00b5f75"
+        },
+        {
+          "$oid": "6832843821b14964c00b5f87"
+        },
+        {
+          "$oid": "6832851d21b14964c00b5fbd"
+        },
+        {
+          "$oid": "6832871ec26810cb832594d6"
+        }
+      ],
+      "_id": {
+        "$oid": "68abbb71c7d1b309bc3777a7"
+      }
+    },
+    {
+      "passageId": {
+        "$oid": "68aac2ada98ca4ca417d7f36"
+      },
+      "questions": [
+        {
+          "$oid": "6832aa03bfd21cc9842b565f"
+        },
+        {
+          "$oid": "6832aa1ebfd21cc9842b566f"
+        }
+      ],
+      "_id": {
+        "$oid": "68abbb71c7d1b309bc3777a8"
+      }
+    },
+    {
+      "passageId": {
+        "$oid": "68aac501a98ca4ca417d8085"
+      },
+      "questions": [
+        {
+          "$oid": "6836e45a0abdb654ac4cd9d3"
+        },
+        {
+          "$oid": "6836e4890abdb654ac4cd9dd"
+        },
+        {
+          "$oid": "6836e4c50abdb654ac4cd9e7"
+        },
+        {
+          "$oid": "6836e4f80abdb654ac4cd9f1"
+        }
+      ],
+      "_id": {
+        "$oid": "68abbb71c7d1b309bc3777a9"
+      }
+    }
+  ],
+  "timeLimit": 60,
+  "totalScore": 10,
+  "tags": [],
+  "isPublished": true,
+  "createdBy": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "createdAt": {
+    "$date": "2025-08-25T01:25:05.741Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-25T01:25:05.766Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68abbbfbc7d1b309bc377807"
+  },
+  "title": "Multiple answer",
+  "description": "",
+  "passages": [
+    {
+      "passageId": {
+        "$oid": "68aac2ada98ca4ca417d7f36"
+      },
+      "questions": [
+        {
+          "$oid": "6832aade545ae647d590e0c9"
+        }
+      ],
+      "_id": {
+        "$oid": "68abbbfbc7d1b309bc377808"
+      }
+    },
+    {
+      "passageId": {
+        "$oid": "68aaca1aa98ca4ca417d82e3"
+      },
+      "questions": [
+        {
+          "$oid": "6836e68a0abdb654ac4cda2e"
+        },
+        {
+          "$oid": "6836e6c00abdb654ac4cda38"
+        }
+      ],
+      "_id": {
+        "$oid": "68abbbfbc7d1b309bc377809"
+      }
+    }
+  ],
+  "timeLimit": 60,
+  "totalScore": 6,
+  "tags": [],
+  "isPublished": true,
+  "createdBy": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "createdAt": {
+    "$date": "2025-08-25T01:27:23.590Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-25T01:27:23.594Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68abbc69c7d1b309bc377893"
+  },
+  "title": "Form completion",
+  "description": "",
+  "passages": [
+    {
+      "passageId": {
+        "$oid": "68327a769eadd805aa0e4378"
+      },
+      "questions": [
+        {
+          "$oid": "683281c021b14964c00b5ef0"
+        }
+      ],
+      "_id": {
+        "$oid": "68abbc69c7d1b309bc377894"
+      }
+    },
+    {
+      "passageId": {
+        "$oid": "68aac144a98ca4ca417d7ea4"
+      },
+      "questions": [
+        {
+          "$oid": "6832899cc26810cb832594e8"
+        }
+      ],
+      "_id": {
+        "$oid": "68abbc69c7d1b309bc377895"
+      }
+    },
+    {
+      "passageId": {
+        "$oid": "68aac33ea98ca4ca417d7f44"
+      },
+      "questions": [
+        {
+          "$oid": "6832ac7a545ae647d590e0ec"
+        }
+      ],
+      "_id": {
+        "$oid": "68abbc69c7d1b309bc377896"
+      }
+    },
+    {
+      "passageId": {
+        "$oid": "6836df250abdb654ac4cd934"
+      },
+      "questions": [
+        {
+          "$oid": "6836e1220abdb654ac4cd983"
+        },
+        {
+          "$oid": "6836e3270abdb654ac4cd9b6"
+        }
+      ],
+      "_id": {
+        "$oid": "68abbc69c7d1b309bc377897"
+      }
+    },
+    {
+      "passageId": {
+        "$oid": "68aaca8fa98ca4ca417d8310"
+      },
+      "questions": [
+        {
+          "$oid": "6836e8de0abdb654ac4cda69"
+        }
+      ],
+      "_id": {
+        "$oid": "68abbc69c7d1b309bc377898"
+      }
+    }
+  ],
+  "timeLimit": 60,
+  "totalScore": 46,
+  "tags": [],
+  "isPublished": true,
+  "createdBy": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "createdAt": {
+    "$date": "2025-08-25T01:29:13.788Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-25T01:29:13.790Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68abbcadc7d1b309bc3778f6"
+  },
+  "title": "Maching",
+  "description": "",
+  "passages": [
+    {
+      "passageId": {
+        "$oid": "68aaca1aa98ca4ca417d82e3"
+      },
+      "questions": [
+        {
+          "$oid": "6836e7bf0abdb654ac4cda51"
+        }
+      ],
+      "_id": {
+        "$oid": "68abbcadc7d1b309bc3778f7"
+      }
+    }
+  ],
+  "timeLimit": 60,
+  "totalScore": 6,
+  "tags": [],
+  "isPublished": true,
+  "createdBy": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "createdAt": {
+    "$date": "2025-08-25T01:30:21.677Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-25T01:30:21.678Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68abbcbfc7d1b309bc377923"
+  },
+  "title": "Map Plan Labeling",
+  "description": "",
+  "passages": [
+    {
+      "passageId": {
+        "$oid": "68aac501a98ca4ca417d8085"
+      },
+      "questions": [
+        {
+          "$oid": "68aac90ba98ca4ca417d81c8"
+        }
+      ],
+      "_id": {
+        "$oid": "68abbcbfc7d1b309bc377924"
+      }
+    }
+  ],
+  "timeLimit": 60,
+  "totalScore": 1,
+  "tags": [],
+  "isPublished": true,
+  "createdBy": {
+    "$oid": "68118ce76f6b901456a0343b"
+  },
+  "createdAt": {
+    "$date": "2025-08-25T01:30:39.749Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-25T01:30:39.750Z"
+  },
+  "__v": 0
+}]

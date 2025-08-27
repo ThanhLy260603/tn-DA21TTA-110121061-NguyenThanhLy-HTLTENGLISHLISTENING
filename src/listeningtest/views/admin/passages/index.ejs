@@ -1,0 +1,627 @@
+<div class="bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen">
+  <!-- Header Section -->
+  <div class="bg-gradient-to-r from-blue-600 to-indigo-700 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="py-12">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+          <div class="min-w-0 flex-1">
+            <h1 class="text-4xl font-bold text-white sm:text-5xl">
+              Listening Passages
+            </h1>
+            <p class="mt-4 text-xl text-blue-100 max-w-3xl">
+              Manage listening passages for your tests and practice sessions
+            </p>
+            <div class="mt-6 flex items-center space-x-6 text-blue-100">
+              <div class="flex items-center">
+                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                <span class="text-sm font-medium">Content Management</span>
+              </div>
+              <div class="flex items-center">
+                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span class="text-sm font-medium">Time Management</span>
+              </div>
+              <div class="flex items-center">
+                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span class="text-sm font-medium">Quality Control</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8 md:mt-0 md:ml-8">
+            <a href="/admin/passages/create" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-xl text-white bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200">
+              <svg class="-ml-1 mr-3 h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+              </svg>
+              Add New Passage
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Search and Filters -->
+    <div class="bg-white rounded-xl shadow-lg p-6 mb-8 border border-gray-100">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
+        <div class="flex-1 max-w-lg">
+          <form action="/admin/passages" method="GET" class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+            </div>
+            <input
+              type="text"
+              name="search"
+              id="search"
+              placeholder="Search passages by title..."
+              value="<%= typeof search !== 'undefined' ? search : '' %>"
+              class="block w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm"
+            />
+            <button type="submit" class="absolute inset-y-0 right-0 pr-3 flex items-center">
+              <span class="bg-blue-600 text-white px-3 py-1.5 rounded-md text-sm font-medium hover:bg-blue-700 transition-colors">
+                Search
+              </span>
+            </button>
+          </form>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-3 sm:space-y-0">
+          <!-- Sort and filter options -->
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="flex items-center space-x-2">
+              <label for="sortBy" class="text-sm text-gray-500 font-medium">Sắp xếp:</label>
+              <select 
+                id="sortBy" 
+                class="border border-gray-300 rounded-md px-3 py-1 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                onchange="changeSorting(this.value)"
+              >
+                <option value="createdAt_desc" <%= (typeof sort === 'undefined' || sort === 'createdAt_desc') ? 'selected' : '' %>>Mới nhất</option>
+                <option value="createdAt_asc" <%= (typeof sort !== 'undefined' && sort === 'createdAt_asc') ? 'selected' : '' %>>Cũ nhất</option>
+                <option value="title_asc" <%= (typeof sort !== 'undefined' && sort === 'title_asc') ? 'selected' : '' %>>Tên A-Z</option>
+                <option value="title_desc" <%= (typeof sort !== 'undefined' && sort === 'title_desc') ? 'selected' : '' %>>Tên Z-A</option>
+              </select>
+            </div>
+
+            <div class="flex items-center space-x-2">
+              <label for="statusFilter" class="text-sm text-gray-500 font-medium">Trạng thái:</label>
+              <select 
+                id="statusFilter" 
+                class="border border-gray-300 rounded-md px-3 py-1 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                onchange="changeStatusFilter(this.value)"
+              >
+                <option value="all" <%= (typeof status !== 'undefined' && status === 'all') || typeof status === 'undefined' ? 'selected' : '' %>>Tất cả</option>
+                <option value="active" <%= (typeof status !== 'undefined' && status === 'active') ? 'selected' : '' %>>Hoạt động</option>
+                <option value="inactive" <%= (typeof status !== 'undefined' && status === 'inactive') ? 'selected' : '' %>>Không hoạt động</option>
+              </select>
+            </div>
+
+            <!-- Reset filters button -->
+            <% if ((typeof search !== 'undefined' && search !== '') || (typeof status !== 'undefined' && status !== 'all') || (typeof sort !== 'undefined' && sort !== 'createdAt_desc')) { %>
+            <button 
+              onclick="resetFilters()" 
+              class="inline-flex items-center px-3 py-1 text-sm font-medium text-gray-600 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors"
+              title="Xóa tất cả bộ lọc"
+            >
+              <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+              </svg>
+              Reset
+            </button>
+            <% } %>
+          </div>
+
+          <div class="flex items-center space-x-4">
+            <!-- Items per page selector -->
+            <div class="flex items-center space-x-2">
+              <label for="itemsPerPage" class="text-sm text-gray-500 font-medium">Hiển thị:</label>
+              <select 
+                id="itemsPerPage" 
+                class="border border-gray-300 rounded-md px-3 py-1 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                onchange="changeItemsPerPage(this.value)"
+              >
+                <option value="3" <%= (typeof limit !== 'undefined' && limit == 3) ? 'selected' : '' %>>3</option>
+                <option value="5" <%= (typeof limit !== 'undefined' && limit == 5) ? 'selected' : '' %>>5</option>
+                <option value="10" <%= (typeof limit !== 'undefined' && limit == 10) ? 'selected' : '' %>>10</option>
+                <option value="20" <%= (typeof limit !== 'undefined' && limit == 20) ? 'selected' : '' %>>20</option>
+                <option value="50" <%= (typeof limit !== 'undefined' && limit == 50) ? 'selected' : '' %>>50</option>
+                <option value="100" <%= (typeof limit !== 'undefined' && limit == 100) ? 'selected' : '' %>>100</option>
+              </select>
+            </div>
+            
+            <div class="text-sm text-gray-500">
+              <% if (typeof total !== 'undefined') { %>
+                <span class="font-medium text-blue-600"><%= total %></span> tổng cộng
+              <% } else { %>
+                <span class="font-medium text-blue-600"><%= passages.length %></span> được tìm thấy
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Passages Grid -->
+    <% if (passages.length === 0) { %>
+      <div class="text-center py-16">
+        <div class="mx-auto h-24 w-24 rounded-full bg-gradient-to-r from-blue-100 to-indigo-100 flex items-center justify-center mb-6">
+          <svg class="h-12 w-12 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">No listening passages found</h3>
+        <p class="text-gray-500 mb-8 max-w-md mx-auto">
+          Get started by creating your first listening passage. You can add audio content, questions, and set time limits.
+        </p>
+        <a href="/admin/passages/create" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-xl text-white bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200">
+          <svg class="-ml-1 mr-3 h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+          </svg>
+          Create Your First Passage
+        </a>
+      </div>
+    <% } else { %>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% passages.forEach((passage, index) => { %>
+          <div class="group bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden">
+            <!-- Card Header -->
+            <% 
+              const gradientClasses = [
+                'from-blue-500 to-indigo-600',
+                'from-green-500 to-emerald-600', 
+                'from-yellow-500 to-orange-600',
+                'from-red-500 to-red-600',
+                'from-purple-500 to-violet-600'
+              ];
+              const gradientClass = gradientClasses[index % 5];
+            %>
+            <div class="h-2 bg-gradient-to-r <%= gradientClass %>"></div>
+            
+            <div class="p-6">
+              <!-- Title and Icon -->
+              <div class="flex items-start justify-between mb-4">
+                <div class="flex items-center">
+                  <div class="h-12 w-12 rounded-xl bg-gradient-to-r from-blue-100 to-indigo-100 flex items-center justify-center mr-4">
+                    <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15.465a5 5 0 001.962 1.196m1.586-13.416a5.002 5.002 0 00-1.962 1.196M18 12a6 6 0 01-7.743 5.743m-4.513-9.513A6 6 0 1118 12"></path>
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <h3 class="text-lg font-bold text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-2">
+                      <%= passage.title %>
+                    </h3>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stats -->
+              <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="text-center p-3 bg-gray-50 rounded-lg">
+                  <div class="text-2xl font-bold text-gray-900"><%= passage.timeLimit %></div>
+                  <div class="text-xs text-gray-500 font-medium">Minutes</div>
+                </div>
+                <div class="text-center p-3 bg-gray-50 rounded-lg">
+                  <div class="flex items-center justify-center">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium <%= passage.isActive ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' %>">
+                      <%= passage.isActive ? 'Active' : 'Inactive' %>
+                    </span>
+                  </div>
+                  <div class="text-xs text-gray-500 font-medium mt-1">Status</div>
+                </div>
+              </div>
+
+              <!-- Created Date -->
+              <div class="flex items-center text-sm text-gray-500 mb-6">
+                <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                Created <%= new Date(passage.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) %>
+              </div>
+
+              <!-- Actions -->
+              <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                <div class="flex space-x-2">
+                  <a href="/admin/passages/<%= passage._id %>" class="inline-flex items-center p-2 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-lg transition-colors" title="View Details">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                  </a>
+                  <a href="/admin/passages/<%= passage._id %>/edit" class="inline-flex items-center p-2 text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded-lg transition-colors" title="Edit">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                  </a>
+                  <button 
+                    class="inline-flex items-center p-2 text-red-600 hover:text-red-800 hover:bg-red-50 rounded-lg transition-colors delete-passage" 
+                    data-passage-id="<%= passage._id %>"
+                    data-passage-title="<%= passage.title %>"
+                    title="Delete"
+                  >
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
+
+    <!-- Enhanced Pagination -->
+    <% if (typeof totalPages !== 'undefined' && totalPages > 1) { %>
+      <div class="mt-12 bg-white rounded-xl shadow-lg border border-gray-100">
+        <!-- Mobile Pagination -->
+        <div class="sm:hidden px-6 py-4">
+          <div class="flex items-center justify-between">
+            <div class="text-sm text-gray-700">
+              Trang <span class="font-medium"><%= typeof currentPage !== 'undefined' ? currentPage : 1 %></span> 
+              của <span class="font-medium"><%= totalPages %></span>
+            </div>
+            <div class="flex space-x-2">
+              <% if (typeof currentPage !== 'undefined' && currentPage > 1) { %>
+                <a href="/admin/passages?page=<%= currentPage - 1 %>&search=<%= typeof search !== 'undefined' ? search : '' %>&limit=<%= typeof limit !== 'undefined' ? limit : 10 %>" 
+                   class="relative inline-flex items-center px-4 py-2 text-sm font-medium rounded-lg text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 transition-colors">
+                  Trước
+                </a>
+              <% } else { %>
+                <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium rounded-lg text-gray-400 bg-gray-50 border border-gray-300">
+                  Trước
+                </span>
+              <% } %>
+              
+              <% if (typeof currentPage !== 'undefined' && typeof totalPages !== 'undefined' && currentPage < totalPages) { %>
+                <a href="/admin/passages?page=<%= currentPage + 1 %>&search=<%= typeof search !== 'undefined' ? search : '' %>&limit=<%= typeof limit !== 'undefined' ? limit : 10 %>" 
+                   class="relative inline-flex items-center px-4 py-2 text-sm font-medium rounded-lg text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 transition-colors">
+                  Sau
+                </a>
+              <% } else { %>
+                <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium rounded-lg text-gray-400 bg-gray-50 border border-gray-300">
+                  Sau
+                </span>
+              <% } %>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Pagination -->
+        <div class="hidden sm:block">
+          <div class="px-6 py-4 border-b border-gray-100">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-4">
+                <p class="text-sm text-gray-700">
+                  <% if (typeof currentPage !== 'undefined' && typeof limit !== 'undefined' && typeof total !== 'undefined') { %>
+                    Hiển thị <span class="font-medium text-blue-600"><%= Math.min((currentPage - 1) * limit + 1, total) %></span> 
+                    đến <span class="font-medium text-blue-600"><%= Math.min(currentPage * limit, total) %></span> 
+                    trong tổng số <span class="font-medium text-blue-600"><%= total %></span> kết quả
+                  <% } %>
+                </p>
+              </div>
+
+              <!-- Quick Jump -->
+              <div class="flex items-center space-x-3">
+                <span class="text-sm text-gray-500">Đi tới trang:</span>
+                <input 
+                  type="number" 
+                  id="quickJumpPage" 
+                  min="1" 
+                  max="<%= totalPages %>" 
+                  value="<%= typeof currentPage !== 'undefined' ? currentPage : 1 %>"
+                  class="w-16 px-2 py-1 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                />
+                <button 
+                  onclick="quickJumpToPage()" 
+                  class="px-3 py-1 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-colors"
+                >
+                  Đi
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 py-4">
+            <nav class="flex items-center justify-center">
+              <div class="flex items-center space-x-1">
+                <!-- First Page -->
+                <% if (typeof currentPage !== 'undefined' && currentPage > 3) { %>
+                  <a href="/admin/passages?page=1&search=<%= typeof search !== 'undefined' ? search : '' %>&limit=<%= typeof limit !== 'undefined' ? limit : 10 %>" 
+                     class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">
+                    1
+                  </a>
+                  <% if (currentPage > 4) { %>
+                    <span class="inline-flex items-center px-2 py-2 text-sm text-gray-500">...</span>
+                  <% } %>
+                <% } %>
+
+                <!-- Previous Button -->
+                <% if (typeof currentPage !== 'undefined' && currentPage > 1) { %>
+                  <a href="/admin/passages?page=<%= currentPage - 1 %>&search=<%= typeof search !== 'undefined' ? search : '' %>&limit=<%= typeof limit !== 'undefined' ? limit : 10 %>" 
+                     class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">
+                    <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    Trước
+                  </a>
+                <% } %>
+
+                <!-- Page Numbers -->
+                <% 
+                if (typeof currentPage !== 'undefined' && typeof totalPages !== 'undefined') {
+                  let startPage = Math.max(1, Math.min(currentPage - 2, totalPages - 4));
+                  let endPage = Math.min(totalPages, startPage + 4);
+                  
+                  if (startPage > 1 && endPage - startPage < 4) {
+                    startPage = Math.max(1, endPage - 4);
+                  }
+                  
+                  for (let i = startPage; i <= endPage; i++) { 
+                %>
+                  <% if (i === currentPage) { %>
+                    <span class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 border border-blue-600 rounded-md shadow-sm">
+                      <%= i %>
+                    </span>
+                  <% } else { %>
+                    <a href="/admin/passages?page=<%= i %>&search=<%= typeof search !== 'undefined' ? search : '' %>&limit=<%= typeof limit !== 'undefined' ? limit : 10 %>" 
+                       class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">
+                      <%= i %>
+                    </a>
+                  <% } %>
+                <% }} %>
+
+                <!-- Next Button -->
+                <% if (typeof currentPage !== 'undefined' && typeof totalPages !== 'undefined' && currentPage < totalPages) { %>
+                  <a href="/admin/passages?page=<%= currentPage + 1 %>&search=<%= typeof search !== 'undefined' ? search : '' %>&limit=<%= typeof limit !== 'undefined' ? limit : 10 %>" 
+                     class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">
+                    Sau
+                    <svg class="h-4 w-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                  </a>
+                <% } %>
+
+                <!-- Last Page -->
+                <% if (typeof currentPage !== 'undefined' && typeof totalPages !== 'undefined' && currentPage < totalPages - 2) { %>
+                  <% if (currentPage < totalPages - 3) { %>
+                    <span class="inline-flex items-center px-2 py-2 text-sm text-gray-500">...</span>
+                  <% } %>
+                  <a href="/admin/passages?page=<%= totalPages %>&search=<%= typeof search !== 'undefined' ? search : '' %>&limit=<%= typeof limit !== 'undefined' ? limit : 10 %>" 
+                     class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">
+                    <%= totalPages %>
+                  </a>
+                <% } %>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<!-- Enhanced Delete Confirmation Modal -->
+<div id="deleteModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 backdrop-blur-sm">
+  <div class="bg-white rounded-2xl overflow-hidden shadow-2xl transform transition-all max-w-lg w-full mx-4">
+    <div class="p-6">
+      <div class="flex items-center">
+        <div class="flex-shrink-0">
+          <div class="h-12 w-12 rounded-full bg-red-100 flex items-center justify-center">
+            <svg class="h-6 w-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="ml-4">
+          <h3 class="text-lg font-bold text-gray-900">
+            Delete Passage
+          </h3>
+          <div class="mt-2">
+            <p class="text-sm text-gray-600" id="delete-message">
+              Are you sure you want to delete this passage? All related questions will also be deleted. This action cannot be undone.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-gray-50 px-6 py-4 flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-3 space-y-3 space-y-reverse sm:space-y-0">
+      <button type="button" id="cancelDelete" class="w-full sm:w-auto inline-flex justify-center items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+        Cancel
+      </button>
+      <button type="button" id="confirmDelete" class="w-full sm:w-auto inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors">
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Delete passage functionality
+  const deleteButtons = document.querySelectorAll('.delete-passage');
+  const deleteModal = document.getElementById('deleteModal');
+  const confirmDeleteBtn = document.getElementById('confirmDelete');
+  const cancelDeleteBtn = document.getElementById('cancelDelete');
+  const deleteMessage = document.getElementById('delete-message');
+  
+  let passageIdToDelete = null;
+  
+  // Show delete confirmation modal
+  deleteButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      const passageId = this.getAttribute('data-passage-id');
+      const passageTitle = this.getAttribute('data-passage-title');
+      
+      passageIdToDelete = passageId;
+      deleteMessage.textContent = `Are you sure you want to delete "${passageTitle}"? All related questions will also be deleted. This action cannot be undone.`;
+      
+      deleteModal.classList.remove('hidden');
+      deleteModal.classList.add('flex');
+    });
+  });
+  
+  // Hide modal when cancel is clicked
+  cancelDeleteBtn.addEventListener('click', function() {
+    hideModal();
+  });
+  
+  // Confirm delete
+  confirmDeleteBtn.addEventListener('click', function() {
+    if (passageIdToDelete) {
+      // Disable button to prevent double clicks
+      confirmDeleteBtn.disabled = true;
+      confirmDeleteBtn.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        Deleting...
+      `;
+      
+      // Send delete request
+      fetch(`/admin/passages/${passageIdToDelete}`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        }
+      })
+      .then(response => {
+        console.log('Response status:', response.status);
+        
+        if (!response.ok) {
+          return response.json().then(data => {
+            throw new Error(data.message || `HTTP error! status: ${response.status}`);
+          });
+        }
+        
+        return response.json();
+      })
+      .then(data => {
+        console.log('Response data:', data);
+        if (data.success) {
+          // Show success message
+          const successDiv = document.createElement('div');
+          successDiv.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+          successDiv.textContent = 'Passage deleted successfully!';
+          document.body.appendChild(successDiv);
+          
+          setTimeout(() => {
+            window.location.reload();
+          }, 1000);
+        } else {
+          alert('Error: ' + data.message);
+          resetDeleteButton();
+          hideModal();
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while deleting the passage: ' + error.message);
+        resetDeleteButton();
+        hideModal();
+      });
+    }
+  });
+  
+  // Helper functions
+  function hideModal() {
+    deleteModal.classList.add('hidden');
+    deleteModal.classList.remove('flex');
+    passageIdToDelete = null;
+    resetDeleteButton();
+  }
+  
+  function resetDeleteButton() {
+    confirmDeleteBtn.disabled = false;
+    confirmDeleteBtn.textContent = 'Delete';
+  }
+  
+  // Close modal if clicked outside
+  deleteModal.addEventListener('click', function(event) {
+    if (event.target === deleteModal) {
+      hideModal();
+    }
+  });
+  
+  // Close modal on Escape key
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' && !deleteModal.classList.contains('hidden')) {
+      hideModal();
+    }
+  });
+
+  // Animate cards on load
+  const cards = document.querySelectorAll('.group');
+  cards.forEach((card, index) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    setTimeout(() => {
+      card.style.transition = 'all 0.6s ease-out';
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+    }, index * 100);
+  });
+});
+
+// Pagination and filtering functions
+function changeItemsPerPage(limit) {
+  updateUrl({ limit: limit, page: '1' });
+}
+
+function changeSorting(sort) {
+  updateUrl({ sort: sort, page: '1' });
+}
+
+function changeStatusFilter(status) {
+  updateUrl({ status: status, page: '1' });
+}
+
+function quickJumpToPage() {
+  const pageInput = document.getElementById('quickJumpPage');
+  const page = parseInt(pageInput.value);
+  const maxPage = parseInt(pageInput.getAttribute('max'));
+  
+  if (page && page >= 1 && page <= maxPage) {
+    updateUrl({ page: page });
+  } else {
+    pageInput.focus();
+    pageInput.select();
+  }
+}
+
+function updateUrl(params) {
+  const urlParams = new URLSearchParams(window.location.search);
+  
+  Object.keys(params).forEach(key => {
+    if (params[key] === 'all' && key === 'status') {
+      urlParams.delete(key);
+    } else {
+      urlParams.set(key, params[key]);
+    }
+  });
+  
+  window.location.href = '/admin/passages?' + urlParams.toString();
+}
+
+function resetFilters() {
+  window.location.href = '/admin/passages';
+}
+
+// Allow Enter key press in quick jump input
+document.addEventListener('DOMContentLoaded', function() {
+  const quickJumpInput = document.getElementById('quickJumpPage');
+  if (quickJumpInput) {
+    quickJumpInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        quickJumpToPage();
+      }
+    });
+  }
+});
+</script>

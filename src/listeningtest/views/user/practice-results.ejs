@@ -1,0 +1,504 @@
+<div class="bg-gray-100 min-h-screen pb-12">
+  <div class="bg-white shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="py-6">
+        <h1 class="text-2xl font-bold text-gray-900">Practice Results</h1>
+        <p class="mt-1 text-sm text-gray-500">
+          <%= test.title %> • Practice Mode
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+    <!-- Results summary -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+      <div class="px-4 py-5 sm:p-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div class="px-6 py-5 border-b md:border-b-0 md:border-r border-gray-200">
+            <div class="text-center">
+              <h3 class="text-lg leading-6 font-medium text-gray-900">Score</h3>
+              <div class="mt-2 flex flex-col">
+                <div class="text-3xl font-semibold text-primary">
+                  <%= stats.percentageScore %>%
+                </div>
+                <div class="text-sm text-gray-500">
+                  <%= stats.score %> / <%= stats.maxScore %> Questions
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="px-6 py-5 border-b md:border-b-0 md:border-r border-gray-200">
+            <div class="text-center">
+              <h3 class="text-lg leading-6 font-medium text-gray-900">IELTS Band</h3>
+              <div class="mt-2 flex flex-col">
+                <div class="text-3xl font-semibold text-primary">
+                  <% 
+                    let displayScore = 'N/A';
+                    if (stats.ieltsScore != null && !isNaN(stats.ieltsScore) && stats.ieltsScore !== '') {
+                      displayScore = stats.ieltsScore;
+                    }
+                  %>
+                  <%= displayScore %>
+                </div>
+                <div class="text-sm text-gray-500">
+                  Band Score
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="px-6 py-5 border-b md:border-b-0 md:border-r border-gray-200">
+            <div class="text-center">
+              <h3 class="text-lg leading-6 font-medium text-gray-900">Time Spent</h3>
+              <div class="mt-2 flex flex-col">
+                <div class="text-3xl font-semibold text-primary">
+                  <% 
+                    let displayTime = 0;
+                    
+                    if (typeof stats.totalTime === 'number' && !isNaN(stats.totalTime)) {
+                      displayTime = stats.totalTime;
+                    } else if (typeof timeSpent === 'number' && !isNaN(timeSpent)) {
+                      displayTime = timeSpent;
+                    }
+                    
+                    const hours = Math.floor(displayTime / 3600);
+                    const minutes = Math.floor((displayTime % 3600) / 60);
+                    const seconds = displayTime % 60;
+                    
+                    let timeDisplay = '';
+                    if (hours > 0) {
+                      timeDisplay += hours + 'h ';
+                    }
+                    if (minutes > 0 || hours > 0) {
+                      timeDisplay += minutes + 'm ';
+                    }
+                    timeDisplay += seconds + 's';
+                  %>
+                  <%= timeDisplay %>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="px-6 py-5">
+            <div class="text-center">
+              <h3 class="text-lg leading-6 font-medium text-gray-900">Evaluation</h3>
+              <div class="mt-2">
+                <% 
+                  let evaluationColor = 'text-gray-600';
+                  let evaluationText = 'Chưa có đánh giá';
+                  
+                  if (stats.ieltsDescription && stats.ieltsDescription.color && stats.ieltsDescription.description) {
+                    evaluationColor = stats.ieltsDescription.color;
+                    evaluationText = stats.ieltsDescription.description;
+                  } else if (stats.percentageScore >= 90) {
+                    evaluationText = 'Xuất sắc';
+                    evaluationColor = 'text-green-600';
+                  } else if (stats.percentageScore >= 75) {
+                    evaluationText = 'Tốt';
+                    evaluationColor = 'text-blue-600';
+                  } else if (stats.percentageScore >= 60) {
+                    evaluationText = 'Khá';
+                    evaluationColor = 'text-yellow-600';
+                  } else {
+                    evaluationText = 'Cần cải thiện';
+                    evaluationColor = 'text-red-600';
+                  }
+                %>
+                <div class="text-3xl font-semibold <%= evaluationColor %>">
+                  <%= evaluationText %>
+                </div>
+                <div class="text-sm text-gray-500">
+                  Accuracy: <%= stats.accuracy %>%
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- IELTS Band Scale Info -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+      <div class="px-4 py-5 sm:p-6">
+        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">IELTS Listening Band Scale</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-3 rounded-lg bg-green-50 border border-green-200">
+            <div class="text-sm font-medium text-green-800">Band 9.0</div>
+            <div class="text-xs text-green-600">39-40 correct</div>
+          </div>
+          <div class="p-3 rounded-lg bg-blue-50 border border-blue-200">
+            <div class="text-sm font-medium text-blue-800">Band 8.5</div>
+            <div class="text-xs text-blue-600">37-38 correct</div>
+          </div>
+          <div class="p-3 rounded-lg bg-indigo-50 border border-indigo-200">
+            <div class="text-sm font-medium text-indigo-800">Band 8.0</div>
+            <div class="text-xs text-indigo-600">35-36 correct</div>
+          </div>
+          <div class="p-3 rounded-lg bg-purple-50 border border-purple-200">
+            <div class="text-sm font-medium text-purple-800">Band 7.5</div>
+            <div class="text-xs text-purple-600">32-34 correct</div>
+          </div>
+          <div class="p-3 rounded-lg bg-yellow-50 border border-yellow-200">
+            <div class="text-sm font-medium text-yellow-800">Band 7.0</div>
+            <div class="text-xs text-yellow-600">30-31 correct</div>
+          </div>
+          <div class="p-3 rounded-lg bg-orange-50 border border-orange-200">
+            <div class="text-sm font-medium text-orange-800">Band 6.5</div>
+            <div class="text-xs text-orange-600">26-29 correct</div>
+          </div>
+          <div class="p-3 rounded-lg bg-red-50 border border-red-200">
+            <div class="text-sm font-medium text-red-800">Band 6.0</div>
+            <div class="text-xs text-red-600">23-25 correct</div>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-50 border border-gray-200">
+            <div class="text-sm font-medium text-gray-800">Band 5.5</div>
+            <div class="text-xs text-gray-600">18-22 correct</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Detailed answers -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+      <div class="px-4 py-5 sm:p-6">
+        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-6">Detailed answers</h3>
+        
+        <div class="space-y-8">
+          <% test.passages.forEach(passage => { %>
+            <div class="border-b border-gray-200 pb-6 last:border-b-0 last:pb-0">
+              <h4 class="text-xl font-medium text-gray-900 mb-4"><%= passage.passageId.title %></h4>
+              
+              <div class="space-y-6">
+                <% passage.questions.forEach((question, index) => { %>
+                  <%
+                    const questionId = question._id.toString();
+                    // Lấy kết quả từ mảng results thay vì từ question.result
+                    const result = results.find(r => r.questionId === questionId);
+                    const isCorrect = result && result.isCorrect;
+                  %>
+                  <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="flex items-baseline mb-2">
+                     
+                      <span class="ml-auto inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium <%= isCorrect ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' %>">
+                        <%= isCorrect ? 'Correct' : 'Incorrect' %>
+                      </span>
+                    </div>
+                    
+                    <p class="text-gray-800 mb-3 whitespace-pre-line"><%= question.questionText %></p>
+                    
+                    <div class="mt-2 text-sm text-gray-500">
+                      Your answer:
+                      <div class="font-medium <%= isCorrect ? 'text-green-600' : 'text-red-600' %>">
+                        <% if (result && result.userAnswer !== undefined && result.userAnswer !== null) { %>
+                          <% if (question.questionType === 'multiple_choice') { %>
+                            <%= result.userAnswer %>
+                          <% } else if (question.questionType === 'multiple_answer') { %>
+                            <% if (Array.isArray(result.userAnswer)) { %>
+                              <ul class="list-disc pl-5">
+                                <% result.userAnswer.forEach(answer => { %>
+                                  <li>
+                                    <% if (typeof answer === 'number' && question.options && question.options[answer]) { %>
+                                      <%= question.options[answer] %>
+                                    <% } else { %>
+                                      <%= answer %>
+                                    <% } %>
+                                  </li>
+                                <% }); %>
+                              </ul>
+                            <% } else { %>
+                              <span class="text-gray-500 italic">Invalid answer format</span>
+                            <% } %>
+                        <% } else if (question.questionType === 'sentence_completion') { %>
+                          <%= result.userAnswer %>
+                        <% } else if (question.questionType === 'form_completion') { %>
+                          <ul class="list-disc pl-5">
+                            <% if (result && result.userAnswer) { %>
+                              <% Object.entries(result.userAnswer).forEach(([field, value]) => { %>
+                                <% 
+                                  const fieldLabel = question.formFields.find(f => f.fieldId === field)?.label || field;
+                                %>
+                                <li><%= fieldLabel %>: <%= value %></li>
+                              <% }); %>
+                            <% } else { %>
+                              <span class="text-gray-500 italic">No answer</span>
+                            <% } %>
+                          </ul>
+                        <% } else if (question.questionType === 'matching') { %>
+                          <ul class="list-disc pl-5">
+                            <% Object.entries(result.userAnswer).forEach(([key, value]) => { %>
+                              <% if (Array.isArray(value)) { %>
+                                <li><%= parseInt(key) + 1 %> → 
+                                  <%= value.map(v => String.fromCharCode(65 + parseInt(v))).join(', ') %>
+                                </li>
+                              <% } else { %>
+                                <li><%= parseInt(key) + 1 %> → <%= String.fromCharCode(65 + parseInt(value)) %></li>
+                              <% } %>
+                            <% }); %>
+                          </ul>
+                        <% } else if (question.questionType === 'map_plan_labeling') { %>
+                          <ul class="list-disc pl-5">
+                            <% if (result && result.userAnswer) { %>
+                              <% Object.entries(result.userAnswer).forEach(([field, value]) => { %>
+                                <% 
+                                  const fieldLabel = question.labelFields.find(f => f.fieldId === field)?.label || field;
+                                %>
+                                <li><%= fieldLabel %>: <%= value %></li>
+                              <% }); %>
+                            <% } else { %>
+                              <span class="text-gray-500 italic">No answer</span>
+                            <% } %>
+                          </ul>
+                        <% } else { %>
+                          <%= JSON.stringify(result.userAnswer) %>
+                        <% } %>
+                        <% } else { %>
+                          <span class="text-gray-500 italic">No answer</span>
+                        <% } %>
+                      </div>
+                    </div>
+                    
+                    <div class="mt-3 text-sm text-gray-500">
+                      Correct answer:
+                      <div class="font-medium text-green-600">
+                        <% if (result && result.correctAnswer !== undefined) { %>
+                          <% if (question.questionType === 'multiple_choice') { %>
+                            <% 
+                              // Hiển thị đáp án đúng cho multiple_choice
+                              let correctAnswerText = '';
+                              if (typeof result.correctAnswer === 'number' && Array.isArray(question.options)) {
+                                correctAnswerText = question.options[result.correctAnswer];
+                              } else {
+                                correctAnswerText = result.correctAnswer;
+                              }
+                            %>
+                            <%= correctAnswerText %>
+                          <% } else if (question.questionType === 'multiple_answer') { %>
+                            <% 
+                              // Hiển thị đáp án đúng cho multiple_answer
+                              let correctAnswersText = '';
+                              if (Array.isArray(result.correctAnswer) && result.correctAnswer.length > 0 && 
+                                  typeof result.correctAnswer[0] === 'number' && Array.isArray(question.options)) {
+                                correctAnswersText = result.correctAnswer.map(index => question.options[index]).join(', ');
+                              } else if (Array.isArray(result.correctAnswer)) {
+                                correctAnswersText = result.correctAnswer.join(', ');
+                              }
+                            %>
+                            <%= correctAnswersText %>
+                          <% } else if (question.questionType === 'sentence_completion') { %>
+                            <%= Array.isArray(result.correctAnswer) ? result.correctAnswer[0] : result.correctAnswer %>
+                            <% if (Array.isArray(result.correctAnswer) && result.correctAnswer.length > 1) { %>
+                                    <span class="text-gray-500 text-xs">(or: <%= result.correctAnswer.slice(1).join(', ') %>)</span>
+                            <% } %>
+                          <% } else if (question.questionType === 'form_completion') { %>
+                            <ul class="list-disc pl-5">
+                              <% Object.entries(result.correctAnswer).forEach(([field, value]) => { %>
+                                <% 
+                                  const fieldLabel = question.formFields.find(f => f.fieldId === field)?.label || field;
+                                %>
+                                <li><%= fieldLabel %>: <%= value %></li>
+                              <% }); %>
+                            </ul>
+                          <% } else if (question.questionType === 'matching') { %>
+                            <ul class="list-disc pl-5">
+                              <% Object.entries(result.correctAnswer).forEach(([key, value]) => { %>
+                                <% if (Array.isArray(value)) { %>
+                                  <li><%= parseInt(key) + 1 %> → 
+                                    <%= value.map(v => String.fromCharCode(65 + parseInt(v))).join(', ') %>
+                                  </li>
+                                <% } else { %>
+                                  <li><%= parseInt(key) + 1 %> → <%= String.fromCharCode(65 + parseInt(value)) %></li>
+                                <% } %>
+                              <% }); %>
+                            </ul>
+                          <% } else { %>
+                            <%= JSON.stringify(result.correctAnswer) %>
+                          <% } %>
+                        <% } else if (question.correctAnswer !== undefined) { %>
+                          <% if (question.questionType === 'multiple_choice') { %>
+                            <% 
+                              // Hiển thị đáp án đúng từ câu hỏi
+                              let correctAnswerText = '';
+                              if (typeof question.correctAnswer === 'number' && Array.isArray(question.options)) {
+                                correctAnswerText = question.options[question.correctAnswer];
+                              } else {
+                                correctAnswerText = question.correctAnswer;
+                              }
+                            %>
+                            <%= correctAnswerText %>
+                          <% } else if (question.questionType === 'multiple_answer') { %>
+                            <% 
+                              // Hiển thị đáp án đúng từ câu hỏi
+                              let correctAnswersText = '';
+                              if (Array.isArray(question.correctAnswer) && question.correctAnswer.length > 0 && 
+                                  typeof question.correctAnswer[0] === 'number' && Array.isArray(question.options)) {
+                                correctAnswersText = question.correctAnswer.map(index => question.options[index]).join(', ');
+                              } else if (Array.isArray(question.correctAnswer)) {
+                                correctAnswersText = question.correctAnswer.join(', ');
+                              }
+                            %>
+                            <%= correctAnswersText %>
+                          <% } else if (question.questionType === 'sentence_completion') { %>
+                            <%= Array.isArray(question.acceptableAnswers) ? question.acceptableAnswers[0] : question.correctAnswer %>
+                            <% if (Array.isArray(question.acceptableAnswers) && question.acceptableAnswers.length > 1) { %>
+                              <span class="text-gray-500 text-xs">(hoặc: <%= question.acceptableAnswers.slice(1).join(', ') %>)</span>
+                            <% } %>
+                          <% } else if (question.questionType === 'form_completion') { %>
+                            <ul class="list-disc pl-5">
+                              <% Object.entries(question.correctAnswer).forEach(([field, value]) => { %>
+                                <% 
+                                  const fieldLabel = question.formFields.find(f => f.fieldId === field)?.label || field;
+                                %>
+                                <li><%= fieldLabel %>: <%= value %></li>
+                              <% }); %>
+                            </ul>
+                          <% } else if (question.questionType === 'matching') { %>
+                            <ul class="list-disc pl-5">
+                              <% Object.entries(question.correctAnswer).forEach(([key, value]) => { %>
+                                <% if (Array.isArray(value)) { %>
+                                  <li><%= parseInt(key) + 1 %> → 
+                                    <%= value.map(v => String.fromCharCode(65 + parseInt(v))).join(', ') %>
+                                  </li>
+                                <% } else { %>
+                                  <li><%= parseInt(key) + 1 %> → <%= String.fromCharCode(65 + parseInt(value)) %></li>
+                                <% } %>
+                              <% }); %>
+                            </ul>
+                          <% } else if (question.questionType === 'map_plan_labeling') { %>
+                            <ul class="list-disc pl-5">
+                              <% Object.entries(question.correctAnswer).forEach(([field, value]) => { %>
+                                <% 
+                                  const fieldLabel = question.labelFields.find(f => f.fieldId === field)?.label || field;
+                                %>
+                                <li><%= fieldLabel %>: <%= value %></li>
+                              <% }); %>
+                            </ul>
+                          <% } else { %>
+                            <%= JSON.stringify(question.correctAnswer) %>
+                          <% } %>
+                        <% } else { %>
+                          <span class="text-gray-500 italic">No correct answer information</span>
+                        <% } %>
+                      </div>
+                    </div>
+                    
+                    <% if (result && result.explanation) { %>
+                      <div class="mt-3 text-sm">
+                        <div class="font-medium text-gray-700">Explanation:</div>
+                        <div class="text-gray-600 whitespace-pre-line"><%= result.explanation %></div>
+                      </div>
+                    <% } %>
+                  </div>
+                <% }); %>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Call to action -->
+    <% if (typeof user === 'undefined' || !user) { %>
+      <div class="mt-8 bg-white shadow sm:rounded-lg">
+        <div class="px-4 py-5 sm:p-6">
+          <h3 class="text-lg leading-6 font-medium text-gray-900">Want to save your results?</h3>
+          <div class="mt-2 max-w-xl text-sm text-gray-500">
+            <p>Create an account to save your test results and track your progress over time.</p>
+          </div>
+          <div class="mt-5">
+            <a href="/auth/register" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+              Create an account
+            </a>
+            <a href="/auth/login" class="ml-3 inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+              Login
+            </a>
+          </div>
+        </div>
+      </div>
+    <% } %>
+    
+    <% if (isTemporary) { %>
+      <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+        <div class="flex">
+          <div class="flex-shrink-0">
+            <svg class="h-5 w-5 text-yellow-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <div class="ml-3">
+            <p class="text-sm text-yellow-700">
+              You are not logged in. This result will not be saved after you leave the page.
+              <a href="/auth/login" class="font-medium underline text-yellow-700 hover:text-yellow-600">
+                  Login
+              </a>
+              or
+              <a href="/auth/register" class="font-medium underline text-yellow-700 hover:text-yellow-600">
+                Register
+              </a>
+              to save your results and track your progress.
+            </p>
+          </div>
+        </div>
+      </div>
+    <% } %>
+    
+    <% if (user) { %>
+      <button id="saveResultsBtn" class="btn btn-primary">Save results to account</button>
+      
+      <script>
+        document.getElementById('saveResultsBtn').addEventListener('click', function() {
+          fetch('/user/practice/<%= testId %>/save-to-db', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            }
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.success) {
+              alert('Saved results successfully!');
+              this.disabled = true;
+            } else {
+              alert('Error: ' + data.message);
+            }
+          })
+          .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred while saving the results');
+          });
+        });
+      </script>
+    <% } %>
+    
+    <div class="mt-8 flex justify-end space-x-4">
+      <a href="/user/practice" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+        Back to practice list
+      </a>
+      <a href="/user/practice/<%= test._id %>/start" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary-dark">
+        Try again
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Debug time values
+    console.log('Stats totalTime:', '<%= stats.totalTime %>');
+    console.log('TimeSpent from controller:', '<%= timeSpent %>');
+    
+    // Animate progress bars
+    const progressBars = document.querySelectorAll('.bg-primary.h-2\\.5');
+    progressBars.forEach(bar => {
+      const width = bar.style.width;
+      bar.style.width = '0%';
+      setTimeout(() => {
+        bar.style.transition = 'width 1s ease-in-out';
+        bar.style.width = width;
+      }, 100);
+    });
+  });
+</script>
+

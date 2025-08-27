@@ -1,0 +1,1033 @@
+<!-- views/admin/tests/create.ejs -->
+<div class="container mx-auto px-4 py-8">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-800">Create Listening Test</h1>
+    <a href="/admin/tests" class="text-blue-500 hover:text-blue-700 flex items-center">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+      </svg>
+      Back to Tests
+    </a>
+  </div>
+
+  <div class="bg-white rounded-lg shadow-md overflow-hidden">
+    <form action="/admin/tests/create" method="POST" id="testForm" class="p-6">
+      <% if (locals.error) { %>
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4" role="alert">
+          <p><%= locals.error %></p>
+        </div>
+      <% } %>
+      
+      <% if (locals.success) { %>
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4" role="alert">
+          <p><%= locals.success %></p>
+        </div>
+      <% } %>
+
+      <!-- Basic Test Information -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div>
+          <label for="title" class="block text-sm font-medium text-gray-700 mb-1">Test Title</label>
+          <input 
+            type="text" 
+            id="title" 
+            name="title" 
+            placeholder="Enter test title" 
+            class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            required
+          >
+        </div>
+        
+        <div>
+          <label for="timeLimit" class="block text-sm font-medium text-gray-700 mb-1">Time Limit (minutes)</label>
+          <input 
+            type="number" 
+            id="timeLimit" 
+            name="timeLimit" 
+            min="1" 
+            max="180" 
+            value="60" 
+            class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            required
+          >
+        </div>
+
+        <div class="md:col-span-2">
+          <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Description (Optional)</label>
+          <textarea 
+            id="description" 
+            name="description" 
+            rows="3" 
+            class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            placeholder="Enter a description for this test"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Passage Selection -->
+      <div class="mb-8">
+        <h2 class="text-lg font-semibold text-gray-900 mb-3">Listening Passages</h2>
+        <p class="text-sm text-gray-500 mb-3">Select passages to include in this test. Each passage must have at least one question.</p>
+        
+        <div id="passagesContainer" class="space-y-6">
+          <% if (passages && passages.length > 0) { %>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <% passages.forEach(passage => { %>
+                <div class="bg-gray-50 border rounded-md p-4">
+                  <div class="flex items-start">
+                    <div class="flex items-center h-5">
+                      <input 
+                        id="passage-<%= passage._id %>" 
+                        name="passageIds" 
+                        type="checkbox" 
+                        value="<%= passage._id %>" 
+                        class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 passage-checkbox"
+                        data-passage-id="<%= passage._id %>"
+                        data-passage-title="<%= passage.title %>"
+                      >
+                    </div>
+                    <div class="ml-3 text-sm">
+                      <label for="passage-<%= passage._id %>" class="font-medium text-gray-700">
+                        <%= passage.title %>
+                      </label>
+                      <p class="text-gray-500">
+                        <% if (passage.questionCount) { %>
+                          <span><%= passage.questionCount %> questions</span>
+                        <% } else { %>
+                          <span class="text-red-500">No questions available</span>
+                        <% } %>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              <% }); %>
+            </div>
+          <% } else { %>
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <svg class="h-5 w-5 text-yellow-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div class="ml-3">
+                  <p class="text-sm text-yellow-700">
+                    No listening passages available. Please <a href="/admin/passages/create" class="font-medium text-yellow-700 underline hover:text-yellow-600">create some passages</a> first.
+                  </p>
+                </div>
+              </div>
+            </div>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- Question Type Configuration -->
+      <div id="questionTypeConfigContainer" class="mb-8 hidden">
+        <h2 class="text-lg font-semibold text-gray-900 mb-3">Question type configuration</h2>
+        <p class="text-sm text-gray-500 mb-4">Select the number of questions for each question type you want to include in the test.</p>
+        
+        <div class="bg-gray-50 border rounded-lg p-6">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-md font-medium text-gray-900">Question types</h3>
+            <div class="flex space-x-2">
+              <button type="button" id="selectAllQuestionTypes" class="text-sm text-blue-500 hover:text-blue-700">
+                Select all
+              </button>
+              <button type="button" id="deselectAllQuestionTypes" class="text-sm text-gray-500 hover:text-gray-700">
+                Deselect all
+              </button>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="questionTypeGrid">
+            <!-- Multiple Choice -->
+            <div class="bg-white border rounded-lg p-4">
+              <div class="flex items-start mb-3">
+                <div class="flex items-center h-5">
+                  <input 
+                    id="qtype-multiple_choice" 
+                    type="checkbox" 
+                    class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 question-type-checkbox"
+                    data-question-type="multiple_choice"
+                  >
+                </div>
+                <div class="ml-3">
+                  <label for="qtype-multiple_choice" class="text-sm font-medium text-gray-700">
+                    Multiple choice
+                  </label>
+                  <p class="text-xs text-gray-500">Select one correct answer</p>
+                </div>
+              </div>
+              <div class="question-type-config hidden">
+                <label class="block text-xs font-medium text-gray-600 mb-1">Số lượng câu hỏi:</label>
+                <select class="w-full text-sm rounded border-gray-300 focus:border-blue-500 focus:ring-blue-500" 
+                        name="questionCount[multiple_choice]" disabled>
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                  <option value="15">15</option>
+                  <option value="20">20</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Multiple Answer -->
+            <div class="bg-white border rounded-lg p-4">
+              <div class="flex items-start mb-3">
+                <div class="flex items-center h-5">
+                  <input 
+                    id="qtype-multiple_answer" 
+                    type="checkbox" 
+                    class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 question-type-checkbox"
+                    data-question-type="multiple_answer"
+                  >
+                </div>
+                <div class="ml-3">
+                  <label for="qtype-multiple_answer" class="text-sm font-medium text-gray-700">
+                    Multiple answer
+                  </label>
+                  <p class="text-xs text-gray-500">Select multiple correct answers</p>
+                </div>
+              </div>
+              <div class="question-type-config hidden">
+                <label class="block text-xs font-medium text-gray-600 mb-1">Số lượng câu hỏi:</label>
+                <select class="w-full text-sm rounded border-gray-300 focus:border-blue-500 focus:ring-blue-500" 
+                        name="questionCount[multiple_answer]" disabled>
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                  <option value="15">15</option>
+                  <option value="20">20</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Sentence Completion -->
+            <div class="bg-white border rounded-lg p-4">
+              <div class="flex items-start mb-3">
+                <div class="flex items-center h-5">
+                  <input 
+                    id="qtype-sentence_completion" 
+                    type="checkbox" 
+                    class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 question-type-checkbox"
+                    data-question-type="sentence_completion"
+                  >
+                </div>
+                <div class="ml-3">
+                  <label for="qtype-sentence_completion" class="text-sm font-medium text-gray-700">
+                    Sentence completion
+                  </label>
+                  <p class="text-xs text-gray-500">Fill in the blank</p>
+                </div>
+              </div>
+              <div class="question-type-config hidden">
+                <label class="block text-xs font-medium text-gray-600 mb-1">Số lượng câu hỏi:</label>
+                <select class="w-full text-sm rounded border-gray-300 focus:border-blue-500 focus:ring-blue-500" 
+                        name="questionCount[sentence_completion]" disabled>
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                  <option value="15">15</option>
+                  <option value="20">20</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Matching -->
+            <div class="bg-white border rounded-lg p-4">
+              <div class="flex items-start mb-3">
+                <div class="flex items-center h-5">
+                  <input 
+                    id="qtype-matching" 
+                    type="checkbox" 
+                    class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 question-type-checkbox"
+                    data-question-type="matching"
+                  >
+                </div>
+                <div class="ml-3">
+                  <label for="qtype-matching" class="text-sm font-medium text-gray-700">
+                    Matching
+                  </label>
+                  <p class="text-xs text-gray-500">Match the items</p>
+                </div>
+              </div>
+              <div class="question-type-config hidden">
+                <label class="block text-xs font-medium text-gray-600 mb-1">Number of questions:</label>
+                <select class="w-full text-sm rounded border-gray-300 focus:border-blue-500 focus:ring-blue-500" 
+                        name="questionCount[matching]" disabled>
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                  <option value="15">15</option>
+                  <option value="20">20</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Form Completion -->
+            <div class="bg-white border rounded-lg p-4">
+              <div class="flex items-start mb-3">
+                <div class="flex items-center h-5">
+                  <input 
+                    id="qtype-form_completion" 
+                    type="checkbox" 
+                    class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 question-type-checkbox"
+                    data-question-type="form_completion"
+                  >
+                </div>
+                <div class="ml-3">
+                  <label for="qtype-form_completion" class="text-sm font-medium text-gray-700">
+                    Form completion
+                  </label>
+                  <p class="text-xs text-gray-500">Fill in the form</p>
+                </div>
+              </div>
+              <div class="question-type-config hidden">
+                <label class="block text-xs font-medium text-gray-600 mb-1">Number of questions:</label>
+                <select class="w-full text-sm rounded border-gray-300 focus:border-blue-500 focus:ring-blue-500" 
+                        name="questionCount[form_completion]" disabled>
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                  <option value="15">15</option>
+                  <option value="20">20</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Map Plan Labeling -->
+            <div class="bg-white border rounded-lg p-4">
+              <div class="flex items-start mb-3">
+                <div class="flex items-center h-5">
+                  <input 
+                    id="qtype-map_plan_labeling" 
+                    type="checkbox" 
+                    class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 question-type-checkbox"
+                    data-question-type="map_plan_labeling"
+                  >
+                </div>
+                <div class="ml-3">
+                  <label for="qtype-map_plan_labeling" class="text-sm font-medium text-gray-700">
+                    Map plan labeling
+                  </label>
+                  <p class="text-xs text-gray-500">Label the map/plan</p>
+                </div>
+              </div>
+              <div class="question-type-config hidden">
+                <label class="block text-xs font-medium text-gray-600 mb-1">Number of questions:</label>
+                <select class="w-full text-sm rounded border-gray-300 focus:border-blue-500 focus:ring-blue-500" 
+                        name="questionCount[map_plan_labeling]" disabled>
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                  <option value="15">15</option>
+                  <option value="20">20</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selection Mode Toggle -->
+          <div class="mt-6 pt-4 border-t border-gray-200">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-sm font-medium text-gray-900">Selection mode</h4>
+                <p class="text-xs text-gray-500">Choose the method of selecting questions from the passages</p>
+              </div>
+              <div class="flex space-x-4">
+                <label class="flex items-center">
+                  <input type="radio" name="selectionMode" value="manual" class="mr-2" checked>
+                  <span class="text-sm">Manual selection</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="radio" name="selectionMode" value="auto" class="mr-2">
+                  <span class="text-sm">Automatic selection</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Selection (Dynamic) -->
+      <div id="questionsContainer" class="mb-8 hidden">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-lg font-semibold text-gray-900">Select Questions</h2>
+            <p class="text-sm text-gray-500">Choose which questions to include for each selected passage.</p>
+          </div>
+          <div id="filterStatus" class="hidden">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+              <svg class="h-3 w-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+              </svg>
+              <span id="filterStatusText">Filtered</span>
+            </span>
+          </div>
+        </div>
+        
+        <div id="passageQuestionsAccordion" class="space-y-4">
+          <!-- Will be populated dynamically with JavaScript -->
+        </div>
+      </div>
+
+      <!-- Test Summary -->
+      <div class="mb-8 p-4 bg-gray-50 rounded-md">
+        <h2 class="text-lg font-semibold text-gray-900 mb-2">Test Summary</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <p class="text-sm text-gray-500">Passages</p>
+            <p id="summary-passages" class="text-lg font-medium text-gray-900">0 selected</p>
+          </div>
+          <div>
+            <p class="text-sm text-gray-500">Questions</p>
+            <p id="summary-questions" class="text-lg font-medium text-gray-900">0 selected</p>
+          </div>
+          <div>
+            <p class="text-sm text-gray-500">Estimated Points</p>
+            <p id="summary-points" class="text-lg font-medium text-gray-900">0 points</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button 
+          type="submit" 
+          id="createTestBtn"
+          class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-md transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+          disabled
+        >
+          Create Test
+        </button>
+      </div>
+      
+      <!-- Hidden field to store selected questions -->
+      <input type="hidden" id="questionIds" name="questionIds" value="{}">
+      <!-- Hidden field to store difficulty (set to medium as default) -->
+      <input type="hidden" id="difficulty" name="difficulty" value="medium">
+      <!-- Hidden field for isPublished (default to true) -->
+      <input type="hidden" id="isPublished" name="isPublished" value="true">
+      <!-- Hidden field to store question type configuration -->
+      <input type="hidden" id="questionTypeConfig" name="questionTypeConfig" value="{}">
+    </form>
+  </div>
+</div>
+<script>
+// public/js/admin/test/create.js
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Store questions data for each passage
+    const questionsData = {};
+    
+    // Store selected questions for summary
+    let selectedQuestions = {};
+    let totalSelectedQuestions = 0;
+    let totalPoints = 0;
+    
+    // Cache DOM elements
+    const passageCheckboxes = document.querySelectorAll('.passage-checkbox');
+    const questionsContainer = document.getElementById('questionsContainer');
+    const questionTypeConfigContainer = document.getElementById('questionTypeConfigContainer');
+    const passageQuestionsAccordion = document.getElementById('passageQuestionsAccordion');
+    const questionIdsInput = document.getElementById('questionIds');
+    const questionTypeConfigInput = document.getElementById('questionTypeConfig');
+    const createTestBtn = document.getElementById('createTestBtn');
+    
+    // Question type elements
+    const questionTypeCheckboxes = document.querySelectorAll('.question-type-checkbox');
+    const selectAllQuestionTypesBtn = document.getElementById('selectAllQuestionTypes');
+    const deselectAllQuestionTypesBtn = document.getElementById('deselectAllQuestionTypes');
+    const selectionModeRadios = document.querySelectorAll('input[name="selectionMode"]');
+    
+    // Summary elements
+    const summaryPassages = document.getElementById('summary-passages');
+    const summaryQuestions = document.getElementById('summary-questions');
+    const summaryPoints = document.getElementById('summary-points');
+    
+    // Initialize the test form
+    function initTestForm() {
+      // Add event listeners to passage checkboxes
+      passageCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', handlePassageSelection);
+      });
+      
+      // Add event listeners to question type checkboxes
+      questionTypeCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', handleQuestionTypeSelection);
+      });
+      
+      // Add event listeners for select all/deselect all buttons
+      selectAllQuestionTypesBtn.addEventListener('click', selectAllQuestionTypes);
+      deselectAllQuestionTypesBtn.addEventListener('click', deselectAllQuestionTypes);
+      
+      // Add event listeners for selection mode
+      selectionModeRadios.forEach(radio => {
+        radio.addEventListener('change', handleSelectionModeChange);
+      });
+      
+      // Add event listeners to question count selects
+      document.querySelectorAll('select[name^="questionCount"]').forEach(select => {
+        select.addEventListener('change', function() {
+          updateTestSummary();
+          updateQuestionTypeConfig();
+          validateForm();
+        });
+      });
+      
+      // Initialize JSON for selected questions
+      questionIdsInput.value = JSON.stringify({});
+      questionTypeConfigInput.value = JSON.stringify({});
+      
+      // Check if form should be submittable
+      validateForm();
+    }
+    
+    // Handle passage selection/deselection
+    async function handlePassageSelection(event) {
+      const checkbox = event.target;
+      const passageId = checkbox.value;
+      
+      if (checkbox.checked) {
+        // Show question type configuration if first passage is selected
+        if (document.querySelectorAll('.passage-checkbox:checked').length === 1) {
+          questionTypeConfigContainer.classList.remove('hidden');
+        }
+        
+        // Add passage section to questions container
+        await loadPassageQuestions(passageId);
+      } else {
+        // Remove passage section from questions container
+        removePassageQuestions(passageId);
+        
+        // Hide question type configuration if no passages are selected
+        if (document.querySelectorAll('.passage-checkbox:checked').length === 0) {
+          questionTypeConfigContainer.classList.add('hidden');
+        }
+      }
+      
+      // Update the test summary
+      updateTestSummary();
+      
+      // Update form validation
+      validateForm();
+    }
+    
+    // Handle question type selection
+    function handleQuestionTypeSelection(event) {
+      const checkbox = event.target;
+      const questionType = checkbox.getAttribute('data-question-type');
+      const configDiv = checkbox.closest('.bg-white').querySelector('.question-type-config');
+      const selectElement = configDiv.querySelector('select');
+      
+      if (checkbox.checked) {
+        configDiv.classList.remove('hidden');
+        selectElement.disabled = false;
+        selectElement.value = '1'; // Default to 1 question
+      } else {
+        configDiv.classList.add('hidden');
+        selectElement.disabled = true;
+        selectElement.value = '0';
+      }
+      
+      // Filter questions by selected question types
+      filterQuestionsByType();
+      
+      updateTestSummary();
+      updateQuestionTypeConfig();
+      validateForm();
+    }
+    
+    // Update question type configuration hidden field
+    function updateQuestionTypeConfig() {
+      const config = {};
+      questionTypeCheckboxes.forEach(checkbox => {
+        const questionType = checkbox.getAttribute('data-question-type');
+        if (checkbox.checked) {
+          const configDiv = checkbox.closest('.bg-white').querySelector('.question-type-config');
+          const selectElement = configDiv.querySelector('select');
+          config[questionType] = parseInt(selectElement.value) || 0;
+        }
+      });
+      questionTypeConfigInput.value = JSON.stringify(config);
+    }
+    
+    // Filter questions by selected question types
+    function filterQuestionsByType() {
+      // Get selected question types
+      const selectedQuestionTypes = [];
+      questionTypeCheckboxes.forEach(checkbox => {
+        if (checkbox.checked) {
+          selectedQuestionTypes.push(checkbox.getAttribute('data-question-type'));
+        }
+      });
+      
+      // If no question types selected, show all questions
+      if (selectedQuestionTypes.length === 0) {
+        showAllQuestions();
+        updateFilterStatus(false, []);
+        return;
+      }
+      
+      // Update filter status
+      updateFilterStatus(true, selectedQuestionTypes);
+      
+      // Filter questions in each passage
+      Object.keys(questionsData).forEach(passageId => {
+        const questionsContainer = document.getElementById(`questions-${passageId}`);
+        if (!questionsContainer) return;
+        
+        const questionElements = questionsContainer.querySelectorAll('[data-question-id]');
+        
+        questionElements.forEach(questionElement => {
+          const questionType = questionElement.getAttribute('data-question-type');
+          
+          if (selectedQuestionTypes.includes(questionType)) {
+            // Show question
+            questionElement.closest('.flex').style.display = 'flex';
+          } else {
+            // Hide question and uncheck if checked
+            questionElement.closest('.flex').style.display = 'none';
+            if (questionElement.checked) {
+              questionElement.checked = false;
+              // Trigger change event to update selections
+              questionElement.dispatchEvent(new Event('change'));
+            }
+          }
+        });
+        
+        // Update "Select All" button text based on visible questions
+        updateSelectAllButton(passageId, selectedQuestionTypes);
+      });
+    }
+    
+    // Show all questions
+    function showAllQuestions() {
+      Object.keys(questionsData).forEach(passageId => {
+        const questionsContainer = document.getElementById(`questions-${passageId}`);
+        if (!questionsContainer) return;
+        
+        const questionElements = questionsContainer.querySelectorAll('[data-question-id]');
+        questionElements.forEach(questionElement => {
+          questionElement.closest('.flex').style.display = 'flex';
+        });
+        
+        // Reset "Select All" button
+        const selectAllBtn = document.getElementById(`select-all-${passageId}`);
+        if (selectAllBtn) {
+          selectAllBtn.textContent = 'Select All';
+        }
+      });
+    }
+    
+    // Update Select All button based on filtered questions
+    function updateSelectAllButton(passageId, selectedQuestionTypes) {
+      const selectAllBtn = document.getElementById(`select-all-${passageId}`);
+      if (!selectAllBtn) return;
+      
+      if (selectedQuestionTypes.length === 0) {
+        selectAllBtn.textContent = 'Select All';
+      } else {
+        const questionTypeNames = selectedQuestionTypes.map(type => 
+          type.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
+        ).join(', ');
+        selectAllBtn.textContent = `Select All (${questionTypeNames})`;
+      }
+    }
+    
+    // Update filter status indicator
+    function updateFilterStatus(isFiltered, selectedQuestionTypes) {
+      const filterStatus = document.getElementById('filterStatus');
+      const filterStatusText = document.getElementById('filterStatusText');
+      
+      if (isFiltered && selectedQuestionTypes.length > 0) {
+        const questionTypeNames = selectedQuestionTypes.map(type => 
+          type.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
+        ).join(', ');
+        
+        filterStatusText.textContent = `Filtering: ${questionTypeNames}`;
+        filterStatus.classList.remove('hidden');
+      } else {
+        filterStatus.classList.add('hidden');
+      }
+    }
+
+    // Select all question types
+    function selectAllQuestionTypes() {
+      questionTypeCheckboxes.forEach(checkbox => {
+        if (!checkbox.checked) {
+          checkbox.checked = true;
+          handleQuestionTypeSelection({ target: checkbox });
+        }
+      });
+    }
+    
+    // Deselect all question types
+    function deselectAllQuestionTypes() {
+      questionTypeCheckboxes.forEach(checkbox => {
+        if (checkbox.checked) {
+          checkbox.checked = false;
+          handleQuestionTypeSelection({ target: checkbox });
+        }
+      });
+    }
+    
+    // Handle selection mode change
+    function handleSelectionModeChange(event) {
+      const mode = event.target.value;
+      
+      if (mode === 'auto') {
+        // Hide manual question selection and use question type configuration
+        questionsContainer.classList.add('hidden');
+      } else {
+        // Show manual question selection
+        if (document.querySelectorAll('.passage-checkbox:checked').length > 0) {
+          questionsContainer.classList.remove('hidden');
+        }
+      }
+      
+      validateForm();
+    }
+    
+    // Load questions for a passage
+    async function loadPassageQuestions(passageId) {
+      try {
+        // Show loading indicator
+        const loadingHtml = `
+          <div id="passage-section-${passageId}" class="border rounded-md">
+            <div class="p-4">
+              <div class="flex justify-center">
+                <svg class="animate-spin h-5 w-5 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+              </div>
+              <p class="text-center text-sm text-gray-500 mt-2">Loading questions...</p>
+            </div>
+          </div>
+        `;
+        
+        // Add loading indicator
+        passageQuestionsAccordion.insertAdjacentHTML('beforeend', loadingHtml);
+        
+        // Show questions container if it's hidden
+        questionsContainer.classList.remove('hidden');
+        
+        // Fetch questions for the passage
+        const response = await fetch(`/admin/passages/${passageId}/questions`);
+        
+        if (!response.ok) {
+          throw new Error('Failed to load questions');
+        }
+        
+        const data = await response.json();
+        
+        if (!data.success || !data.questions || data.questions.length === 0) {
+          // No questions available
+          const noQuestionsHtml = `
+            <div id="passage-section-${passageId}" class="border rounded-md">
+              <div class="p-4">
+                <div class="flex">
+                  <div class="flex-shrink-0">
+                    <svg class="h-5 w-5 text-yellow-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                    </svg>
+                  </div>
+                  <div class="ml-3">
+                    <p class="text-sm text-yellow-700">
+                      No questions available for this passage.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          
+          // Replace loading indicator with no questions message
+          document.getElementById(`passage-section-${passageId}`).outerHTML = noQuestionsHtml;
+          return;
+        }
+        
+        // Store questions data for this passage
+        questionsData[passageId] = data.questions;
+        
+        // Initialize selected questions for this passage
+        selectedQuestions[passageId] = [];
+        
+        // Get passage title
+        const passageTitle = document.querySelector(`[data-passage-id="${passageId}"]`).getAttribute('data-passage-title');
+        
+        // Generate HTML for questions
+        const questionsHtml = `
+          <div id="passage-section-${passageId}" class="border rounded-md">
+            <div class="border-b bg-gray-50 p-4">
+              <div class="flex justify-between items-center">
+                <h3 class="text-md font-medium text-gray-900">${passageTitle}</h3>
+                <div class="flex items-center">
+                  <button type="button" id="select-all-${passageId}" class="text-sm text-blue-500 hover:text-blue-700 mr-4">
+                    Select All
+                  </button>
+                  <button type="button" class="passage-collapse-btn" data-passage-id="${passageId}">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div id="questions-${passageId}" class="p-4">
+              <div class="space-y-3">
+                ${data.questions.map((question, index) => `
+                  <div class="flex items-start p-2 ${index % 2 === 0 ? 'bg-gray-50' : ''}">
+                    <div class="flex items-center h-5">
+                      <input 
+                        id="question-${question._id}" 
+                        type="checkbox" 
+                        class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 question-checkbox"
+                        data-passage-id="${passageId}"
+                        data-question-id="${question._id}"
+                        data-question-score="${question.score}"
+                        data-question-type="${question.questionType}"
+                      >
+                    </div>
+                    <label for="question-${question._id}" class="ml-3 text-sm text-gray-700">
+                      <span class="font-medium">Q${index + 1}: ${question.questionType.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</span>
+                      <p class="text-gray-500">${question.questionText}</p>
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                        ${question.score} point${question.score !== 1 ? 's' : ''}
+                      </span>
+                    </label>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        
+        // Replace loading indicator with questions
+        document.getElementById(`passage-section-${passageId}`).outerHTML = questionsHtml;
+        
+        // Add event listeners
+        document.querySelectorAll(`#questions-${passageId} .question-checkbox`).forEach(checkbox => {
+          checkbox.addEventListener('change', handleQuestionSelection);
+        });
+        
+        // Add event listener for "Select All" button
+        document.getElementById(`select-all-${passageId}`).addEventListener('click', () => {
+          const checkboxes = document.querySelectorAll(`#questions-${passageId} .question-checkbox`);
+          // Only consider visible checkboxes
+          const visibleCheckboxes = Array.from(checkboxes).filter(cb => 
+            cb.closest('.flex').style.display !== 'none'
+          );
+          
+          const allVisibleChecked = visibleCheckboxes.every(cb => cb.checked);
+          
+          visibleCheckboxes.forEach(cb => {
+            cb.checked = !allVisibleChecked;
+            // Trigger change event to update selections
+            cb.dispatchEvent(new Event('change'));
+          });
+        });
+        
+        // Add event listener for collapse button
+        document.querySelector(`[data-passage-id="${passageId}"].passage-collapse-btn`).addEventListener('click', (e) => {
+          const questionsElement = document.getElementById(`questions-${passageId}`);
+          questionsElement.classList.toggle('hidden');
+          
+          const button = e.currentTarget;
+          const svg = button.querySelector('svg');
+          
+          if (questionsElement.classList.contains('hidden')) {
+            svg.innerHTML = '<path fill-rule="evenodd" d="M15.707 10.293a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-5-5a1 1 0 111.414-1.414L10 14.586l4.293-4.293a1 1 0 011.414 0z" clip-rule="evenodd" />';
+          } else {
+            svg.innerHTML = '<path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />';
+          }
+        });
+        
+      } catch (error) {
+        console.error('Error loading questions:', error);
+        
+        // Show error message
+        const errorHtml = `
+          <div id="passage-section-${passageId}" class="border rounded-md">
+            <div class="p-4">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <svg class="h-5 w-5 text-red-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div class="ml-3">
+                  <p class="text-sm text-red-700">
+                    Failed to load questions. Please try again.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        // Replace loading indicator with error message
+        document.getElementById(`passage-section-${passageId}`).outerHTML = errorHtml;
+      }
+    }
+    
+    // Remove passage questions section
+    function removePassageQuestions(passageId) {
+      const passageSection = document.getElementById(`passage-section-${passageId}`);
+      
+      if (passageSection) {
+        passageSection.remove();
+      }
+      
+      // Remove selected questions for this passage
+      if (selectedQuestions[passageId]) {
+        // Update summary before deleting
+        totalSelectedQuestions -= selectedQuestions[passageId].length;
+        
+        // Calculate points to subtract
+        if (questionsData[passageId]) {
+          const pointsToSubtract = questionsData[passageId]
+            .filter(q => selectedQuestions[passageId].includes(q._id))
+            .reduce((sum, q) => sum + q.score, 0);
+          
+          totalPoints -= pointsToSubtract;
+        }
+        
+        // Remove from selected questions
+        delete selectedQuestions[passageId];
+        
+        // Update hidden input
+        questionIdsInput.value = JSON.stringify(selectedQuestions);
+      }
+      
+      // Hide questions container if no passages are selected
+      if (passageQuestionsAccordion.children.length === 1) {
+        questionsContainer.classList.add('hidden');
+      }
+    }
+    
+    // Handle question selection/deselection
+    function handleQuestionSelection(event) {
+      const checkbox = event.target;
+      const passageId = checkbox.getAttribute('data-passage-id');
+      const questionId = checkbox.getAttribute('data-question-id');
+      const questionScore = parseFloat(checkbox.getAttribute('data-question-score'));
+      
+      if (checkbox.checked) {
+        // Add question to selected questions
+        if (!selectedQuestions[passageId].includes(questionId)) {
+          selectedQuestions[passageId].push(questionId);
+          totalSelectedQuestions++;
+          totalPoints += questionScore;
+        }
+      } else {
+        // Remove question from selected questions
+        const index = selectedQuestions[passageId].indexOf(questionId);
+        if (index !== -1) {
+          selectedQuestions[passageId].splice(index, 1);
+          totalSelectedQuestions--;
+          totalPoints -= questionScore;
+        }
+      }
+      
+      // Update hidden input
+      questionIdsInput.value = JSON.stringify(selectedQuestions);
+      
+      // Update the test summary
+      updateTestSummary();
+      
+      // Update form validation
+      validateForm();
+    }
+    
+    // Update the test summary
+    function updateTestSummary() {
+      const selectedPassagesCount = document.querySelectorAll('.passage-checkbox:checked').length;
+      const selectionMode = document.querySelector('input[name="selectionMode"]:checked').value;
+      
+      summaryPassages.textContent = `${selectedPassagesCount} selected`;
+      
+      if (selectionMode === 'auto') {
+        // Calculate based on question type configuration
+        let totalQuestionsByType = 0;
+        questionTypeCheckboxes.forEach(checkbox => {
+          if (checkbox.checked) {
+            const configDiv = checkbox.closest('.bg-white').querySelector('.question-type-config');
+            const selectElement = configDiv.querySelector('select');
+            totalQuestionsByType += parseInt(selectElement.value) || 0;
+          }
+        });
+        summaryQuestions.textContent = `${totalQuestionsByType} by type`;
+        summaryPoints.textContent = `${totalQuestionsByType} estimated points`;
+      } else {
+        // Use manual selection count
+        summaryQuestions.textContent = `${totalSelectedQuestions} selected`;
+        summaryPoints.textContent = `${totalPoints} points`;
+      }
+    }
+    
+    // Validate the form before submission
+    function validateForm() {
+      const selectedPassagesCount = document.querySelectorAll('.passage-checkbox:checked').length;
+      const selectionMode = document.querySelector('input[name="selectionMode"]:checked').value;
+      
+      let isValid = false;
+      
+      if (selectedPassagesCount === 0) {
+        isValid = false;
+      } else if (selectionMode === 'auto') {
+        // Check if at least one question type is selected with count > 0
+        let hasValidQuestionTypes = false;
+        questionTypeCheckboxes.forEach(checkbox => {
+          if (checkbox.checked) {
+            const configDiv = checkbox.closest('.bg-white').querySelector('.question-type-config');
+            const selectElement = configDiv.querySelector('select');
+            if (parseInt(selectElement.value) > 0) {
+              hasValidQuestionTypes = true;
+            }
+          }
+        });
+        isValid = hasValidQuestionTypes;
+      } else {
+        // Manual mode - check if each selected passage has at least one question
+        let allPassagesHaveQuestions = true;
+        Object.keys(selectedQuestions).forEach(passageId => {
+          if (selectedQuestions[passageId].length === 0) {
+            allPassagesHaveQuestions = false;
+          }
+        });
+        isValid = Object.keys(selectedQuestions).length > 0 && allPassagesHaveQuestions;
+      }
+      
+      // Enable/disable submit button
+      createTestBtn.disabled = !isValid;
+    }
+    
+    // Initialize the form
+    initTestForm();
+  });
+</script>
